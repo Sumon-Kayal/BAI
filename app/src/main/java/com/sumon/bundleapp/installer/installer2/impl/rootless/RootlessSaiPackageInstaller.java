@@ -99,15 +99,7 @@ public class RootlessSaiPackageInstaller extends BaseSaiPackageInstaller impleme
                 }
             }
 
-            Intent callbackIntent = new Intent(RootlessSaiPiBroadcastReceiver.ACTION_DELIVER_PI_EVENT);
-            callbackIntent.setPackage(getContext().getPackageName());
-            // FLAG_IMMUTABLE (available since API 23, this project's minSdk) rather than
-            // FLAG_MUTABLE: this PendingIntent only carries a callback notification back to this
-            // app, nothing needs to mutate it in flight, and a mutable PendingIntent wrapping an
-            // implicit intent is exactly the pattern Android's platform-security hardening
-            // targets on 12+.
-            PendingIntent pendingIntent = PendingIntent.getBroadcast(getContext(), 0, callbackIntent, PendingIntent.FLAG_IMMUTABLE);
-            session.commit(pendingIntent.getIntentSender());
+            session.commit(createStatusCallback(getContext(), androidSessionId).getIntentSender());
         } catch (Exception e) {
             Log.w(TAG, e);
             if (session != null)
@@ -118,6 +110,15 @@ public class RootlessSaiPackageInstaller extends BaseSaiPackageInstaller impleme
             if (session != null)
                 session.close();
         }
+    }
+
+    static PendingIntent createStatusCallback(Context context, int androidSessionId) {
+        Intent callbackIntent = new Intent(RootlessSaiPiBroadcastReceiver.ACTION_DELIVER_PI_EVENT);
+        callbackIntent.setPackage(context.getPackageName());
+        // PackageInstaller fills in the session ID, status and confirmation intent. Keep the
+        // callback scoped to this app and reusable for the final result after confirmation.
+        int flags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? PendingIntent.FLAG_MUTABLE : 0;
+        return PendingIntent.getBroadcast(context, androidSessionId, callbackIntent, flags);
     }
 
     @Override

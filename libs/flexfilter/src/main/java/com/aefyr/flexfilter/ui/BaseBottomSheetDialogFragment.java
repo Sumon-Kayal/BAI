@@ -36,7 +36,7 @@ public class BaseBottomSheetDialogFragment extends BottomSheetDialogFragment {
         //TODO fix theme
         mDialog = new BottomSheetDialog(requireContext(), R.style.BaseBottomSheetDialog);
 
-        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_bottom_sheet_base, null);
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.flexfilter_dialog_bottom_sheet_base, null);
         mPositiveButton = dialogView.findViewById(R.id.button_bottom_sheet_dialog_base_ok);
         mNegativeButton = dialogView.findViewById(R.id.button_bottom_sheet_dialog_base_cancel);
         mDialog.setContentView(dialogView);

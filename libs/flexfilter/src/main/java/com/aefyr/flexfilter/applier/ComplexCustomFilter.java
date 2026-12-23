@@ -16,7 +16,7 @@ public class ComplexCustomFilter<T> {
     private ComplexCustomFilter(ComplexFilterConfig config, CustomFilterFactory<T> factory, List<CustomFilter<T>> additionalFilters) {
         mFilterConfig = config;
         mFilterFactory = factory;
-        mAdditionalFilters = additionalFilters;
+        mAdditionalFilters = new ArrayList<>(additionalFilters);
     }
 
     public List<CustomFilter<T>> flatMap() {
@@ -24,7 +24,9 @@ public class ComplexCustomFilter<T> {
 
         if (mFilterConfig != null) {
             for (FilterConfig filterConfig : mFilterConfig.filters()) {
-                customFilters.add(mFilterFactory.createCustomFilter(filterConfig));
+                CustomFilter<T> filter = mFilterFactory.createCustomFilter(filterConfig);
+                if (filter != null)
+                    customFilters.add(filter);
             }
         }
 
