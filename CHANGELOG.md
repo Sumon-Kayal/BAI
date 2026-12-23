@@ -18,10 +18,14 @@ Splits BAI into two platform generations built from one codebase, and finishes w
 - **APK signing-key management UI**: `SigningKeyDialogFragment` and `SignatureSchemesDialogFragment`, wired into Preferences, backed by `signing/SigningKey`, `SigningKeyManager`, and `SigningSchemes` (V1/V2/V3 scheme selection, with V3 correctly greyed out below API 28). `PreferencesHelper.getSigningSchemes()`/`setSigningSchemes()` persist the selection.
 - **ZIP-read fallback**: `model/apksource/FallbackZipApkSource` retries with random-access `ZipFile` reading if the normal streaming read throws `ZipException`, for archives streaming can't handle. All APK-source call sites (backup storage, the Legacy/Modern/InstallerX installer view models) now go through this instead of the plain non-fallback reader.
 - **Output naming**: `BAI-<flavor>-<buildtype>-<abi>.apk`, applied through AGP 9.3.2’s `VariantOutput.outputFileName`, so APKs and output metadata agree.
-
 - **Targeted debug builds**: Test Debug Release selects a generation and either all ABIs or one ABI, with a downloadable artifact. Debug Release uses the built APK version and verifies all eight signed outputs.
+- **App Builder CI**: Builds and validates all eight debug APKs on pushes and pull requests, supports manual branch selection, and uploads a 14-day artifact without publishing a release.
 - **Regression CI**: Runs FlexFilter and both application flavor unit-test suites, builds both flavors, and validates debug APKs on pushes and pull requests.
 - **Launcher icon selection**: Original, Navy and Mint choices in Settings; retains the selected launcher alias and leaves APK-opening and Android TV entry points intact.
+
+### Changed
+
+- **CodeQL CI**: Uses JDK 21 and forces a fresh compilation for the existing Modern security scan.
 
 ### Fixed
 
@@ -35,7 +39,6 @@ Splits BAI into two platform generations built from one codebase, and finishes w
 - Several null-pointer risks in the backup service and batch-backup executor, where a task already removed from tracking, or a listener's own `@Nullable` parameter, wasn't guarded before use.
 - A stale-first-layout-pass bug in the coolbar view, where children were measured against last frame's height instead of the height just computed.
 - A locale-default `toLowerCase()` in backup search that could mismatch on non-Latin default locales (e.g. Turkish).
-
 
 ## [4.6.0] - 2026-08-30
 
@@ -105,8 +108,8 @@ BAI 4.6.0 is based on SAI `master` (versionCode 60, versionName "4.5") and estab
 
 ### Compatibility
 
-| | SAI (`master`) | BAI 4.6.0 |
-|---|---|---|
+| Property | SAI (`master`) | BAI 4.6.0 |
+| --- | --- | --- |
 | Gradle | 6.5 | 9.7.1 |
 | Android Gradle Plugin | 4.1.2 | 9.3.2 |
 | Java compatibility | 8 | 17 |

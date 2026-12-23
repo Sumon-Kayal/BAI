@@ -4,7 +4,9 @@ Thank you for your interest in contributing to BAI (Bundle APKs Installer)! Cont
 
 ## Project structure: two platform generations
 
-BAI builds as two Gradle product flavors — `legacy` (Android 6–10, API 23–29) and `modern` (Android 11–16, API 30–36) — sharing one `main` source set for everything that doesn't differ by Android version, with `src/legacy/` and `src/modern/` holding only the parts that do (currently: storage/file-picking permissions and a couple of manifest entries). If you're adding something that behaves differently across Android versions, it likely belongs behind a shared interface in `platform/` with one implementation per flavor, not an inline SDK_INT check — see `platform/PlatformPermissions.java` and `platform/PlatformFilePicker.java` for the existing pattern.
+BAI builds as two Gradle product flavors — `legacy` (Android 6–10, API 23–29) and `modern` (Android 11–16, API 30–36) — sharing one `main` source set for everything that doesn't differ by Android version, with `src/legacy/` and `src/modern/` holding only the parts that do (currently: storage/file-picking permissions and a couple of manifest entries).
+
+If you're adding something that behaves differently across Android versions, it likely belongs behind a shared interface in `platform/` with one implementation per flavor, not an inline `SDK_INT` check — see `platform/PlatformPermissions.java` and `platform/PlatformFilePicker.java` for the existing pattern.
 
 ## Build and verification
 
@@ -30,11 +32,10 @@ application class or a second build script for a Gradle module.
 
 ## Discussions
 
-For general questions, ideas, feedback, or community discussions, please use GitHub Discussions:
-
-https://github.com/Sumon-Kayal/BAI/discussions
+For general questions, ideas, feedback, or community discussions, please use [GitHub Discussions](https://github.com/Sumon-Kayal/BAI/discussions).
 
 Use Discussions for:
+
 - Asking questions about BAI.
 - Sharing ideas and suggestions.
 - Getting help from the community.
@@ -44,15 +45,13 @@ Use Discussions for:
 
 Please **do not** submit translation pull requests to the main branch.
 
-Instead, contribute translations through the dedicated **Translations** branch:
-
-https://github.com/Sumon-Kayal/BAI/tree/Translations
+Instead, contribute translations through the dedicated [Translations branch](https://github.com/Sumon-Kayal/BAI/tree/Translations).
 
 If your language is not yet available, open a discussion or issue requesting its addition.
 
-## Reporting Bugs
+## Reporting bugs
 
-If you encounter a bug, please open a GitHub issue describing:
+If you encounter a bug, please open a [GitHub issue](https://github.com/Sumon-Kayal/BAI/issues/new) describing:
 
 - Your device model and Android version.
 - The BAI version you're using.
@@ -61,7 +60,7 @@ If you encounter a bug, please open a GitHub issue describing:
 
 Please avoid reporting installer failures as bugs unless you are reasonably certain they are caused by BAI itself. Many installation failures are caused by device, ROM, package, or archive-specific issues.
 
-## Suggesting Features
+## Suggesting features
 
 Before opening a feature request, consider discussing your idea in GitHub Discussions.
 
@@ -71,7 +70,7 @@ If you've identified a well-defined enhancement, open a GitHub Issue describing:
 - Why it would be useful.
 - Any implementation ideas (optional).
 
-## Code Contributions
+## Code contributions
 
 1. Fork the BAI repository.
 2. Create a new branch for your changes.

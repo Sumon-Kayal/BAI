@@ -1,16 +1,16 @@
-# 🔐 BAI Release Signing Guide
+# BAI release signing guide
 
 Universal guide for **Windows, macOS, Linux, and Termux**.
 
 This guide explains how to create, protect, prepare, and use a personal Android release signing key for bai/BAI releases and GitHub Actions.
 
+> [!IMPORTANT]
 > **Golden rule:** Generate the release key **once**. Keep the original keystore safe and reuse it for every future release.
 
+> [!NOTE]
 > **One key for all eight APKs.** BAI Legacy and BAI Modern, across all four ABIs, are signed with the exact same release key and `keystore.properties` — the platform split (see the architecture roadmap) doesn't add any per-flavor signing configuration. Nothing in this guide changes because of it.
 
----
-
-## Table of Contents
+## Table of contents
 
 - [1. What you need](#1-what-you-need)
 - [2. Install Java](#2-install-java)
@@ -28,8 +28,6 @@ This guide explains how to create, protect, prepare, and use a personal Android 
 - [14. Never regenerate the key](#14-never-regenerate-the-key)
 - [15. Quick reference](#15-quick-reference)
 - [16. Security checklist](#16-security-checklist)
-
----
 
 ## 1. What you need
 
@@ -67,8 +65,6 @@ Gradle
       ▼
 Signed APK
 ```
-
----
 
 ## 2. Install Java
 
@@ -144,8 +140,6 @@ termux-setup-storage
 
 Grant the requested permission.
 
----
-
 ## 3. Create a secure key directory
 
 Choose a location that is not inside your Git repository.
@@ -164,13 +158,13 @@ New-Item -ItemType Directory -Force "$HOME\bai-keys"
 
 The exact location is not important. The important thing is:
 
+> [!WARNING]
 > **Do not store the private keystore inside the Git repository.**
-
----
 
 ## 4. Generate the release key
 
-⚠️ **Run this command only once for the application signing identity.**
+> [!WARNING]
+> **Run this command only once for the application signing identity.**
 
 ### Linux / macOS / Termux
 
@@ -226,8 +220,6 @@ Country:              IN
 
 The certificate metadata is not the same thing as the private signing key. The passwords and the keystore itself are the critical items.
 
----
-
 ## 5. Verify the key
 
 ### Linux / macOS / Termux
@@ -276,8 +268,6 @@ keytool -list -v `
 
 Keep the fingerprint as a reference for verifying future builds.
 
----
-
 ## 6. Back up the keystore
 
 The `.jks` file contains the private signing key.
@@ -307,8 +297,6 @@ Add appropriate entries to `.gitignore`, for example:
 *.keystore
 keystore.properties
 ```
-
----
 
 ## 7. Create a Base64 copy
 
@@ -360,8 +348,6 @@ bai-release-base64.txt
 
 The Base64 file is only an encoded representation of the same keystore. It is **not a new key**.
 
----
-
 ## 8. GitHub Actions secrets
 
 Open **GitHub repository → Settings → Secrets and variables → Actions** and create these four repository secrets.
@@ -408,11 +394,8 @@ Value: your private-key password.
 
 If the keystore password and key password are identical, both password secrets can contain the same password.
 
-#### Important
-
-Do **not** put these values directly into `release.yml`. GitHub Actions secrets are intended to keep the private signing material out of the repository.
-
----
+> [!IMPORTANT]
+> Do **not** put these values directly into `release.yml`. GitHub Actions secrets are intended to keep the private signing material out of the repository.
 
 ## 9. GitHub Actions workflow
 
@@ -465,11 +448,10 @@ A typical decoding step looks like:
     EOF
 ```
 
+> [!NOTE]
 > Adapt the command to the existing workflow rather than blindly replacing your release workflow.
 
 For Windows runners, use the appropriate PowerShell decoding command if the workflow runs on Windows.
-
----
 
 ## 10. Gradle signing configuration
 
@@ -524,8 +506,6 @@ signingConfigs.release
 release build
 ```
 
----
-
 ## 11. Test a release
 
 If the GitHub Actions release workflow is manual-only:
@@ -551,8 +531,6 @@ Check the workflow logs for:
 
 Do not print secret values into workflow logs.
 
----
-
 ## 12. Verify an APK
 
 Android's `apksigner` can display the certificate used to sign an APK.
@@ -572,8 +550,6 @@ XX:XX:XX:XX:...
 ```
 
 Compare it with the SHA-256 fingerprint from your original keystore. If they match, the APK was signed by the expected certificate.
-
----
 
 ## 13. Understanding SHA-256 values
 
@@ -611,8 +587,6 @@ Android certificate SHA-256:
 
 The first identifies a file. The second identifies the Android signing certificate.
 
----
-
 ## 14. Never regenerate the key
 
 This command:
@@ -631,8 +605,6 @@ Instead:
 4. Reuse it.
 
 The same signing key can be used from Windows, macOS, Linux, Termux, and GitHub Actions. You do not need one signing key per operating system.
-
----
 
 ## 15. Quick reference
 
@@ -702,8 +674,6 @@ bai-release
 apksigner verify --verbose --print-certs app-release.apk
 ```
 
----
-
 ## 16. Security checklist
 
 Before publishing:
@@ -723,9 +693,7 @@ Before publishing:
 - [ ] APK certificate fingerprint matches the original key
 - [ ] No passwords or Base64 key material appear in workflow logs
 
----
-
-## 🔑 Final reminder
+## Final reminder
 
 Your signing key is part of your application's release identity. **Protect `bai-release.jks`.**
 

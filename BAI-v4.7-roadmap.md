@@ -6,10 +6,10 @@ One common codebase with two platform source sets, four CPU architectures per
 generation, and no universal APK. Use the variant appropriate to the OS version.
 Both variants share the same application ID and cannot be installed side by side.
 
-| Flavor | Recommended OS | minSdk | targetSdk | ABIs |
+| Flavor | Recommended OS | `minSdk` | `targetSdk` | ABIs |
 | --- | --- | --- | --- | --- |
-| Legacy | Android 6–10 | 23 | 29 | armeabi-v7a, arm64-v8a, x86, x86_64 |
-| Modern | Android 11–16 | 30 | 36 | armeabi-v7a, arm64-v8a, x86, x86_64 |
+| Legacy | Android 6–10 | 23 | 29 | `armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64` |
+| Modern | Android 11–16 | 30 | 36 | `armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64` |
 
 The build uses compile SDK 37, AGP 9.3.2, Gradle 9.7.1 and JDK 21 recommended.
 The application targets Java 17; the FlexFilter module targets Java 21.
@@ -47,18 +47,19 @@ outputs per flavor; targeted debug builds can select one ABI using `-PbaiAbi`.
 
 | Workflow | Behavior |
 | --- | --- |
-| Debug Release | Manual; all eight debug APKs, verified before artifact upload and commit-specific prerelease |
-| Test Debug Release | Manual; Legacy or Modern and all ABIs or one ABI; artifact only, 14-day retention and download link |
-| BAI regression | Push, PR and manual; both variant test suites, FlexFilter tests, all eight debug APKs validated |
-| CodeQL | Security analysis of the Modern build |
-| Dead Code Check | Dead-code report |
-| Release | Existing manual production workflow retained unchanged |
+| [Debug Release](.github/workflows/debug-release.yml) | Manual; all eight debug APKs, verified before artifact upload and commit-specific prerelease |
+| [Test Debug Release](.github/workflows/test-debug-release.yml) | Manual; Legacy or Modern and all ABIs or one ABI; artifact only, 14-day retention and download link |
+| [App Builder](.github/workflows/app-builder.yml) | Push, PR and manual; all eight verified debug APKs, artifact only, 14-day retention |
+| [BAI regression](.github/workflows/regression.yml) | Push, PR and manual; both variant test suites, FlexFilter tests, all eight debug APKs validated |
+| [CodeQL](.github/workflows/codeql.yml) | Push, PR, manual and weekly schedule; JDK 21 and security analysis of the Modern build |
+| [Dead Code Check](.github/workflows/Dead%20code%20check.yml) | Dead-code report |
+| [Release](.github/workflows/release.yml) | Existing manual production workflow retained unchanged |
 
 Verify Actions runs belong to the intended PR source commit and workflow.
 A passing Java setup signature check verifies the JDK distribution, not APKs;
 the debug artifact validator separately checks APK signatures.
 
-Follow [SIGNING.md](SIGNING.md) for release key configuration. Use
+Follow the [release signing guide](SIGNING.md) for release key configuration. Use
 `python3 scripts/validate_apks.py --build-type release --require-signature`
 for signed release APKs. Do not publish a stable release until production
 signatures and installation on representative devices are verified. The existing
