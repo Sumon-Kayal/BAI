@@ -1,0 +1,61 @@
+name: App Builder
+
+on:
+  push:
+  pull_request:
+  # Use GitHub's Run workflow branch selector to choose the source branch.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify all debug APKs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95 # v5.6.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          verify-signature: true
+
+      - name: Generate debug keystore if needed
+        run: |
+          mkdir -p ~/.android
+          if [ ! -f ~/.android/debug.keystore ]; then
+            keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Build debug APKs (both platform generations)
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleLegacyDebug assembleModernDebug --stacktrace --no-daemon
+
+      - name: Verify and collect all eight debug APKs
+        id: apk
+        run: python3 scripts/validate_apks.py --dist dist
+
+      - name: Upload verified debug APKs
+        id: artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: BAI-build-v${{ steps.apk.outputs.version }}-${{ steps.apk.outputs.short_sha }}
+          path: dist/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Show download link
+        env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          APK_COUNT: ${{ steps.apk.outputs.count }}
+        run: |
+          printf 'Verified %s debug APKs. [Download build artifact](%s) (14 days).\n' "$APK_COUNT" "$ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"
