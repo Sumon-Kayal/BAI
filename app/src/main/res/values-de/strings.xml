@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">APK-Dateien</string>
     <string name="backup_component_unknown">Unbekannte Komponente mit dem Typ \"%s\"</string>
     <string name="backup_lbs_provider_name">Lokaler Speicher</string>
-    <string name="backup_lbs_warning_no_dir">Bitte wähle ein Verzeichnis zum Speichern von Sicherungen aus. .apks-Dateien die mit BAI 3.10+ exportiert werden, werden als Backups indiziert. Standardverzeichnis für Sicherungen die mit einer Version früher als BAI 4.0 erstellt wurden, befinden sich im internen Speicher &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Bitte wähle ein Verzeichnis zum Speichern von Sicherungen aus. Im gewählten Verzeichnis werden mit SAI 3.10+ oder BAI 4.6+ exportierte .apks-Dateien als Sicherungen indiziert. Das Standardverzeichnis für Sicherungen von SAI war Interner Speicher &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Verzeichnis auswählen</string>
     <string name="backup_lbs_current_dir">Aktuelles Sicherungsverzeichnis: %s\n\nHinweis: BAI wird nur Sicherungen aus dem aktuell ausgewählten Verzeichnis anzeigen.</string>
     <string name="backup_settings">Sicherungseinstellungen</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">Root-Rechte können nicht erlangt werden</string>
     <string name="settings_main_sign_apks">APKs signieren</string>
     <string name="settings_main_sign_apks_summary">APKs vor dem Installieren signieren</string>
+    <string name="settings_main_signing_key">Signaturschlüssel</string>
+    <string name="signing_key_none">Kein Signaturschlüssel konfiguriert</string>
+    <string name="signing_key_fingerprint">Aktueller Schlüssel (SHA-256)</string>
+    <string name="signing_key_formats">Privater PKCS#8-Schlüssel + X.509-Zertifikat (DER oder PEM), z. B. key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Passwort (falls erforderlich)</string>
+    <string name="signing_key_import">Importieren</string>
+    <string name="signing_key_regenerate">Neuen Schlüssel erzeugen</string>
+    <string name="signing_key_regenerate_warning">Wenn du einen neuen Schlüssel erzeugst, können damit signierte APKs nicht als Updates für Apps installiert werden, die mit dem vorherigen Schlüssel signiert wurden.</string>
+    <string name="signing_key_updated">Signaturschlüssel aktualisiert</string>
+    <string name="signing_key_error">Fehler: %1$s</string>
+    <string name="settings_main_signature_schemes">Signaturschemata</string>
+    <string name="signing_schemes_note">Falls deine Auswahl keine installierbare APK ergibt, ergänzt BAI automatisch die fehlenden Signaturschemata.</string>
+    <string name="signing_schemes_v1">V1 (JAR-Signierung)</string>
+    <string name="signing_schemes_v1_summary">Nur für Installationen auf Android 6 und älter erforderlich; erhöht die APK-Größe</string>
+    <string name="signing_schemes_v2">V2 (Signierung der gesamten APK)</string>
+    <string name="signing_schemes_v2_summary">Auf Android 7 und neuer unterstützt</string>
+    <string name="signing_schemes_v3">V3 (Unterstützung der Schlüsselrotation)</string>
+    <string name="signing_schemes_v3_summary">Auf Android 9 und neuer unterstützt</string>
+    <string name="signing_schemes_v3_unsupported">Auf diesem Gerät nicht unterstützt</string>
     <string name="settings_main_extract_archives">APKs aus Archiv extrahieren</string>
     <string name="settings_main_extract_archives_summary">APK-Dateien aus .zip/.apks-Dateien vor der Installation in temporäre Dateien extrahieren. Wenn deaktiviert, wird BAI die APKs direkt aus dem Archiv und ohne temporäre Dateien installieren. Aktivieren nicht empfohlen</string>
     <string name="settings_main_use_zipfile">ZipFile API verwenden</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">Helles Theme</string>
     <string name="auto_theme_dark_theme">Dunkles Theme</string>
     <string name="auto_theme_selection_hint">Zum Ändern antippen</string>
-    <string name="about_author">von polychromaticfox</string>
+    <string name="about_author">Betreut von Sumon Kayal\nFork von SAI von polychromaticfox</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Lizenzen</string>
     <string name="about_translate">Hilf beim Übersetzen von BAI</string>
     <string name="about_privacy">Datenschutzrichtlinie</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">Root-Zugriff ist auf diesem Gerät nicht verfügbar.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku ist nicht verfügbar oder die Berechtigung wurde nicht erteilt.</string>
 
+    <string name="settings_main_launcher_icon">App-Symbol</string>
+    <string name="launcher_icon_default">Original</string>
+    <string name="launcher_icon_navy">Marineblau</string>
+    <string name="launcher_icon_mint">Mintgrün</string>
+    <string name="launcher_icon_change_failed">Das App-Symbol konnte nicht geändert werden.</string>
 </resources>

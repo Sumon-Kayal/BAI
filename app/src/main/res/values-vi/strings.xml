@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">Tệp APK</string>
     <string name="backup_component_unknown">Thành phần không xác định với loại \"%s\"</string>
     <string name="backup_lbs_provider_name">Bộ lưu trữ cục bộ</string>
-    <string name="backup_lbs_warning_no_dir">Vui lòng chọn một thư mục để lưu trữ bản sao lưu. Các tệp .apks được xuất với BAI 3.10+ trong thư mục đã chọn sẽ được lập chỉ mục là bản sao lưu. Thư mục mặc định để sao lưu trước BAI 4.0 được sử dụng là Bộ nhớ trong &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Vui lòng chọn một thư mục để lưu bản sao lưu. Các tệp .apks được xuất bằng SAI 3.10+ hoặc BAI 4.6+ trong thư mục đã chọn sẽ được lập chỉ mục dưới dạng bản sao lưu. Thư mục sao lưu mặc định của SAI trước đây là Bộ nhớ trong &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Chọn thư mục</string>
     <string name="backup_lbs_current_dir">Thư mục sao lưu hiện tại: %s\n\nGhi chú: BAI sẽ chỉ hiển thị các bản sao lưu từ thư mục hiện được chọn.</string>
     <string name="backup_settings">Cài đặt sao lưu</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">Không thu thập được truy cập root</string>
     <string name="settings_main_sign_apks">Chứng thực APKs</string>
     <string name="settings_main_sign_apks_summary">Chứng thực APKs trước khi cài đặt</string>
+    <string name="settings_main_signing_key">Khóa ký</string>
+    <string name="signing_key_none">Chưa cấu hình khóa ký</string>
+    <string name="signing_key_fingerprint">Khóa hiện tại (SHA-256)</string>
+    <string name="signing_key_formats">Khóa riêng PKCS#8 + chứng chỉ X.509 (DER hoặc PEM), ví dụ: key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Mật khẩu (nếu cần)</string>
+    <string name="signing_key_import">Nhập</string>
+    <string name="signing_key_regenerate">Tạo khóa mới</string>
+    <string name="signing_key_regenerate_warning">Nếu tạo khóa mới, các APK được ký bằng khóa này sẽ không thể cài đặt dưới dạng bản cập nhật cho ứng dụng đã được ký bằng khóa trước đó.</string>
+    <string name="signing_key_updated">Đã cập nhật khóa ký</string>
+    <string name="signing_key_error">Lỗi: %1$s</string>
+    <string name="settings_main_signature_schemes">Lược đồ chữ ký</string>
+    <string name="signing_schemes_note">Nếu lựa chọn của bạn không tạo được APK có thể cài đặt, BAI sẽ tự động bổ sung những lược đồ còn thiếu.</string>
+    <string name="signing_schemes_v1">V1 (ký JAR)</string>
+    <string name="signing_schemes_v1_summary">Chỉ cần thiết khi cài đặt trên Android 6 trở xuống; làm tăng kích thước APK</string>
+    <string name="signing_schemes_v2">V2 (ký toàn bộ APK)</string>
+    <string name="signing_schemes_v2_summary">Được hỗ trợ trên Android 7 trở lên</string>
+    <string name="signing_schemes_v3">V3 (hỗ trợ luân chuyển khóa)</string>
+    <string name="signing_schemes_v3_summary">Được hỗ trợ trên Android 9 trở lên</string>
+    <string name="signing_schemes_v3_unsupported">Không được hỗ trợ trên thiết bị này</string>
     <string name="settings_main_extract_archives">Giải nén APKs từ tệp lưu trữ</string>
     <string name="settings_main_extract_archives_summary">Giải nén các tệp APK từ tệp lưu trữ .zip/.apks vào các tệp tạm thời trước khi cài đặt chúng. Nếu bị tắt, BAI sẽ cài đặt APK trực tiếp từ tệp lưu trữ mà không cần tệp tạm thời. Không nên bật nó</string>
     <string name="settings_main_use_zipfile">Dùng API Tệp Zip</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">Giao diện sáng</string>
     <string name="auto_theme_dark_theme">Giao diện tối</string>
     <string name="auto_theme_selection_hint">Nhấn để thay đổi</string>
-    <string name="about_author">bởi polychromaticfox</string>
+    <string name="about_author">Được duy trì bởi Sumon Kayal\nPhát triển từ bản SAI của polychromaticfox</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Giấy phép</string>
     <string name="about_translate">Giúp đỡ dịch BAI</string>
     <string name="about_privacy">Chính sách bảo mật</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">Quyền truy cập root không khả dụng trên thiết bị này.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku không khả dụng hoặc chưa cấp quyền.</string>
 
+    <string name="settings_main_launcher_icon">Biểu tượng ứng dụng</string>
+    <string name="launcher_icon_default">Gốc</string>
+    <string name="launcher_icon_navy">Xanh hải quân</string>
+    <string name="launcher_icon_mint">Xanh bạc hà</string>
+    <string name="launcher_icon_change_failed">Không thể thay đổi biểu tượng ứng dụng.</string>
 </resources>

@@ -128,7 +128,7 @@
     <string name="backup_search_hint">Wyszukaj aplikacje</string>
     <string name="backup_search_splits_only">Tylko Split APK</string>
     <string name="backup_search_show_system_apps">Pokaż aplikacje systemowe</string>
-    <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in BAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nBAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently BAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nBAI doesn\'t automatically keep track of external changes done to files in the backup directory. So, if you\'ve changed them outside of BAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
+    <string name="backup_warning"><b>Zarządzane kopie zapasowe są obecnie w wersji beta. Zgłaszaj problemy w repozytorium BAI na GitHubie (odnośnik znajduje się na ekranie informacji o aplikacji)</b>\n\n<b>Format plików kopii zapasowych</b>\nBAI tworzy kopie zapasowe aplikacji w postaci plików .apks (archiwów ZIP zawierających pliki .apk), dodając do archiwum metadane, takie jak nazwa i ikona aplikacji. Pliki .apks z kopii zapasowych można instalować tak jak zwykłe pliki .apks, ponieważ są zwykłymi plikami tego typu, z wyjątkiem dodatkowych plików ignorowanych przez instalator.\n\n<b>Co jest zapisywane w kopii zapasowej</b>\nObecnie BAI tworzy kopie wyłącznie plików APK aplikacji (bez danych, plików obb itp.).\n\n<b>Zewnętrzne zmiany w katalogu kopii zapasowych</b>\nBAI nie śledzi automatycznie zmian plików w katalogu kopii zapasowych dokonanych poza aplikacją. Po wprowadzeniu zmian poza BAI użyj opcji ponownego indeksowania w menu z trzema kropkami w prawym górnym rogu ekranu kopii zapasowych, aby ponownie przeskanować katalog.\n\n<b>Tę pomoc można zawsze otworzyć z menu z trzema kropkami w prawym górnym rogu ekranu kopii zapasowych</b></string>
     <string name="backup_export_all_splits">Utwórz kopię zapasową wszystkich dzielonych APK</string>
     <string name="backup_export_all_splits_prompt">Czy chcesz utworzyć kopię zapasową wszystkich dzielonych APK?</string>
     <string name="backup_export_selected_apps_prompt">Czy chcesz utworzyć kopię zapasową %d wybranych aplikacji?</string>
@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">Pliki APK</string>
     <string name="backup_component_unknown">Nieznany komponent typu \"%s\"</string>
     <string name="backup_lbs_provider_name">Pamięć lokalna</string>
-    <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with BAI 3.10+ in the selected directory will be indexed as backups. Default directory for backups prior to BAI 4.0 used to be Internal Storage &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Wybierz katalog do przechowywania kopii zapasowych. Pliki .apks wyeksportowane przez SAI 3.10+ lub BAI 4.6+ w wybranym katalogu zostaną zindeksowane jako kopie zapasowe. Domyślnym katalogiem kopii zapasowych SAI była Pamięć wewnętrzna &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Wybierz katalog</string>
     <string name="backup_lbs_current_dir">Bieżący katalog kopii zapasowych: %s\n\nUwaga: BAI będzie pokazywać tylko kopie zapasowe z aktualnie wybranego katalogu.</string>
     <string name="backup_settings">Ustawienia kopii zapasowej</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">Nie udało się uzyskać dostępu do roota</string>
     <string name="settings_main_sign_apks">Podpisuj APK</string>
     <string name="settings_main_sign_apks_summary">Podpisuj APK przed instalacją.</string>
+    <string name="settings_main_signing_key">Klucz podpisywania</string>
+    <string name="signing_key_none">Nie skonfigurowano klucza podpisywania</string>
+    <string name="signing_key_fingerprint">Bieżący klucz (SHA-256)</string>
+    <string name="signing_key_formats">Klucz prywatny PKCS#8 + certyfikat X.509 (DER lub PEM), np. key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Hasło (jeśli wymagane)</string>
+    <string name="signing_key_import">Importuj</string>
+    <string name="signing_key_regenerate">Wygeneruj nowy klucz</string>
+    <string name="signing_key_regenerate_warning">Wygenerowanie nowego klucza spowoduje, że podpisanych nim plików APK nie będzie można zainstalować jako aktualizacji aplikacji podpisanych poprzednim kluczem.</string>
+    <string name="signing_key_updated">Klucz podpisywania został zaktualizowany</string>
+    <string name="signing_key_error">Błąd: %1$s</string>
+    <string name="settings_main_signature_schemes">Schematy podpisu</string>
+    <string name="signing_schemes_note">Jeśli wybrane schematy nie pozwolą utworzyć APK, który można zainstalować, BAI automatycznie doda brakujące schematy.</string>
+    <string name="signing_schemes_v1">V1 (podpis JAR)</string>
+    <string name="signing_schemes_v1_summary">Wymagany tylko do instalacji na Androidzie 6 i starszych wersjach; zwiększa rozmiar APK</string>
+    <string name="signing_schemes_v2">V2 (podpis całego APK)</string>
+    <string name="signing_schemes_v2_summary">Obsługiwany na Androidzie 7 i nowszych wersjach</string>
+    <string name="signing_schemes_v3">V3 (obsługa rotacji kluczy)</string>
+    <string name="signing_schemes_v3_summary">Obsługiwany na Androidzie 9 i nowszych wersjach</string>
+    <string name="signing_schemes_v3_unsupported">Nieobsługiwany na tym urządzeniu</string>
     <string name="settings_main_extract_archives">Wyodrębnij APK z archiwów</string>
     <string name="settings_main_extract_archives_summary">Wyodrębnij pliki APK z archiwów .zip/.apks do plików tymczasowych przed ich zainstalowaniem. Jeśli wyłączone, BAI zainstaluje APK bezpośrednio z archiwów bez plików tymczasowych. Nie zaleca się włączenia tej opcji.</string>
     <string name="settings_main_use_zipfile">Użyj API ZipFile</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">Jasny motyw</string>
     <string name="auto_theme_dark_theme">Ciemny motyw</string>
     <string name="auto_theme_selection_hint">Dotknij, aby zmienić</string>
-    <string name="about_author">Autor: polychromaticfox</string>
+    <string name="about_author">Utrzymywany przez Sumon Kayal\nFork SAI autorstwa polychromaticfox</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Licencje</string>
     <string name="about_translate">Pomóż przetłumaczyć BAI</string>
     <string name="about_privacy">Polityka Prywatności</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">Dostęp root nie jest dostępny na tym urządzeniu.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku jest niedostępny lub nie przyznano uprawnień.</string>
 
+    <string name="settings_main_launcher_icon">Ikona aplikacji</string>
+    <string name="launcher_icon_default">Oryginalna</string>
+    <string name="launcher_icon_navy">Granatowa</string>
+    <string name="launcher_icon_mint">Miętowa</string>
+    <string name="launcher_icon_change_failed">Nie udało się zmienić ikony aplikacji.</string>
 </resources>

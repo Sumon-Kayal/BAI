@@ -128,7 +128,7 @@
     <string name="backup_search_hint">Пошук додатків</string>
     <string name="backup_search_splits_only">Тільки split APK</string>
     <string name="backup_search_show_system_apps">Показувати системні</string>
-    <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in BAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nBAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently BAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nBAI doesn\'t automatically keep track of external changes done to files in the backup directory. So, if you\'ve changed them outside of BAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
+    <string name="backup_warning"><b>Кероване резервне копіювання наразі перебуває на стадії бета-тестування. Повідомляйте про проблеми в репозиторії BAI на GitHub (посилання є на екрані інформації про застосунок)</b>\n\n<b>Формат файлів резервних копій</b>\nBAI створює резервні копії застосунків у вигляді файлів .apks (ZIP-архівів із файлами .apk) та додає до архіву метадані, наприклад назву й піктограму застосунку. Резервні копії у форматі .apks можна встановлювати як звичайні файли .apks, оскільки це звичайні файли .apks з додатковими файлами в архіві, які інсталятор ігнорує.\n\n<b>Що копіюється</b>\nНаразі BAI створює резервні копії лише APK-файлів застосунків (без даних, obb тощо).\n\n<b>Зовнішні зміни каталогу резервних копій</b>\nBAI не відстежує автоматично зовнішні зміни файлів у каталозі резервних копій. Якщо ви змінили їх поза BAI, скористайтеся повторним індексуванням у меню з трьома крапками у верхньому правому куті екрана резервних копій, щоб знову просканувати каталог.\n\n<b>Цю довідку завжди можна відкрити з меню з трьома крапками у верхньому правому куті екрана резервних копій</b></string>
     <string name="backup_export_all_splits">Резервне копіювання всіх split APK</string>
     <string name="backup_export_all_splits_prompt">Ви хочете зробити резервну копію всіх split APK?</string>
     <string name="backup_export_selected_apps_prompt">Ви хочете зробити резервну копію %d вибраних додатків?</string>
@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">APK файлы</string>
     <string name="backup_component_unknown">Невідомий компонент із типом \"%s\"</string>
     <string name="backup_lbs_provider_name">Локальне сховище</string>
-    <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with BAI 3.10+ in the selected directory will be indexed as backups. Default directory for backups prior to BAI 4.0 used to be Internal Storage &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Виберіть каталог для зберігання резервних копій. Файли .apks, експортовані за допомогою SAI 3.10+ або BAI 4.6+ у вибраному каталозі, буде проіндексовано як резервні копії. Типовим каталогом резервних копій SAI був Внутрішнє сховище &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Виберіть каталог</string>
     <string name="backup_lbs_current_dir">Поточний каталог резервних копій: %s\n\nПримітка: BAI показуватиме лише резервні копії з поточного вибраного каталогу.</string>
     <string name="backup_settings">Налаштування резервного копіювання</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">Не вдалося отримати root-доступ</string>
     <string name="settings_main_sign_apks">Підписувати APK</string>
     <string name="settings_main_sign_apks_summary">Підписувати APK перед встановленням</string>
+    <string name="settings_main_signing_key">Ключ підпису</string>
+    <string name="signing_key_none">Ключ підпису не налаштовано</string>
+    <string name="signing_key_fingerprint">Поточний ключ (SHA-256)</string>
+    <string name="signing_key_formats">Закритий ключ PKCS#8 + сертифікат X.509 (DER або PEM), наприклад, key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Пароль (якщо потрібен)</string>
+    <string name="signing_key_import">Імпортувати</string>
+    <string name="signing_key_regenerate">Створити новий ключ</string>
+    <string name="signing_key_regenerate_warning">Якщо створити новий ключ, підписані ним APK не можна буде встановити як оновлення застосунків, підписаних попереднім ключем.</string>
+    <string name="signing_key_updated">Ключ підпису оновлено</string>
+    <string name="signing_key_error">Помилка: %1$s</string>
+    <string name="settings_main_signature_schemes">Схеми підпису</string>
+    <string name="signing_schemes_note">Якщо вибрані схеми не дають змоги створити APK, який можна встановити, BAI автоматично додасть відсутні схеми.</string>
+    <string name="signing_schemes_v1">V1 (підпис JAR)</string>
+    <string name="signing_schemes_v1_summary">Потрібна лише для встановлення на Android 6 і старіших версіях; збільшує розмір APK</string>
+    <string name="signing_schemes_v2">V2 (підпис усього APK)</string>
+    <string name="signing_schemes_v2_summary">Підтримується на Android 7 і новіших версіях</string>
+    <string name="signing_schemes_v3">V3 (підтримка ротації ключів)</string>
+    <string name="signing_schemes_v3_summary">Підтримується на Android 9 і новіших версіях</string>
+    <string name="signing_schemes_v3_unsupported">Не підтримується на цьому пристрої</string>
     <string name="settings_main_extract_archives">Розархівувати APK файли</string>
     <string name="settings_main_extract_archives_summary">Розархівувати APK з .zip/.apks архівів в тимчасові файли перед встановленням. Якщо вимкнено, BAI буде встановлювати APK безпосередньо з архіву без створення тимчасових файлів. Не рекомендується вмикати</string>
     <string name="settings_main_use_zipfile">Використовувати ZipFile API</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">Світла тема</string>
     <string name="auto_theme_dark_theme">Темна тема</string>
     <string name="auto_theme_selection_hint">Торкніться, щоб змінити</string>
-    <string name="about_author">by polychromaticfox</string>
+    <string name="about_author">Підтримується Sumon Kayal\nВідгалуження SAI від polychromaticfox</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Ліцензії</string>
     <string name="about_translate">Допомога в локалізіції BAI</string>
     <string name="about_privacy">Політика конфіденційності</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">Доступ root недоступний на цьому пристрої.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku недоступний або дозвіл не надано.</string>
 
+    <string name="settings_main_launcher_icon">Піктограма застосунку</string>
+    <string name="launcher_icon_default">Оригінальна</string>
+    <string name="launcher_icon_navy">Темно-синя</string>
+    <string name="launcher_icon_mint">М’ятно-зелена</string>
+    <string name="launcher_icon_change_failed">Не вдалося змінити піктограму застосунку.</string>
 </resources>

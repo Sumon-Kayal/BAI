@@ -141,7 +141,7 @@
     <string name="backup_filter_common_option_doesnt_matter">Неважно</string>
     <string name="backup_filter_common_option_yes">Да</string>
     <string name="backup_filter_common_option_no">Нет</string>
-    <string name="backup_filter_split_apk">Split APK</string>
+    <string name="backup_filter_split_apk">Разделённый APK</string>
     <string name="backup_filter_system_app">Системное приложение</string>
     <string name="backup_filter_sort">Сортировка</string>
     <string name="backup_filter_sort_option_name">Имя</string>
@@ -153,7 +153,7 @@
     <string name="backup_filter_backup_status_option_higher_version">Версия выше</string>
     <string name="backup_filter_backup_status_option_lower_version">Версия ниже</string>
     <string name="backup_filter_backup_status_option_app_not_installed">Не установлено</string>
-    <string name="backup_app_feature_split">Split APK</string>
+    <string name="backup_app_feature_split">Разделённый APK</string>
     <string name="backup_app_feature_system_app">Системное</string>
     <string name="backup_app_feature_install_date">Установлено: %s</string>
     <string name="backup_app_feature_update_date">Обновлено: %s</string>
@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">APK файлы</string>
     <string name="backup_component_unknown">Неизвестный компонент с типом \"%s\"</string>
     <string name="backup_lbs_provider_name">Локальное хранилище</string>
-    <string name="backup_lbs_warning_no_dir">Пожалуйста выберите папку для хранения бэкапов. .apks файлы, экспортированные с помощью BAI 3.10+ в выбранной папке будут индексированы как бэкапы. Папка по умолчанию до BAI 4.0 была Внутренняя память &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Выберите каталог для хранения резервных копий. Файлы .apks, экспортированные с помощью SAI 3.10+ или BAI 4.6+ в выбранном каталоге, будут проиндексированы как резервные копии. Каталогом резервных копий SAI по умолчанию был Внутренняя память &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Выбрать папку</string>
     <string name="backup_lbs_current_dir">Текущая папка: %s\n\nBAI будет показывать бэкапы только в выбранной директории.</string>
     <string name="backup_settings">Настройки бэкапа</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">Не удалось получить root-доступ</string>
     <string name="settings_main_sign_apks">Подписывать APK</string>
     <string name="settings_main_sign_apks_summary">Подписывать APK перед установкой</string>
+    <string name="settings_main_signing_key">Ключ подписи</string>
+    <string name="signing_key_none">Ключ подписи не настроен</string>
+    <string name="signing_key_fingerprint">Текущий ключ (SHA-256)</string>
+    <string name="signing_key_formats">Закрытый ключ PKCS#8 + сертификат X.509 (DER или PEM), например, key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Пароль (если требуется)</string>
+    <string name="signing_key_import">Импортировать</string>
+    <string name="signing_key_regenerate">Создать новый ключ</string>
+    <string name="signing_key_regenerate_warning">Если создать новый ключ, подписанные им APK нельзя будет установить в качестве обновлений приложений, подписанных прежним ключом.</string>
+    <string name="signing_key_updated">Ключ подписи обновлён</string>
+    <string name="signing_key_error">Ошибка: %1$s</string>
+    <string name="settings_main_signature_schemes">Схемы подписи</string>
+    <string name="signing_schemes_note">Если выбранные схемы не позволяют создать устанавливаемый APK, BAI автоматически добавит недостающие схемы.</string>
+    <string name="signing_schemes_v1">V1 (подпись JAR)</string>
+    <string name="signing_schemes_v1_summary">Требуется только для установки на Android 6 и более ранних версиях; увеличивает размер APK</string>
+    <string name="signing_schemes_v2">V2 (подпись всего APK)</string>
+    <string name="signing_schemes_v2_summary">Поддерживается на Android 7 и более поздних версиях</string>
+    <string name="signing_schemes_v3">V3 (поддержка ротации ключей)</string>
+    <string name="signing_schemes_v3_summary">Поддерживается на Android 9 и более поздних версиях</string>
+    <string name="signing_schemes_v3_unsupported">Не поддерживается на этом устройстве</string>
     <string name="settings_main_extract_archives">Разархивировать APK файлы</string>
     <string name="settings_main_extract_archives_summary">Разархивировать APK из .zip/.apks архивов во временные файлы перед установкой. Если отключено, BAI будет устанавливать APK напрямую из архива без создания временных файлов. Не рекомендуется включать</string>
     <string name="settings_main_use_zipfile">Использовать ZipFile API</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">Светлая тема</string>
     <string name="auto_theme_dark_theme">Тёмная тема</string>
     <string name="auto_theme_selection_hint">Нажмите для изменения</string>
-    <string name="about_author">by polychromaticfox</string>
+    <string name="about_author">Поддерживается Sumon Kayal\nОтветвление SAI от polychromaticfox</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Лицензии</string>
     <string name="about_translate">Помочь перевести BAI</string>
     <string name="about_privacy">Политика конфиденциальности</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">Root-доступ недоступен на этом устройстве.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku недоступен или разрешение не предоставлено.</string>
 
+    <string name="settings_main_launcher_icon">Значок приложения</string>
+    <string name="launcher_icon_default">Оригинальный</string>
+    <string name="launcher_icon_navy">Тёмно-синий</string>
+    <string name="launcher_icon_mint">Мятный</string>
+    <string name="launcher_icon_change_failed">Не удалось изменить значок приложения.</string>
 </resources>

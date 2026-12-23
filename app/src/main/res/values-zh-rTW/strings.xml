@@ -21,7 +21,7 @@
     <string name="installer_installation_failed">App 未安裝</string>
     <string name="installer_installation_in_progress">安裝中…</string>
     <string name="installer_install_apks">安裝APK</string>
-    <string name="installer_help"><b>What is BAI?</b>\nBAI (Bundle APKs Installer) is an app that lets you install multiple APKs as if it was a single package. This is useful for installing apps that are distributed as App Bundles since Android provides no built-in way to install them from sources other than Google Play.\n\n<b>How to use BAI?</b>\nClick \"Install APKs\" button and select base APK and additional configuration-specific APKs or a ZIP archive that contains all required APKs, then click \"Select\" button to start installation process.\n\n<b>.apks</b>\nYou can rename a . zip archive that contains .apk files to .apks (eg: somesplitapp.zip -&gt; somesplitapp.apks), so it can be opened with BAI from other apps.</string>
+    <string name="installer_help"><b>什麼是 BAI？</b>\nBAI（Bundle APKs Installer）是一款可讓您將多個 APK 視為單一套件來安裝的應用程式。由於 Android 沒有內建功能可從 Google Play 以外的來源安裝 App Bundle，這對安裝以 App Bundle 發行的應用程式很有幫助。\n\n<b>如何使用 BAI？</b>\n點選「安裝 APK」按鈕，選取基礎 APK 與其他設定專用 APK，或包含所有必要 APK 的 ZIP 壓縮檔，然後點選「選取」以開始安裝。\n\n<b>.apks</b>\n您可以將包含 .apk 檔案的 .zip 壓縮檔重新命名為 .apks（例如：somesplitapp.zip -&gt; somesplitapp.apks），以便從其他應用程式使用 BAI 開啟。\n\n<b>從外部儲存空間安裝應用程式</b>\n長按安裝按鈕，即可透過支援外部儲存空間的系統檔案選擇器選取檔案。</string>
     <string name="installer_pick_apks">選擇要安裝的文件</string>
     <string name="installer_app_installed">App 已安裝</string>
     <string name="installer_open">打開</string>
@@ -72,15 +72,15 @@
     <string name="installer_rootless_error2_install_failed_no_shared_user">套件要求的共享使用者不存在</string>
     <string name="installer_rootless_error2_install_failed_update_incompatible">應用程式簽章與已安裝之同套件名稱應用程式的簽章不符</string>
     <string name="installer_rootless_error2_install_failed_shared_user_incompatible">應用程式要求了已存在的共享使用者，但兩者的簽章不符</string>
-    <string name="installer_rootless_error2_install_failed_missing_shared_library">App has requested a shared library that is not installed on the device</string>
+    <string name="installer_rootless_error2_install_failed_missing_shared_library">應用程式要求使用系統尚未安裝的共用程式庫</string>
     <string name="installer_rootless_error2_install_failed_replace_couldnt_delete">系統無法刪除此套件的舊版本</string>
     <string name="installer_rootless_error2_install_failed_dexopt">在最佳化與驗證套件 dex 檔案時安裝失敗，可能是因為儲存空間不足或驗證失敗</string>
     <string name="installer_rootless_error2_install_failed_older_sdk">裝置的 Android 版本低於套件所要求</string>
     <string name="installer_rootless_error2_install_failed_conflicting_provider">套件包含的內容提供者，其權限與系統中已安裝的內容提供者相同</string>
     <string name="installer_rootless_error2_install_failed_newer_sdk">裝置的 Android 版本高於套件所要求</string>
-    <string name="installer_rootless_error2_install_failed_test_only">Installed package is test-only and INSTALL_ALLOW_TEST flag was not supplied</string>
+    <string name="installer_rootless_error2_install_failed_test_only">此套件僅供測試，且未提供 INSTALL_ALLOW_TEST 旗標</string>
     <string name="installer_rootless_error2_install_failed_cpu_abi_incompatible">套件未包含與此裝置 CPU 相容的原生程式碼</string>
-    <string name="installer_rootless_error2_install_failed_missing_feature">Package requires a feature that is not supported by this device</string>
+    <string name="installer_rootless_error2_install_failed_missing_feature">套件需要此裝置不支援的功能</string>
     <!-- no idea what this means, don't wanna dig android sources deeper for this -->
     <string name="installer_rootless_error2_install_failed_container_error">無法在外部儲存媒體上存取安全容器的掛載點</string>
     <string name="installer_rootless_error2_install_failed_invalid_install_location">套件無法安裝至指定位置</string>
@@ -92,7 +92,7 @@
     <string name="installer_rootless_error2_install_failed_uid_changed">套件被指派了與先前不同的 UID</string>
     <string name="installer_rootless_error2_install_failed_version_downgrade">已安裝此套件的較新版本</string>
     <string name="installer_rootless_error2_install_failed_permission_model_downgrade">新版本的套件不支援執行階段權限，但目前安裝的版本支援</string>
-    <string name="installer_rootless_error2_install_failed_sandbox_version_downgrade">New version of the package requires a lower sandbox version than the currently installed version of this package</string>
+    <string name="installer_rootless_error2_install_failed_sandbox_version_downgrade">新版套件所需的沙箱版本低於目前已安裝套件使用的版本</string>
     <string name="installer_rootless_error2_install_failed_missing_split">套件需要分割檔，但未提供</string>
     <string name="installer_rootless_error2_install_parse_failed_not_apk">提供的檔案不是 APK 檔案</string>
     <string name="installer_rootless_error2_install_parse_failed_bad_manifest">無法擷取 APK 資訊清單</string>
@@ -111,9 +111,9 @@
     <string name="installer_rootless_error2_install_failed_aborted">安裝已被使用者取消或中止</string>
     <string name="installer_rootless_error2_install_failed_instant_app_invalid">與即用應用程式搭配時不支援此操作</string>
     <string name="installer_rootless_error2_install_failed_bad_dex_metadata">Dex 中繼資料檔案無效，或找不到與之對應的 APK 檔案</string>
-    <string name="installer_rootless_error2_install_failed_bad_signature">There\'s some problem with APK signature</string>
+    <string name="installer_rootless_error2_install_failed_bad_signature">APK 簽名有問題</string>
     <string name="installer_rootless_error2_install_failed_other_staged_session_in_progress">此套件名稱已有套件安裝器工作階段正在提交</string>
-    <string name="installer_rootless_error2_install_failed_multipackage_inconsistency">One of the child package installer sessions does not match the parent session in respect to staged or rollback enabled parameters</string>
+    <string name="installer_rootless_error2_install_failed_multipackage_inconsistency">其中一個子套件安裝工作階段的分階段安裝或啟用回復參數與父套件安裝工作階段不一致</string>
     <string name="installer_rootless_error2_install_failed_wrong_installed_version">已安裝套件的要求版本與實際安裝版本不符</string>
     <string name="backup_backup">備份</string>
     <string name="backup_batch_backup">批次備份</string>
@@ -128,7 +128,7 @@
     <string name="backup_search_hint">搜索應用</string>
     <string name="backup_search_splits_only">僅 Split APK</string>
     <string name="backup_search_show_system_apps">顯示系統應用</string>
-    <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in BAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nBAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently BAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nBAI doesn\'t automatically keep track of external changes done to files in the backup directory. So, if you\'ve changed them outside of BAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
+    <string name="backup_warning"><b>受管理的備份功能目前處於 Beta 測試階段。請在 BAI 的 GitHub 儲存庫中回報問題（可在關於畫面找到連結）</b>\n\n<b>備份檔案格式</b>\nBAI 將應用程式備份成 .apks 檔案（包含 .apk 檔案的 ZIP 壓縮檔），並在壓縮檔中加入應用程式名稱和圖示等中繼資料。備份的 .apks 檔案仍可像一般 .apks 檔案一樣安裝，因為它們就是一般的 .apks 檔案，只是壓縮檔中有一些安裝程式會忽略的額外檔案。\n\n<b>備份內容</b>\n目前 BAI 僅備份應用程式的 APK 檔案（不包含資料、obb 等）。\n\n<b>備份目錄的外部變更</b>\nBAI 不會自動追蹤從外部對備份目錄中檔案所做的變更。如果您在 BAI 以外變更過這些檔案，請使用備份畫面右上角三點選單中的重新建立索引選項，重新掃描備份目錄。\n\n<b>您隨時可以從備份畫面右上角的三點選單開啟此說明</b></string>
     <string name="backup_export_all_splits">備份所有分割 APK</string>
     <string name="backup_export_all_splits_prompt">要備份所有分割 APK 嗎？</string>
     <string name="backup_export_selected_apps_prompt">要備份選取的 %d 個應用程式嗎？</string>
@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">APK 檔案</string>
     <string name="backup_component_unknown">類型為 "%s" 的未知元件</string>
     <string name="backup_lbs_provider_name">本機儲存空間</string>
-    <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with BAI 3.10+ in the selected directory will be indexed as backups. Default directory for backups prior to BAI 4.0 used to be Internal Storage &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">請選取用於儲存備份的目錄。所選目錄中由 SAI 3.10+ 或 BAI 4.6+ 匯出的 .apks 檔案將建立備份索引。SAI 的預設備份目錄為內部儲存空間 &gt; SAI。</string>
     <string name="backup_lbs_select_dir">選擇目錄</string>
     <string name="backup_lbs_current_dir">目前的備份目錄：%s\n\n注意：BAI 只會顯示目前所選目錄中的備份。</string>
     <string name="backup_settings">備份設定</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">無法獲取 Root訪問權限</string>
     <string name="settings_main_sign_apks">簽名 APK</string>
     <string name="settings_main_sign_apks_summary">安裝前簽名APK。</string>
+    <string name="settings_main_signing_key">簽名金鑰</string>
+    <string name="signing_key_none">尚未設定簽名金鑰</string>
+    <string name="signing_key_fingerprint">目前金鑰（SHA-256）</string>
+    <string name="signing_key_formats">PKCS#8 私密金鑰 + X.509 憑證（DER 或 PEM），例如 key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">密碼（如有需要）</string>
+    <string name="signing_key_import">匯入</string>
+    <string name="signing_key_regenerate">產生新金鑰</string>
+    <string name="signing_key_regenerate_warning">產生新金鑰後，使用此金鑰簽名的 APK 將無法作為使用舊金鑰簽名之應用程式的更新進行安裝。</string>
+    <string name="signing_key_updated">簽名金鑰已更新</string>
+    <string name="signing_key_error">錯誤：%1$s</string>
+    <string name="settings_main_signature_schemes">簽名方案</string>
+    <string name="signing_schemes_note">如果選取的方案無法產生可安裝的 APK，BAI 會自動補上缺少的簽名方案。</string>
+    <string name="signing_schemes_v1">V1（JAR 簽名）</string>
+    <string name="signing_schemes_v1_summary">僅在 Android 6 及更早版本上安裝時需要；會增加 APK 的大小</string>
+    <string name="signing_schemes_v2">V2（整個 APK 簽名）</string>
+    <string name="signing_schemes_v2_summary">Android 7 及更新版本支援</string>
+    <string name="signing_schemes_v3">V3（支援金鑰輪替）</string>
+    <string name="signing_schemes_v3_summary">Android 9 及更新版本支援</string>
+    <string name="signing_schemes_v3_unsupported">此裝置不支援</string>
     <string name="settings_main_extract_archives">從壓縮包中提取APK</string>
     <string name="settings_main_extract_archives_summary">在安裝之前，將 .zip/.apks 壓縮包中的 APK文件 解壓縮到臨時文件中。如果禁用，BAI將直接從沒有臨時文件的壓縮包中安裝APK。不建議啟用</string>
     <string name="settings_main_use_zipfile">使用 ZipFile API</string>
@@ -229,8 +248,8 @@
     <string name="settings_main_auto_theme_picker">選擇主題</string>
     <string name="settings_main_auto_theme_picker_summary">目前淺色主題: %1$s\n目前深色主題: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">請注意，在低於 Q 的 Android 版本上，跟隨系統主題的功能可能無法正確運作</string>
-    <string name="settings_main_use_installerx">Pro mode</string>
-    <string name="settings_main_use_installerx_summary">Enable installer Pro mode that allows you to select parts to install from a .apks file (or other archives with multiple APK files). Please note that Pro mode is experimental and it may not work properly, feedback is welcome</string>
+    <string name="settings_main_use_installerx">專業模式</string>
+    <string name="settings_main_use_installerx_summary">啟用安裝程式的專業模式，讓您從 .apks 檔案或其他包含多個 APK 的壓縮檔中選取要安裝的部分。請注意，專業模式屬於實驗性功能，可能無法正常運作。歡迎提供意見回饋</string>
     <string name="settings_main_enable_analytics">分析資料</string>
     <string name="settings_main_enable_analytics_summary">允許 BAI 收集分析資料，例如應用程式使用資料與錯誤。您可以在「關於」畫面的隱私權政策中瞭解更多關於收集資料的詳情。在重新啟動 BAI 之前，變更此設定可能無法完全套用</string>
     <string name="settings_main_backup_settings">備份設定</string>
@@ -243,7 +262,7 @@
     <!-- These strings that start with "sss_" don't really have to be translated except for the warning maybe -->
     <string name="sss">超級秘密設定</string>
     <string name="sss_warning_title"><b>警告</b></string>
-    <string name="sss_warning_summary"><b>請勿擅自觸動此處選項！Don\'t touch anything here unless you know what you\'re doing. Some options here can break BAI or even damage your system</b></string>
+    <string name="sss_warning_summary"><b>除非您知道自己在做什麼，否則請勿變更此處的任何設定。部分選項可能導致 BAI 無法正常運作，甚至損壞您的系統</b></string>
     <string name="sss_dont_replace_dots_title">不要將點替換為逗號</string>
     <string name="sss_dont_replace_dots_summary">在備份檔案名稱中</string>
     <string name="sss_custom_install_create_title">自訂 install-create 指令</string>
@@ -254,7 +273,7 @@
     <string name="mi_continue_countdown">您可以在 %d 秒後繼續。</string>
     <string name="mi_continue">繼續</string>
     <string name="mi_miui_version">MIUI 版本 - %1$s (%2$d (%3$s))</string>
-    <string name="mi_consequences">Depending on your MIUI version, turning off MIUI optimization may do nothing, reset apps permissions or have other unexpected consequences</string>    <string name="installerx_dialog_title">自訂安裝</string>
+    <string name="mi_consequences">依據您的 MIUI 版本，關閉 MIUI 最佳化可能不會造成任何變化，也可能重設應用程式權限或產生其他未預期的後果</string>    <string name="installerx_dialog_title">自訂安裝</string>
     <string name="installerx_dialog_choose_filepicker">您要如何選擇要安裝的檔案？</string>
     <string name="installerx_dialog_loading">正在解析 APKs…</string>
     <string name="installerx_dialog_install">安裝</string>
@@ -281,7 +300,7 @@
     <string name="installerx_split_config_dpi_for_base">基礎 APK 的 %1$s (%2$d DPI) 資源</string>
     <string name="installerx_split_config_dpi_for_module">功能 "%3$s" 的 %1$s (%2$d DPI) 資源</string>
     <string name="installerx_category_unknown">未知</string>
-    <string name="installerx_category_unknown_desc">Split APK parts with unknown purpose, please open an issue on BAI\'s GitHub and attach this APK or at least a screenshot of parts names if you encounter this. It is highly recommended to install these parts unless you know their exact purpose</string>
+    <string name="installerx_category_unknown_desc">用途不明的分割 APK 部分。如果遇到這類部分，請在 BAI 的 GitHub 上建立問題並附上該 APK，或至少附上部分名稱的螢幕擷取畫面。除非您清楚其確切用途，否則強烈建議安裝這些部分</string>
     <string name="installerx_default_mess_resolver_error_unknown_extension">未預期的副檔名：%s</string>
     <string name="installerx_dsas_meta_resolver_error_no_manifest">在 APK 中找不到 AndroidManifest.xml</string>
     <string name="installerx_dsas_meta_resolver_error_dup_manifest_entry">在 AndroidManifest.xml 中發現重複的資訊清單項目</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">淺色主題</string>
     <string name="auto_theme_dark_theme">深色主題</string>
     <string name="auto_theme_selection_hint">輕敲以選擇</string>
-    <string name="about_author">由polychromaticfox開發</string>
+    <string name="about_author">由 Sumon Kayal 維護\n從 polychromaticfox 開發的 SAI 分支而來</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">許可證</string>
     <string name="about_translate">協助翻譯 BAI</string>
     <string name="about_privacy">隱私權政策</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">此裝置無法使用 root 存取權限。</string>
     <string name="settings_main_shizuku_unavailable">Shizuku 無法使用或尚未授予權限。</string>
 
+    <string name="settings_main_launcher_icon">應用程式圖示</string>
+    <string name="launcher_icon_default">原始</string>
+    <string name="launcher_icon_navy">海軍藍</string>
+    <string name="launcher_icon_mint">薄荷綠</string>
+    <string name="launcher_icon_change_failed">無法變更應用程式圖示。</string>
 </resources>

@@ -31,7 +31,7 @@
     <string name="installer_error_aborted">Installationen avbröts av användaren</string>
     <string name="installer_error_blocked">Installationen blockerades av %s</string>
     <string name="installer_error_blocked_device">enhet</string>
-    <string name="installer_error_conflict">Unable to install the app because it conflicts with an already installed app with same package name</string>
+    <string name="installer_error_conflict">Appen kan inte installeras eftersom den står i konflikt med en redan installerad app med samma paketnamn</string>
     <string name="installer_error_incompatible">Applikationen är inkompatibel med den här enheten</string>
     <string name="installer_error_bad_apks">APK-filerna du valde är ogiltiga</string>
     <string name="installer_error_storage">Inte tillräckligt med lagringsutrymme för att installera appen</string>
@@ -49,7 +49,7 @@
     <string name="installer_select_theme">Välj tema</string>
     <string name="installer_device">Enhet</string>
     <string name="installer_miui_warning_title">MIUI upptäckt</string>
-    <string name="installer_miui_warning_message"><b>Seriously, read this one-time warning!</b>\n\nSorry for taking your time, but I\'m really tired of people with MIUI who have been skipping the previous version of this warning.\n\nLooks like your device is running MIUI. MIUI is known for breaking standard Android API features and a lot of BAI users have reported installations failing on MIUI for no reason with \"Installation failed\". Usually it can be fixed by disabling MIUI optimizations in developer settings, which I suggest you should do.\n\nOf course you can try using BAI without disabling MIUI optimization, but if it doesn\'t work, try disabling it before complaining to me about failed installations. If your MIUI version doesn\'t have that toggle or it doesn\'t help, there\'s nothing I can do.\n\nThis issue is supposed to be fixed on MIUI 20.2.20 and up (xiaomi.eu and eu-based ROMs).</string>
+    <string name="installer_miui_warning_message"><b>Allvarligt talat, läs den här varningen som bara visas en gång!</b>\n\nUrsäkta att jag tar din tid, men jag är verkligen trött på MIUI-användare som har hoppat över den tidigare versionen av den här varningen.\n\nDet verkar som om din enhet kör MIUI. MIUI är känt för att få standardfunktioner i Androids API:er att sluta fungera. Många BAI-användare har rapporterat att installationer misslyckas utan uppenbar anledning med meddelandet ”Installationen misslyckades”. Problemet kan oftast lösas genom att inaktivera MIUI-optimeringar i utvecklaralternativen, vilket jag rekommenderar att du gör.\n\nDu kan naturligtvis prova att använda BAI utan att inaktivera MIUI-optimering, men om det inte fungerar bör du prova att inaktivera den innan du rapporterar misslyckade installationer till mig. Om din MIUI-version saknar det alternativet eller om det inte hjälper, finns det inget jag kan göra åt det.\n\nProblemet ska vara åtgärdat i MIUI 20.2.20 och senare (xiaomi.eu och ROM-versioner baserade på den europeiska versionen).</string>
     <string name="installer_miui_warning_open_dev_settings">Öppna utvecklarinställningar</string>
     <string name="installer_miui_warning_oof">Det går inte att öppna utvecklarinställningar. Du kan prova att öppna dem manuellt, använd Google för att ta reda på hur.</string>
     <string name="installer_unknown_app">Okänd app</string>
@@ -72,15 +72,15 @@
     <string name="installer_rootless_error2_install_failed_no_shared_user">Delad användare som begärts av paketet finns inte</string>
     <string name="installer_rootless_error2_install_failed_update_incompatible">Appens signatur matchar inte signaturen för en redan installerad app med samma paketnamn</string>
     <string name="installer_rootless_error2_install_failed_shared_user_incompatible">Appen har begärt en redan befintlig delad användare, men deras signaturer matchar inte</string>
-    <string name="installer_rootless_error2_install_failed_missing_shared_library">App has requested a shared library that is not installed on the device</string>
+    <string name="installer_rootless_error2_install_failed_missing_shared_library">Appen har begärt ett delat bibliotek som inte är installerat i systemet</string>
     <string name="installer_rootless_error2_install_failed_replace_couldnt_delete">Systemet kunde inte ta bort den tidigare versionen av det här paketet</string>
     <string name="installer_rootless_error2_install_failed_dexopt">Installationen misslyckades vid optimering och validering av paketets dex-filer, antingen på grund av otillräckligt lagringsutrymme eller att valideringen misslyckades</string>
     <string name="installer_rootless_error2_install_failed_older_sdk">Enhetens Android-version är lägre än vad paketet kräver</string>
     <string name="installer_rootless_error2_install_failed_conflicting_provider">Paketet innehåller en innehållsleverantör med samma auktoritet som en leverantör som redan är installerad i systemet</string>
     <string name="installer_rootless_error2_install_failed_newer_sdk">Enhetens Android-version är högre än vad paketet kräver</string>
-    <string name="installer_rootless_error2_install_failed_test_only">Installed package is test-only and INSTALL_ALLOW_TEST flag was not supplied</string>
+    <string name="installer_rootless_error2_install_failed_test_only">Paketet är endast avsett för testning och flaggan INSTALL_ALLOW_TEST angavs inte</string>
     <string name="installer_rootless_error2_install_failed_cpu_abi_incompatible">Paketet innehåller ingen inbyggd kod som är kompatibel med den här enhetens CPU</string>
-    <string name="installer_rootless_error2_install_failed_missing_feature">Package requires a feature that is not supported by this device</string>
+    <string name="installer_rootless_error2_install_failed_missing_feature">Paketet kräver en funktion som inte stöds av enheten</string>
     <!-- no idea what this means, don't wanna dig android sources deeper for this -->
     <string name="installer_rootless_error2_install_failed_container_error">Säker monteringspunkt för container kunde inte nås på externt media</string>
     <string name="installer_rootless_error2_install_failed_invalid_install_location">Paketet kunde inte installeras på den angivna platsen</string>
@@ -92,7 +92,7 @@
     <string name="installer_rootless_error2_install_failed_uid_changed">Paketet tilldelades ett annat UID än det tidigare hade</string>
     <string name="installer_rootless_error2_install_failed_version_downgrade">En nyare version av detta paket är redan installerat</string>
     <string name="installer_rootless_error2_install_failed_permission_model_downgrade">Den nya versionen av paketet saknar stöd för runtime-behörigheter, men den installerade versionen har det</string>
-    <string name="installer_rootless_error2_install_failed_sandbox_version_downgrade">New version of the package requires a lower sandbox version than the currently installed version of this package</string>
+    <string name="installer_rootless_error2_install_failed_sandbox_version_downgrade">Den nya paketversionen kräver en äldre sandlådeversion än den som för närvarande är installerad</string>
     <string name="installer_rootless_error2_install_failed_missing_split">Paketet kräver splits, men det finns inga med</string>
     <string name="installer_rootless_error2_install_parse_failed_not_apk">Den angivna filen är inte en APK-fil</string>
     <string name="installer_rootless_error2_install_parse_failed_bad_manifest">Kunde inte hämta APK-manifest</string>
@@ -113,7 +113,7 @@
     <string name="installer_rootless_error2_install_failed_bad_dex_metadata">Dex-metadatafilen är ogiltig eller så finns ingen matchande APK-fil för en dex-metadatafil</string>
     <string name="installer_rootless_error2_install_failed_bad_signature">Där är något problem med APK-signaturen</string>
     <string name="installer_rootless_error2_install_failed_other_staged_session_in_progress">Det finns redan en paketinstallerarsession som checkas in för det här paketnamnet</string>
-    <string name="installer_rootless_error2_install_failed_multipackage_inconsistency">One of the child package installer sessions does not match the parent session in respect to staged or rollback enabled parameters</string>
+    <string name="installer_rootless_error2_install_failed_multipackage_inconsistency">En av de underordnade paketinstalleringssessionerna matchar inte den överordnade sessionen vad gäller parametrarna för stegvis installation eller aktiverad återställning</string>
     <string name="installer_rootless_error2_install_failed_wrong_installed_version">Den krävda versionen av ett redan installerat paket matchar inte den faktiska versionen av det installerade paketet</string>
     <string name="backup_backup">Säkerhetskopia</string>
     <string name="backup_batch_backup">Batch-säkerhetskopiering</string>
@@ -128,7 +128,7 @@
     <string name="backup_search_hint">Sök appar</string>
     <string name="backup_search_splits_only">Endast delade APKs</string>
     <string name="backup_search_show_system_apps">Visa systemappar</string>
-    <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in BAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nBAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently BAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nBAI doesn\'t automatically keep track of external changes done to files in the backup directory. So, if you\'ve changed them outside of BAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
+    <string name="backup_warning"><b>Hanterade säkerhetskopior är för närvarande i betaversion. Rapportera problem i BAI:s GitHub-repo (länken finns på informationsskärmen)</b>\n\n<b>Filformat för säkerhetskopior</b>\nBAI säkerhetskopierar appar som .apks-filer (ZIP-arkiv med .apk-filer) och lägger till metadata som appnamn och ikon i arkivet. Säkerhetskopierade .apks-filer kan fortfarande installeras som vanliga .apks-filer, eftersom de är vanliga .apks-filer bortsett från några extra filer i arkivet som installeraren ignorerar.\n\n<b>Vad som säkerhetskopieras</b>\nFör närvarande säkerhetskopierar BAI endast apparnas APK-filer (inte data, obb-filer osv.).\n\n<b>Externa ändringar av katalogen för säkerhetskopior</b>\nBAI håller inte automatiskt reda på externa ändringar av filer i katalogen för säkerhetskopior. Om du har ändrat dem utanför BAI använder du alternativet för omindexering i menyn med tre punkter längst upp till höger på skärmen för säkerhetskopior för att genomsöka katalogen igen.\n\n<b>Du kan alltid öppna den här hjälpen via menyn med tre punkter längst upp till höger på skärmen för säkerhetskopior</b></string>
     <string name="backup_export_all_splits">Säkerhetskopiera alla split APKs</string>
     <string name="backup_export_all_splits_prompt">Vill du säkerhetskopiera alla split APKs?</string>
     <string name="backup_export_selected_apps_prompt">Vill du säkerhetskopiera %d valda appar?</string>
@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">APK-filer</string>
     <string name="backup_component_unknown">Okänd komponent av typen \"%s\"</string>
     <string name="backup_lbs_provider_name">Lokal lagring</string>
-    <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with BAI 3.10+ in the selected directory will be indexed as backups. Default directory for backups prior to BAI 4.0 used to be Internal Storage &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Välj en katalog för lagring av säkerhetskopior. .apks-filer som exporterats med SAI 3.10+ eller BAI 4.6+ i den valda katalogen indexeras som säkerhetskopior. Standardkatalogen för säkerhetskopior i SAI var Intern lagring &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Välj katalog</string>
     <string name="backup_lbs_current_dir">Aktuell katalog för säkerhetskopior: %s\n\nObs: BAI visar endast säkerhetskopior från den valda katalogen.</string>
     <string name="backup_settings">Inställningar för säkerhetskopiering</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">Det gick inte att få root-åtkomst</string>
     <string name="settings_main_sign_apks">Signera APKs</string>
     <string name="settings_main_sign_apks_summary">Signera APKs innan installationen</string>
+    <string name="settings_main_signing_key">Signeringsnyckel</string>
+    <string name="signing_key_none">Ingen signeringsnyckel har konfigurerats</string>
+    <string name="signing_key_fingerprint">Aktuell nyckel (SHA-256)</string>
+    <string name="signing_key_formats">Privat PKCS#8-nyckel + X.509-certifikat (DER eller PEM), t.ex. key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Lösenord (om det krävs)</string>
+    <string name="signing_key_import">Importera</string>
+    <string name="signing_key_regenerate">Generera en ny nyckel</string>
+    <string name="signing_key_regenerate_warning">Om du genererar en ny nyckel kan APK-filer som signerats med den inte installeras som uppdateringar av appar som signerats med den tidigare nyckeln.</string>
+    <string name="signing_key_updated">Signeringsnyckeln har uppdaterats</string>
+    <string name="signing_key_error">Fel: %1$s</string>
+    <string name="settings_main_signature_schemes">Signaturscheman</string>
+    <string name="signing_schemes_note">Om ditt val inte ger en installerbar APK lägger BAI automatiskt till det som saknas.</string>
+    <string name="signing_schemes_v1">V1 (JAR-signering)</string>
+    <string name="signing_schemes_v1_summary">Behövs bara för installationer på Android 6 och äldre; ökar APK-filens storlek</string>
+    <string name="signing_schemes_v2">V2 (signering av hela APK-filen)</string>
+    <string name="signing_schemes_v2_summary">Stöds på Android 7 och senare</string>
+    <string name="signing_schemes_v3">V3 (stöd för nyckelrotation)</string>
+    <string name="signing_schemes_v3_summary">Stöds på Android 9 och senare</string>
+    <string name="signing_schemes_v3_unsupported">Stöds inte på den här enheten</string>
     <string name="settings_main_extract_archives">Extrahera APKs från arkiv</string>
     <string name="settings_main_extract_archives_summary">Extrahera APK-filer från .zip/.apks-arkiv till temporära filer innan de installeras. Om inaktiverat installerar BAI APKs direkt från arkiv utan temp-filer. Rekommenderas inte att aktivera</string>
     <string name="settings_main_use_zipfile">Använd ZipFile-API</string>
@@ -221,7 +240,7 @@
     <string name="settings_category_main_parser">Tolkare</string>
     <string name="settings_category_main_export">Säkerhetskopiering</string>
     <string name="settings_category_main_other">Annat</string>
-    <string name="settings_category_main_ui">UI</string>
+    <string name="settings_category_main_ui">Användargränssnitt</string>
     <string name="settings_main_ui_show_app_features">Visa appfunktioner</string>
     <string name="settings_main_ui_show_app_features_summary">Visa kontextuella app-funktionsmärken på skärmen för säkerhetskopior</string>
     <string name="settings_main_ui_theme">Tema</string>    <string name="settings_main_auto_theme">Automatisk tema</string>
@@ -230,7 +249,7 @@
     <string name="settings_main_auto_theme_picker_summary">Nuvarande ljust tema: %1$s\nNuvarande mörkt tema: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">Observera att följa systemtemat kanske inte fungerar korrekt på Android-versioner lägre än Q</string>
     <string name="settings_main_use_installerx">Pro-läge</string>
-    <string name="settings_main_use_installerx_summary">Enable installer Pro mode that allows you to select parts to install from a .apks file (or other archives with multiple APK files). Please note that Pro mode is experimental and it may not work properly, feedback is welcome</string>
+    <string name="settings_main_use_installerx_summary">Aktivera installerarens proffsläge som låter dig välja vilka delar som ska installeras från en .apks-fil eller andra arkiv med flera APK-filer. Observera att proffsläget är experimentellt och kanske inte fungerar korrekt. Feedback är välkommen</string>
     <string name="settings_main_enable_analytics">Analys</string>
     <string name="settings_main_enable_analytics_summary">Tillåt BAI att samla in analysdata som appanvändningsdata och fel. Du kan läsa mer om data som samlas in i sekretesspolicyn, som du hittar på om-skärmen. Ändring av den här inställningen kanske inte tillämpas fullt ut förrän du startar om BAI</string>
     <string name="settings_main_backup_settings">Inställningar för säkerhetskopiering</string>
@@ -243,7 +262,7 @@
     <!-- These strings that start with "sss_" don't really have to be translated except for the warning maybe -->
     <string name="sss">Superhemliga inställningar</string>
     <string name="sss_warning_title"><b>VARNING</b></string>
-    <string name="sss_warning_summary"><b>Don\'t touch anything here unless you know what you\'re doing. Some options here can break BAI or even damage your system</b></string>
+    <string name="sss_warning_summary"><b>Ändra ingenting här om du inte vet vad du gör. Vissa alternativ kan göra att BAI slutar fungera eller till och med skada ditt system</b></string>
     <string name="sss_dont_replace_dots_title">Ersätt inte punkter med kommatecken</string>
     <string name="sss_dont_replace_dots_summary">I filnamn för säkerhetskopia</string>
     <string name="sss_custom_install_create_title">Anpassat install-create-kommando</string>
@@ -254,7 +273,7 @@
     <string name="mi_continue_countdown">Du kan fortsätta om %d s.</string>
     <string name="mi_continue">Fortsätt</string>
     <string name="mi_miui_version">MIUI-version - %1$s (%2$d (%3$s))</string>
-    <string name="mi_consequences">Depending on your MIUI version, turning off MIUI optimization may do nothing, reset apps permissions or have other unexpected consequences</string>    <string name="installerx_dialog_title">Anpassa installationen</string>
+    <string name="mi_consequences">Beroende på MIUI-version kan inaktivering av MIUI-optimering sakna effekt, återställa appbehörigheter eller få andra oväntade följder</string>    <string name="installerx_dialog_title">Anpassa installationen</string>
     <string name="installerx_dialog_choose_filepicker">Hur vill du välja filer att installera?</string>
     <string name="installerx_dialog_loading">Parsrar APKs…</string>
     <string name="installerx_dialog_install">Installera</string>
@@ -281,7 +300,7 @@
     <string name="installerx_split_config_dpi_for_base">%1$s (%2$d DPI) resurser för bas-APK</string>
     <string name="installerx_split_config_dpi_for_module">%1$s (%2$d DPI) resurser för funktionen \"%3$s\"</string>
     <string name="installerx_category_unknown">Okänd</string>
-    <string name="installerx_category_unknown_desc">Split APK parts with unknown purpose, please open an issue on BAI\'s GitHub and attach this APK or at least a screenshot of parts names if you encounter this. It is highly recommended to install these parts unless you know their exact purpose</string>
+    <string name="installerx_category_unknown_desc">Delade APK-delar med okänt syfte. Om du stöter på dem kan du öppna ett ärende på BAI:s GitHub och bifoga APK-filen eller åtminstone en skärmbild av delarnas namn. Vi rekommenderar starkt att du installerar delarna om du inte känner till deras exakta syfte</string>
     <string name="installerx_default_mess_resolver_error_unknown_extension">Oväntad filändelse: %s</string>
     <string name="installerx_dsas_meta_resolver_error_no_manifest">Hittade inte AndroidManifest.xml i en APK</string>
     <string name="installerx_dsas_meta_resolver_error_dup_manifest_entry">Hittade dubbla manifestinlägg i AndroidManifest.xml</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">Ljust tema</string>
     <string name="auto_theme_dark_theme">Mörkt tema</string>
     <string name="auto_theme_selection_hint">Tryck för att ändra</string>
-    <string name="about_author">av polychromaticfox</string>
+    <string name="about_author">Underhålls av Sumon Kayal\nEn förgrening av SAI av polychromaticfox</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Licenser</string>
     <string name="about_translate">Hjälp till att översätta BAI</string>
     <string name="about_privacy">Integritetspolicy</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">Root-åtkomst är inte tillgänglig på den här enheten.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku är inte tillgängligt eller så har behörighet inte beviljats.</string>
 
+    <string name="settings_main_launcher_icon">Appikon</string>
+    <string name="launcher_icon_default">Original</string>
+    <string name="launcher_icon_navy">Marinblå</string>
+    <string name="launcher_icon_mint">Mintgrön</string>
+    <string name="launcher_icon_change_failed">Det gick inte att ändra appikonen.</string>
 </resources>

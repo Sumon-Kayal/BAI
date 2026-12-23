@@ -29,6 +29,7 @@ Splits BAI into two platform generations built from one codebase, and finishes w
 
 ### Fixed
 
+- **Localization**: Added 456 missing launcher-icon and signing translations across all 19 non-English locales and corrected 125 existing strings, including untranslated help, backup version references, and maintainer attribution. All locales now contain every translatable application string and array.
 - The current rootless installer uses one package-scoped mutable status callback per session, allowing PackageInstaller to supply session/status extras and Android 15+ to accept the callback.
 - Preserve package identity on multi-result installations and address FlexFilter review findings, including selection persistence, rendering, filter failure recovery and suppression of superseded results.
 - Enable v1 APK re-signing on Android 6, which cannot verify APKs signed with only v2/v3.

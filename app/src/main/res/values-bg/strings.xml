@@ -189,7 +189,7 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="backup_component_apk_files">Файлове на APK</string>
     <string name="backup_component_unknown">Неизвестен компонент от тип \"%s\"</string>
     <string name="backup_lbs_provider_name">Локално съхранение</string>
-    <string name="backup_lbs_warning_no_dir">Изберете директория, в която да се съхраняват архивите. .apks файлове, изнесени с BAI 3.10+ в избраната директория ще бъдат индексирани като резервни копия. Директория по подразбиране за резервни копия преди BAI 4.0 е била вътрешна памет &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Изберете директория за съхранение на резервните копия. Файловете .apks, експортирани със SAI 3.10+ или BAI 4.6+ в избраната директория, ще бъдат индексирани като резервни копия. Директорията по подразбиране за резервните копия на SAI беше Вътрешна памет &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Избор на директория</string>
     <string name="backup_lbs_current_dir">Текуща директория за архивиране: %s\n\nБележка: BAI ще показва само архиви от текущо избраната директория.</string>
     <string name="backup_settings">Настройки за архивиране</string>
@@ -211,6 +211,25 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="settings_main_use_root_error">Не успя да получи root-достъп</string>
     <string name="settings_main_sign_apks">Подписвай APK</string>
     <string name="settings_main_sign_apks_summary">Подписвай APK преди инсталиране</string>
+    <string name="settings_main_signing_key">Ключ за подписване</string>
+    <string name="signing_key_none">Няма настроен ключ за подписване</string>
+    <string name="signing_key_fingerprint">Текущ ключ (SHA-256)</string>
+    <string name="signing_key_formats">Частен ключ PKCS#8 + сертификат X.509 (DER или PEM), напр. key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Парола (ако е необходима)</string>
+    <string name="signing_key_import">Импортиране</string>
+    <string name="signing_key_regenerate">Генериране на нов ключ</string>
+    <string name="signing_key_regenerate_warning">Ако генерирате нов ключ, APK файловете, подписани с него, няма да могат да се инсталират като актуализации на приложения, подписани с предишния ключ.</string>
+    <string name="signing_key_updated">Ключът за подписване е обновен</string>
+    <string name="signing_key_error">Грешка: %1$s</string>
+    <string name="settings_main_signature_schemes">Схеми за подписване</string>
+    <string name="signing_schemes_note">Ако изборът ви не създаде APK, който може да се инсталира, BAI автоматично ще добави липсващото.</string>
+    <string name="signing_schemes_v1">V1 (подписване на JAR)</string>
+    <string name="signing_schemes_v1_summary">Необходима е само за инсталиране на Android 6 и по-стари версии; увеличава размера на APK</string>
+    <string name="signing_schemes_v2">V2 (подписване на целия APK)</string>
+    <string name="signing_schemes_v2_summary">Поддържа се на Android 7 и по-нови версии</string>
+    <string name="signing_schemes_v3">V3 (поддръжка на ротация на ключове)</string>
+    <string name="signing_schemes_v3_summary">Поддържа се на Android 9 и по-нови версии</string>
+    <string name="signing_schemes_v3_unsupported">Не се поддържа на това устройство</string>
     <string name="settings_main_extract_archives">Разархивирай APK файлове</string>
     <string name="settings_main_extract_archives_summary">Разархивирай APK от .zip/.apks архиви във временни файлове преди инсталиране. Ако е изключено, BAI ще инсталира APK направо от архива без създаване на временни файлове. Не се препоръчва включване</string>
     <string name="settings_main_use_zipfile">Използвай ZipFile API</string>
@@ -333,7 +352,7 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="auto_theme_light_theme">Светла тема</string>
     <string name="auto_theme_dark_theme">Тъмна тема</string>
     <string name="auto_theme_selection_hint">Докоснете за промяна</string>
-    <string name="about_author">от polychromaticfox</string>
+    <string name="about_author">Поддържа се от Sumon Kayal\nБазирано на SAI от polychromaticfox</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Лицензи</string>
     <string name="about_translate">Помогнете с превода на BAI</string>
     <string name="about_privacy">Политика за поверителност</string>
@@ -346,4 +365,9 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="settings_main_root_unavailable">Root достъпът не е наличен на това устройство.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku не е наличен или не е предоставено разрешение.</string>
 
+    <string name="settings_main_launcher_icon">Икона на приложението</string>
+    <string name="launcher_icon_default">Оригинална</string>
+    <string name="launcher_icon_navy">Тъмносиня</string>
+    <string name="launcher_icon_mint">Ментовозелена</string>
+    <string name="launcher_icon_change_failed">Иконата на приложението не можа да бъде променена.</string>
 </resources>

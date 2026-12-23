@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">APK Dosyaları</string>
     <string name="backup_component_unknown">\"%s\" türüne sahip bilinmeyen bileşen</string>
     <string name="backup_lbs_provider_name">Yerel depolama</string>
-    <string name="backup_lbs_warning_no_dir">Lütfen yedekleri saklamak için bir dizin seçin. Seçilen dizinde BAI 3.10+ ile dışa aktarılan .apks dosyaları yedek olarak dizine eklenir. BAI 4.0\'dan önceki yedekler için varsayılan dizin, Dahili Depolama &gt; BAI idi</string>
+    <string name="backup_lbs_warning_no_dir">Yedekleri saklamak için bir klasör seçin. Seçilen klasörde SAI 3.10+ veya BAI 4.6+ ile dışa aktarılan .apks dosyaları yedek olarak dizine eklenecektir. SAI için varsayılan yedek klasörü Dahili depolama &gt; SAI idi.</string>
     <string name="backup_lbs_select_dir">Dizin seç</string>
     <string name="backup_lbs_current_dir">Geçerli yedek dizini: %s\n\nNot: BAI yalnızca seçili dizindeki yedekleri gösterir.</string>
     <string name="backup_settings">Yedekleme ayarları</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">Root erişimi alınamıyor</string>
     <string name="settings_main_sign_apks">APK\'ları imzala</string>
     <string name="settings_main_sign_apks_summary">Yüklemeden önce APK\'ları imzalar</string>
+    <string name="settings_main_signing_key">İmzalama anahtarı</string>
+    <string name="signing_key_none">İmzalama anahtarı yapılandırılmamış</string>
+    <string name="signing_key_fingerprint">Mevcut anahtar (SHA-256)</string>
+    <string name="signing_key_formats">PKCS#8 özel anahtarı + X.509 sertifikası (DER veya PEM), ör. key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Parola (gerekliyse)</string>
+    <string name="signing_key_import">İçe aktar</string>
+    <string name="signing_key_regenerate">Yeni anahtar oluştur</string>
+    <string name="signing_key_regenerate_warning">Yeni bir anahtar oluşturursanız bu anahtarla imzalanan APK dosyaları önceki anahtarla imzalanmış uygulamaların güncellemesi olarak yüklenemez.</string>
+    <string name="signing_key_updated">İmzalama anahtarı güncellendi</string>
+    <string name="signing_key_error">Hata: %1$s</string>
+    <string name="settings_main_signature_schemes">İmza şemaları</string>
+    <string name="signing_schemes_note">Seçiminiz yüklenebilir bir APK oluşturmazsa BAI eksik olanları otomatik olarak ekler.</string>
+    <string name="signing_schemes_v1">V1 (JAR imzalama)</string>
+    <string name="signing_schemes_v1_summary">Yalnızca Android 6 ve daha eski sürümlere yüklemek için gereklidir; APK boyutunu artırır</string>
+    <string name="signing_schemes_v2">V2 (APK dosyasının tamamını imzalama)</string>
+    <string name="signing_schemes_v2_summary">Android 7 ve üzeri sürümlerde desteklenir</string>
+    <string name="signing_schemes_v3">V3 (anahtar döndürme desteği)</string>
+    <string name="signing_schemes_v3_summary">Android 9 ve üzeri sürümlerde desteklenir</string>
+    <string name="signing_schemes_v3_unsupported">Bu cihazda desteklenmiyor</string>
     <string name="settings_main_extract_archives">APK\'ları arşivlerden çıkar</string>
     <string name="settings_main_extract_archives_summary">APK dosyalarını .zip/.apks arşivlerinden yüklemeden önce geçici dosyalara çıkartır. Devre dışı bırakılırsa BAI, APK\'ları geçici dosyalar olmadan doğrudan arşivlerden yükler. Etkinleştirilmesi önerilmez</string>
     <string name="settings_main_use_zipfile">ZipFile API\'sini kullan</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">Açık tema</string>
     <string name="auto_theme_dark_theme">Koyu tema</string>
     <string name="auto_theme_selection_hint">Değiştirmek için dokun</string>
-    <string name="about_author">polychromaticfox tarafından yazıldı</string>
+    <string name="about_author">Sumon Kayal tarafından sürdürülmektedir\npolychromaticfox tarafından geliştirilen SAI projesinin bir çatalıdır</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Lisanslar</string>
     <string name="about_translate">BAI\'yi çevirmeye yardım et</string>
     <string name="about_privacy">Gizlilik Politikası</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">Bu cihazda root erişimi kullanılamıyor.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku kullanılamıyor veya izin verilmedi.</string>
 
+    <string name="settings_main_launcher_icon">Uygulama simgesi</string>
+    <string name="launcher_icon_default">Orijinal</string>
+    <string name="launcher_icon_navy">Lacivert</string>
+    <string name="launcher_icon_mint">Nane yeşili</string>
+    <string name="launcher_icon_change_failed">Uygulama simgesi değiştirilemedi.</string>
 </resources>

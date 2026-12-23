@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="yes">はい</string>
-    <string name="no">No</string>
+    <string name="no">いいえ</string>
     <string name="cancel">キャンセル</string>
     <string name="ok">OK</string>
     <string name="help">ヘルプ</string>
@@ -129,7 +129,7 @@
     <string name="backup_search_hint">アプリを検索</string>
     <string name="backup_search_splits_only">Split APKのみ</string>
     <string name="backup_search_show_system_apps">システムアプリを表示</string>
-    <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in BAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nBAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently BAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nBAI doesn\'t automatically keep track of external changes done to files in the backup directory. So, if you\'ve changed them outside of BAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
+    <string name="backup_warning"><b>管理バックアップ機能は現在ベータ版です。不具合は BAI の GitHub リポジトリに報告してください（リンクは「アプリ情報」画面にあります）</b>\n\n<b>バックアップファイルの形式</b>\nBAI はアプリを .apks ファイル（.apk ファイルを含む ZIP アーカイブ）としてバックアップし、アプリ名やアイコンなどのメタデータを追加します。バックアップされた .apks ファイルは通常の .apks ファイルと同様にインストールできます。インストーラーが無視する追加ファイルがアーカイブに含まれている点を除けば、通常の .apks ファイルだからです。\n\n<b>バックアップの対象</b>\n現在 BAI はアプリの APK ファイルのみをバックアップします（データ、obb などは対象外です）。\n\n<b>バックアップフォルダへの外部からの変更</b>\nBAI はバックアップフォルダ内のファイルへの外部からの変更を自動では追跡しません。BAI 以外でファイルを変更した場合は、バックアップ画面の右上にある三点メニューから再インデックスを選択して、バックアップフォルダを再スキャンしてください。\n\n<b>このヘルプは、バックアップ画面の右上にある三点メニューからいつでも開けます</b></string>
     <string name="backup_export_all_splits">全てのSplit APKをバックアップ</string>
     <string name="backup_export_all_splits_prompt">全てのSplit APKをバックアップしますか？</string>
     <string name="backup_export_selected_apps_prompt">%d 個のアプリが選択されています。バックアップしますか?</string>
@@ -141,7 +141,7 @@
     <string name="backup_filter">絞り込み</string>
     <string name="backup_filter_common_option_doesnt_matter">指定しない</string>
     <string name="backup_filter_common_option_yes">はい</string>
-    <string name="backup_filter_common_option_no">No</string>
+    <string name="backup_filter_common_option_no">いいえ</string>
     <string name="backup_filter_split_apk">分割 APK</string>
     <string name="backup_filter_system_app">システムアプリ</string>
     <string name="backup_filter_sort">並べ替え</string>
@@ -176,7 +176,7 @@
     <string name="backup_component_apk_files">APKファイル</string>
     <string name="backup_component_unknown">タイプが "%s" の不明なコンポーネント</string>
     <string name="backup_lbs_provider_name">ローカルストレージ</string>
-    <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with BAI 3.10+ in the selected directory will be indexed as backups. Default directory for backups prior to BAI 4.0 used to be Internal Storage &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">バックアップを保存するフォルダを選択してください。選択したフォルダ内にある SAI 3.10+ または BAI 4.6+ でエクスポートされた .apks ファイルはバックアップとしてインデックスに登録されます。SAI の既定のバックアップフォルダは内部ストレージ &gt; SAI でした。</string>
     <string name="backup_lbs_select_dir">ディレクトリを選択</string>
     <string name="backup_lbs_current_dir">現在のバックアップディレクトリ: %s\n\n注意: BAIは現在選択されているディレクトリのバックアップのみを表示します。</string>
     <string name="backup_settings">バックアップの設定</string>
@@ -196,6 +196,25 @@
     <string name="settings_main_use_root_error">Rootのアクセスを取得できませんでした</string>
     <string name="settings_main_sign_apks">APKを署名する</string>
     <string name="settings_main_sign_apks_summary">インストールの前にAPKを署名します</string>
+    <string name="settings_main_signing_key">署名鍵</string>
+    <string name="signing_key_none">署名鍵が設定されていません</string>
+    <string name="signing_key_fingerprint">現在の鍵 (SHA-256)</string>
+    <string name="signing_key_formats">PKCS#8 秘密鍵 + X.509 証明書 (DER または PEM)、例: key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">パスワード (必要な場合)</string>
+    <string name="signing_key_import">インポート</string>
+    <string name="signing_key_regenerate">新しい鍵を生成</string>
+    <string name="signing_key_regenerate_warning">新しい鍵を生成すると、その鍵で署名した APK は、以前の鍵で署名したアプリの更新としてインストールできなくなります。</string>
+    <string name="signing_key_updated">署名鍵を更新しました</string>
+    <string name="signing_key_error">エラー: %1$s</string>
+    <string name="settings_main_signature_schemes">署名方式</string>
+    <string name="signing_schemes_note">選択した方式でインストール可能な APK を作成できない場合、BAI が不足している方式を自動で追加します。</string>
+    <string name="signing_schemes_v1">V1 (JAR 署名)</string>
+    <string name="signing_schemes_v1_summary">Android 6 以前でのインストールにのみ必要です。APK のサイズが増加します</string>
+    <string name="signing_schemes_v2">V2 (APK 全体の署名)</string>
+    <string name="signing_schemes_v2_summary">Android 7 以降でサポートされています</string>
+    <string name="signing_schemes_v3">V3 (鍵のローテーションに対応)</string>
+    <string name="signing_schemes_v3_summary">Android 9 以降でサポートされています</string>
+    <string name="signing_schemes_v3_unsupported">この端末ではサポートされていません</string>
     <string name="settings_main_extract_archives">アーカイブからAPKを抽出</string>
     <string name="settings_main_extract_archives_summary">インストール前に、.zip/.apksアーカイブからAPKを一時ファイルとして抽出します。無効の場合、BAIは一時ファイルを使用せずに直接APKをインストールします。 無効にしておくことを推奨します。</string>
     <string name="settings_main_use_zipfile">ZipFile APIを使用する</string>
@@ -222,7 +241,7 @@
     <string name="settings_category_main_parser">パーサー</string>
     <string name="settings_category_main_export">バックアップ</string>
     <string name="settings_category_main_other">その他</string>
-    <string name="settings_category_main_ui">UI</string>
+    <string name="settings_category_main_ui">ユーザーインターフェース</string>
     <string name="settings_main_ui_show_app_features">アプリのタイプを表示する</string>
     <string name="settings_main_ui_show_app_features_summary">バックアップ画面でアプリのタイプ(システムアプリ, Split APK) を表示します</string>
     <string name="settings_main_ui_theme">テーマ</string>    <string name="settings_main_auto_theme">オートテーマ</string>
@@ -316,7 +335,7 @@
     <string name="auto_theme_light_theme">ライトテーマ</string>
     <string name="auto_theme_dark_theme">ダークテーマ</string>
     <string name="auto_theme_selection_hint">変更するにはタップしてください</string>
-    <string name="about_author">by polychromaticfox</string>
+    <string name="about_author">メンテナンス: Sumon Kayal\npolychromaticfox が開発した SAI のフォーク</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">ライセンス</string>
     <string name="about_translate">BAIの多言語化やりませんか？</string>
     <string name="about_privacy">プライバシーポリシー</string>
@@ -329,4 +348,9 @@
     <string name="settings_main_root_unavailable">このデバイスでは root アクセスを利用できません。</string>
     <string name="settings_main_shizuku_unavailable">Shizuku が利用できないか、権限が付与されていません。</string>
 
+    <string name="settings_main_launcher_icon">アプリアイコン</string>
+    <string name="launcher_icon_default">オリジナル</string>
+    <string name="launcher_icon_navy">ネイビーブルー</string>
+    <string name="launcher_icon_mint">ミントグリーン</string>
+    <string name="launcher_icon_change_failed">アプリアイコンを変更できませんでした。</string>
 </resources>

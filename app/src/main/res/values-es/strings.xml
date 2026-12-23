@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">Archivos APK</string>
     <string name="backup_component_unknown">Componente desconocido con tipo \"%s\"</string>
     <string name="backup_lbs_provider_name">Almacenamiento local</string>
-    <string name="backup_lbs_warning_no_dir">Por favor, seleccione un directorio para guardar los respaldos. Los archivos .apk exportados con BAI 3.10+ en la carpeta seleccionada serán indexados como copias de seguridad. El directorio por defecto para las copias de seguridad en versiones anteriores a BAI 4.0 solía ser Almacenamiento interno &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Selecciona un directorio para guardar las copias de seguridad. Los archivos .apks exportados con SAI 3.10+ o BAI 4.6+ en el directorio seleccionado se indexarán como copias de seguridad. El directorio predeterminado de las copias de seguridad de SAI era Almacenamiento interno &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Seleccionar directorio</string>
     <string name="backup_lbs_current_dir">Carpeta actual de respaldos: %s\n\nNota: BAI solo mostrará los respaldos de la carpeta actual seleccionada.</string>
     <string name="backup_settings">Ajustes de respaldo</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">No se puede obtener acceso root</string>
     <string name="settings_main_sign_apks">Firmar APKs</string>
     <string name="settings_main_sign_apks_summary">Firmar APKs antes de instalar</string>
+    <string name="settings_main_signing_key">Clave de firma</string>
+    <string name="signing_key_none">No se ha configurado ninguna clave de firma</string>
+    <string name="signing_key_fingerprint">Clave actual (SHA-256)</string>
+    <string name="signing_key_formats">Clave privada PKCS#8 + certificado X.509 (DER o PEM), p. ej., key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Contraseña (si es necesaria)</string>
+    <string name="signing_key_import">Importar</string>
+    <string name="signing_key_regenerate">Generar una clave nueva</string>
+    <string name="signing_key_regenerate_warning">Si generas una clave nueva, los APK firmados con ella no podrán instalarse como actualizaciones de aplicaciones firmadas con la clave anterior.</string>
+    <string name="signing_key_updated">Clave de firma actualizada</string>
+    <string name="signing_key_error">Error: %1$s</string>
+    <string name="settings_main_signature_schemes">Esquemas de firma</string>
+    <string name="signing_schemes_note">Si tu selección no genera un APK que se pueda instalar, BAI añade automáticamente lo que falte.</string>
+    <string name="signing_schemes_v1">V1 (firma JAR)</string>
+    <string name="signing_schemes_v1_summary">Solo necesario para instalar en Android 6 y versiones anteriores; aumenta el tamaño del APK</string>
+    <string name="signing_schemes_v2">V2 (firma de todo el APK)</string>
+    <string name="signing_schemes_v2_summary">Compatible con Android 7 y versiones posteriores</string>
+    <string name="signing_schemes_v3">V3 (compatibilidad con la rotación de claves)</string>
+    <string name="signing_schemes_v3_summary">Compatible con Android 9 y versiones posteriores</string>
+    <string name="signing_schemes_v3_unsupported">No compatible con este dispositivo</string>
     <string name="settings_main_extract_archives">Extraer APKs de archivos</string>
     <string name="settings_main_extract_archives_summary">Extraer archivos APK de archivos .zip/.apks en archivos temporales antes de instalarlos. Si está deshabilitado, BAI instalará APKs directamente desde archivos sin archivos temporales. No se recomienda habilitar</string>
     <string name="settings_main_use_zipfile">Usar la API ZipFile</string>
@@ -221,7 +240,7 @@
     <string name="settings_category_main_parser">Analizador</string>
     <string name="settings_category_main_export">Respaldos</string>
     <string name="settings_category_main_other">Otro</string>
-    <string name="settings_category_main_ui">UI</string>
+    <string name="settings_category_main_ui">Interfaz de usuario</string>
     <string name="settings_main_ui_show_app_features">Mostrar características de la aplicación</string>
     <string name="settings_main_ui_show_app_features_summary">Mostrar insignias contextuales de funciones de la app en la pantalla de copia de seguridad</string>
     <string name="settings_main_ui_theme">Tema</string>    <string name="settings_main_auto_theme">Tema automático</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">Tema claro</string>
     <string name="auto_theme_dark_theme">Tema oscuro</string>
     <string name="auto_theme_selection_hint">Toque para cambiar</string>
-    <string name="about_author">por polychromaticfox</string>
+    <string name="about_author">Mantenido por Sumon Kayal\nDerivado de SAI de polychromaticfox</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Licencias</string>
     <string name="about_translate">Ayude a traducir BAI</string>
     <string name="about_privacy">Política de privacidad</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">El acceso root no está disponible en este dispositivo.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku no está disponible o no se ha concedido el permiso.</string>
 
+    <string name="settings_main_launcher_icon">Icono de la aplicación</string>
+    <string name="launcher_icon_default">Original</string>
+    <string name="launcher_icon_navy">Azul marino</string>
+    <string name="launcher_icon_mint">Verde menta</string>
+    <string name="launcher_icon_change_failed">No se pudo cambiar el icono de la aplicación.</string>
 </resources>

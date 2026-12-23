@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">Arquivos APK</string>
     <string name="backup_component_unknown">Componente desconhecido com o tipo \"%s\"</string>
     <string name="backup_lbs_provider_name">Armazenamento local</string>
-    <string name="backup_lbs_warning_no_dir">Por favor, selecione um diretório para armazenar os backups. Arquivos .apks exportados com BAI 3.10+ no diretório selecionado serão indexados como backups. Diretório padrão para backups antes do BAI 4.0 usado para Armazenamento Interno &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Selecione um diretório para armazenar os backups. Os arquivos .apks exportados com o SAI 3.10+ ou o BAI 4.6+ no diretório selecionado serão indexados como backups. O diretório padrão de backups do SAI era Armazenamento interno &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Selecione o diretório</string>
     <string name="backup_lbs_current_dir">Diretório atual de backups: %s\n\nNota: BAI mostrará apenas os backups do diretório selecionado.</string>
     <string name="backup_settings">Configurações de backup</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">Não foi possível adquirir o acesso root</string>
     <string name="settings_main_sign_apks">Assinar APKs</string>
     <string name="settings_main_sign_apks_summary">Assinar APKs antes de instalar</string>
+    <string name="settings_main_signing_key">Chave de assinatura</string>
+    <string name="signing_key_none">Nenhuma chave de assinatura configurada</string>
+    <string name="signing_key_fingerprint">Chave atual (SHA-256)</string>
+    <string name="signing_key_formats">Chave privada PKCS#8 + certificado X.509 (DER ou PEM), por exemplo, key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Senha (se necessário)</string>
+    <string name="signing_key_import">Importar</string>
+    <string name="signing_key_regenerate">Gerar nova chave</string>
+    <string name="signing_key_regenerate_warning">Gerar uma nova chave significa que os APKs assinados com ela não poderão ser instalados como atualizações de aplicativos assinados com a chave anterior.</string>
+    <string name="signing_key_updated">Chave de assinatura atualizada</string>
+    <string name="signing_key_error">Erro: %1$s</string>
+    <string name="settings_main_signature_schemes">Esquemas de assinatura</string>
+    <string name="signing_schemes_note">Se a sua seleção não produzir um APK instalável, o BAI adicionará automaticamente o que estiver faltando.</string>
+    <string name="signing_schemes_v1">V1 (assinatura JAR)</string>
+    <string name="signing_schemes_v1_summary">Necessário apenas para instalações no Android 6 e versões anteriores; aumenta o tamanho do APK</string>
+    <string name="signing_schemes_v2">V2 (assinatura do APK inteiro)</string>
+    <string name="signing_schemes_v2_summary">Compatível com Android 7 e versões posteriores</string>
+    <string name="signing_schemes_v3">V3 (suporte à rotação de chaves)</string>
+    <string name="signing_schemes_v3_summary">Compatível com Android 9 e versões posteriores</string>
+    <string name="signing_schemes_v3_unsupported">Não compatível com este dispositivo</string>
     <string name="settings_main_extract_archives">Extrair APKs de documentos</string>
     <string name="settings_main_extract_archives_summary">Extrair arquivos APK de documentos .zip/.apks em arquivos temporários antes de instalá-los. Se desativado, o BAI instalará APKs diretamente de documentos sem arquivos temporários. Não recomendado para ativar</string>
     <string name="settings_main_use_zipfile">Usar ZipFile API</string>
@@ -231,7 +250,7 @@
     <string name="settings_main_auto_theme_pre_q_warning">Por favor, note que seguir o tema do sistema pode não funcionar corretamente nas versões do Android inferiores ao Q</string>
     <string name="settings_main_use_installerx">Modo Pro</string>
     <string name="settings_main_use_installerx_summary">Habilitar o modo Pro do instalador permite você selecionar partes para instalar a partir de um arquivo .apks (ou outros arquivos com vários arquivos APK). Por favor, note que o modo Pro é experimental e que pode não funcionar corretamente, feedbacks são bem-vindos</string>
-    <string name="settings_main_enable_analytics">Analytics</string>
+    <string name="settings_main_enable_analytics">Análise de uso</string>
     <string name="settings_main_enable_analytics_summary">Permita que o BAI colete dados analíticos, como erros e dados de uso do aplicativo. Você pode descobrir mais sobre os dados que estão sendo coletados na Política de Privacidade que você pode encontrar na tela sobre. Alterar esta configuração pode não aplicá-la totalmente até que você reinicie o BAI</string>
     <string name="settings_main_backup_settings">Configurações de backup</string>
     <string name="settings_main_backup_settings_summary">Toque para abrir as configurações de backup</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">Tema claro</string>
     <string name="auto_theme_dark_theme">Tema escuro</string>
     <string name="auto_theme_selection_hint">Toque para mudar</string>
-    <string name="about_author">Dev: polychromaticfox\n\nTradutor: FeLLzMODs</string>
+    <string name="about_author">Mantido por Sumon Kayal\nDerivado do SAI de polychromaticfox\n\nTradutor: FeLLzMODs</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Licenças</string>
     <string name="about_translate">Ajuda para traduzir BAI</string>
     <string name="about_privacy">Política de Privacidade</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">O acesso root não está disponível neste dispositivo.</string>
     <string name="settings_main_shizuku_unavailable">O Shizuku não está disponível ou a permissão não foi concedida.</string>
 
+    <string name="settings_main_launcher_icon">Ícone do aplicativo</string>
+    <string name="launcher_icon_default">Original</string>
+    <string name="launcher_icon_navy">Azul-marinho</string>
+    <string name="launcher_icon_mint">Verde-menta</string>
+    <string name="launcher_icon_change_failed">Não foi possível alterar o ícone do aplicativo.</string>
 </resources>

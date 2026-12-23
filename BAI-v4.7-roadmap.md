@@ -76,7 +76,7 @@ release workflow is deliberately not altered in this development pass.
 | CI regression and security | Regression workflow configured; verify against candidate commit |
 | Obsolete code | Old APK-source builder and unused donation resources removed; active Legacy Installer and FilePicker source retained |
 | Launcher icon choices | Implemented; verify on physical devices and launchers |
-| Localized text | English resources updated; 19-language review deferred per project policy |
+| Localized text | All 350 translatable strings and 8 translatable arrays are present in each of the 19 non-English locales; linguistic and on-device review pending |
 | Production signing/release | Release workflow unchanged; actual production signing and release publishing pending |
 
 ## Release validation still required
@@ -96,8 +96,8 @@ release:
 - Import signing keys, re-sign an APK and verify the output; confirm v1 on API 23.
 - Verify MIUI behavior, Coolbar layouts, filter selection and all launcher icons
   (including upgrade from previous versions and launcher refresh).
-- Review localized strings separately; new English strings intentionally use
-  Android's default-resource fallback until translations are contributed.
+- Review localized strings on representative devices for linguistic quality,
+  truncation, and right-to-left layout.
 - Inspect CI artifacts and signatures, test the production keystore, and confirm
   release notes/versioning before publishing.
 

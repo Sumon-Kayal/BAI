@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">APK 文件</string>
     <string name="backup_component_unknown">类型为 \"%s 的未知组件</string>
     <string name="backup_lbs_provider_name">本地存储</string>
-    <string name="backup_lbs_warning_no_dir">请选择一个目录来存储备份。在选定目录中以BAI 3.10+导出的apks文件将被索引为备份。BAI 4.0版本之前的备份的默认目录是内部存储&gt;BAI</string>
+    <string name="backup_lbs_warning_no_dir">请选择用于存储备份的目录。所选目录中由 SAI 3.10+ 或 BAI 4.6+ 导出的 .apks 文件将作为备份建立索引。SAI 的默认备份目录为内部存储 &gt; SAI。</string>
     <string name="backup_lbs_select_dir">选择目录</string>
     <string name="backup_lbs_current_dir">当前备份目录： %s\n\n注意：BAI 将只显示当前选中目录的备份。</string>
     <string name="backup_settings">备份设置</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">无法获取Root权限</string>
     <string name="settings_main_sign_apks">签名 APK</string>
     <string name="settings_main_sign_apks_summary">安装前对APK进行签名。</string>
+    <string name="settings_main_signing_key">签名密钥</string>
+    <string name="signing_key_none">未配置签名密钥</string>
+    <string name="signing_key_fingerprint">当前密钥（SHA-256）</string>
+    <string name="signing_key_formats">PKCS#8 私钥 + X.509 证书（DER 或 PEM），例如 key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">密码（如有需要）</string>
+    <string name="signing_key_import">导入</string>
+    <string name="signing_key_regenerate">生成新密钥</string>
+    <string name="signing_key_regenerate_warning">生成新密钥后，使用该密钥签名的 APK 将无法作为使用旧密钥签名的应用的更新进行安装。</string>
+    <string name="signing_key_updated">签名密钥已更新</string>
+    <string name="signing_key_error">错误：%1$s</string>
+    <string name="settings_main_signature_schemes">签名方案</string>
+    <string name="signing_schemes_note">如果所选方案无法生成可安装的 APK，BAI 会自动补充缺少的签名方案。</string>
+    <string name="signing_schemes_v1">V1（JAR 签名）</string>
+    <string name="signing_schemes_v1_summary">仅在 Android 6 及更早版本上安装时需要；会增大 APK 的大小</string>
+    <string name="signing_schemes_v2">V2（整个 APK 签名）</string>
+    <string name="signing_schemes_v2_summary">Android 7 及更高版本支持</string>
+    <string name="signing_schemes_v3">V3（支持密钥轮换）</string>
+    <string name="signing_schemes_v3_summary">Android 9 及更高版本支持</string>
+    <string name="signing_schemes_v3_unsupported">此设备不支持</string>
     <string name="settings_main_extract_archives">从压缩包中提取APK</string>
     <string name="settings_main_extract_archives_summary">在安装之前，将.zip / .apks压缩包中的APK文件，解压缩到临时文件中。 如果禁用，BAI将直接从没有临时文件的压缩包安装APK。 不建议启用</string>
     <string name="settings_main_use_zipfile">使用 ZipFile API</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">浅色主题</string>
     <string name="auto_theme_dark_theme">深色主题</string>
     <string name="auto_theme_selection_hint">点击以更改</string>
-    <string name="about_author">由polychromaticfox开发</string>
+    <string name="about_author">由 Sumon Kayal 维护\n基于 polychromaticfox 开发的 SAI 分支</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">许可证</string>
     <string name="about_translate">帮助翻译BAI</string>
     <string name="about_privacy">隐私政策</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">此设备上不可用 root 访问权限。</string>
     <string name="settings_main_shizuku_unavailable">Shizuku 不可用或未授予权限。</string>
 
+    <string name="settings_main_launcher_icon">应用图标</string>
+    <string name="launcher_icon_default">原始</string>
+    <string name="launcher_icon_navy">藏青色</string>
+    <string name="launcher_icon_mint">薄荷绿</string>
+    <string name="launcher_icon_change_failed">无法更改应用图标。</string>
 </resources>

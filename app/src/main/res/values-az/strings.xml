@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">APK Faylları</string>
     <string name="backup_component_unknown">\"%s\" tipli bilinməyən komponent</string>
     <string name="backup_lbs_provider_name">Yerli yaddaş</string>
-    <string name="backup_lbs_warning_no_dir">Xahiş olunur nüsxələri saxlamaq üçün yer seçin. Seçilən yerdəki BAI 3.10+ ilə çıxarılmış .apks faylları nüsxələr kimi işarələnəcək. BAI 4.0\'a qədər nüsxələrin saxlandığı standart yer Daxili Yaddaş &gt; BAI olmuşdur</string>
+    <string name="backup_lbs_warning_no_dir">Ehtiyat nüsxələri saxlamaq üçün qovluq seçin. Seçilmiş qovluqda SAI 3.10+ və ya BAI 4.6+ ilə ixrac edilmiş .apks faylları ehtiyat nüsxələri kimi indekslənəcək. SAI-nin ehtiyat nüsxələri üçün standart qovluğu Daxili yaddaş &gt; SAI idi.</string>
     <string name="backup_lbs_select_dir">Yeri seç</string>
     <string name="backup_lbs_current_dir">Hazırkı nüsxə yer: %s\n\nQeyd: BAI yalnız hazırkı yerdən seçilmiş nüsxələri göstərəcək.</string>
     <string name="backup_settings">Nüsxə tənzimləmələri</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">Root icazəsi almaq olmur</string>
     <string name="settings_main_sign_apks">APKları imzala</string>
     <string name="settings_main_sign_apks_summary">APKları qurmadan əvvəl imzala</string>
+    <string name="settings_main_signing_key">İmzalama açarı</string>
+    <string name="signing_key_none">İmzalama açarı təyin edilməyib</string>
+    <string name="signing_key_fingerprint">Cari açar (SHA-256)</string>
+    <string name="signing_key_formats">PKCS#8 məxfi açarı + X.509 sertifikatı (DER və ya PEM), məsələn, key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Parol (tələb olunarsa)</string>
+    <string name="signing_key_import">İdxal et</string>
+    <string name="signing_key_regenerate">Yeni açar yarat</string>
+    <string name="signing_key_regenerate_warning">Yeni açar yaratdıqda onunla imzalanan APK-lar əvvəlki açarla imzalanmış tətbiqlərin yeniləməsi kimi quraşdırıla bilməyəcək.</string>
+    <string name="signing_key_updated">İmzalama açarı yeniləndi</string>
+    <string name="signing_key_error">Xəta: %1$s</string>
+    <string name="settings_main_signature_schemes">İmza sxemləri</string>
+    <string name="signing_schemes_note">Seçiminiz quraşdırıla bilən APK yaratmazsa, BAI çatışmayanları avtomatik əlavə edəcək.</string>
+    <string name="signing_schemes_v1">V1 (JAR imzalanması)</string>
+    <string name="signing_schemes_v1_summary">Yalnız Android 6 və daha köhnə versiyalarda quraşdırma üçün lazımdır; APK-nın ölçüsünü artırır</string>
+    <string name="signing_schemes_v2">V2 (APK-nın tam imzalanması)</string>
+    <string name="signing_schemes_v2_summary">Android 7 və daha yeni versiyalarda dəstəklənir</string>
+    <string name="signing_schemes_v3">V3 (açar rotasiyası dəstəyi)</string>
+    <string name="signing_schemes_v3_summary">Android 9 və daha yeni versiyalarda dəstəklənir</string>
+    <string name="signing_schemes_v3_unsupported">Bu cihazda dəstəklənmir</string>
     <string name="settings_main_extract_archives">Arxivlərdən APKları çıxar</string>
     <string name="settings_main_extract_archives_summary">Qurmazdan əvvəl APK fayllarını .zip/ .apks arxivlərindən müvəqqəti fayllara çıxarın. Əgər bağlıdırsa, BAI APKları müvəqqəti fayllar olmadan birbaşa arxivlərdən quracaq. Açmaq tövsiyyə olunmur</string>
     <string name="settings_main_use_zipfile">ZipFayl API İşlət</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">İşıqlı mövzu</string>
     <string name="auto_theme_dark_theme">Qaranlıq mövzu</string>
     <string name="auto_theme_selection_hint">Dəyişmək üçün toxun</string>
-    <string name="about_author">polychromaticfox\'dən</string>
+    <string name="about_author">Sumon Kayal tərəfindən dəstəklənir\npolychromaticfox tərəfindən hazırlanmış SAI layihəsi əsasında yaradılıb</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Lisenziyalar</string>
     <string name="about_translate">BAI\'nin tərcüməsinə dəstək ol</string>
     <string name="about_privacy">Məxfilik Siyasəti</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">Bu cihazda root girişi mövcud deyil.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku mövcud deyil və ya icazə verilməyib.</string>
 
+    <string name="settings_main_launcher_icon">Tətbiq nişanı</string>
+    <string name="launcher_icon_default">Orijinal</string>
+    <string name="launcher_icon_navy">Tünd göy</string>
+    <string name="launcher_icon_mint">Nanə yaşılı</string>
+    <string name="launcher_icon_change_failed">Tətbiq nişanını dəyişmək mümkün olmadı.</string>
 </resources>

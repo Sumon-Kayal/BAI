@@ -49,7 +49,7 @@
     <string name="installer_select_theme">حدد السمة</string>
     <string name="installer_device">الجهاز</string>
     <string name="installer_miui_warning_title">تم إكتشاف MIUI</string>
-    <string name="installer_miui_warning_message"><b>Seriously, read this one-time warning!</b>\n\nSorry for taking your time, but I\'m really tired of people with MIUI who have been skipping the previous version of this warning.\n\nLooks like your device is running MIUI. MIUI is known for breaking standard Android API features and a lot of BAI users have reported installations failing on MIUI for no reason with \"Installation failed\". Usually it can be fixed by disabling MIUI optimizations in developer settings, which I suggest you should do.\n\nOf course you can try using BAI without disabling MIUI optimization, but if it doesn\'t work, try disabling it before complaining to me about failed installations. If your MIUI version doesn\'t have that toggle or it doesn\'t help, there\'s nothing I can do.\n\nThis issue is supposed to be fixed on MIUI 20.2.20 and up (xiaomi.eu and eu-based ROMs).</string>
+    <string name="installer_miui_warning_message"><b>يرجى قراءة هذا التحذير الذي يظهر مرة واحدة!</b>\n\nنأسف لاستغراق وقتك، لكنني سئمت حقًا من مستخدمي MIUI الذين كانوا يتجاوزون الإصدار السابق من هذا التحذير.\n\nيبدو أن جهازك يعمل بواجهة MIUI. تشتهر MIUI بتعطيل بعض وظائف واجهات برمجة تطبيقات Android القياسية، وقد أبلغ كثير من مستخدمي BAI عن فشل التثبيت دون سبب واضح مع ظهور رسالة «فشل التثبيت». يمكن عادةً حل المشكلة بتعطيل تحسينات MIUI في إعدادات المطوّر، وهو ما أنصحك بفعله.\n\nيمكنك بالطبع تجربة BAI دون تعطيل تحسين MIUI، ولكن إذا لم يعمل، فجرّب تعطيله قبل الإبلاغ عن فشل التثبيت. إذا لم يتوفر هذا الخيار في إصدار MIUI لديك أو لم يساعدك، فلا يمكنني فعل شيء حيال ذلك.\n\nمن المفترض أن تكون هذه المشكلة قد أُصلحت في MIUI 20.2.20 والإصدارات الأحدث (xiaomi.eu والرومات المبنية على إصدار أوروبا).</string>
     <string name="installer_miui_warning_open_dev_settings">فتح إعدادات المطور</string>
     <string name="installer_miui_warning_oof">تعذّر فتح إعدادات المطوّر. يمكنك محاولة فتحها يدويًا، ابحث في Google عن كيفية القيام بذلك.</string>
     <string name="installer_unknown_app">تطبيق غير معروف</string>
@@ -72,15 +72,15 @@
     <string name="installer_rootless_error2_install_failed_no_shared_user">المستخدم المشترك المطلوب بواسطة الحزمة غير موجود</string>
     <string name="installer_rootless_error2_install_failed_update_incompatible">توقيع التطبيق لا يتطابق مع توقيع تطبيق مثبت بالفعل بنفس اسم الحزمة</string>
     <string name="installer_rootless_error2_install_failed_shared_user_incompatible">طلب التطبيق مستخدم مشترك موجود بالفعل، ولكن توقيعاته لا تتطابق</string>
-    <string name="installer_rootless_error2_install_failed_missing_shared_library">App has requested a shared library that is not installed on the device</string>
+    <string name="installer_rootless_error2_install_failed_missing_shared_library">طلب التطبيق مكتبة مشتركة غير مثبّتة في النظام</string>
     <string name="installer_rootless_error2_install_failed_replace_couldnt_delete">تعذّر على النظام حذف الإصدار السابق من هذه الحزمة</string>
     <string name="installer_rootless_error2_install_failed_dexopt">فشل التثبيت أثناء تحسين ملفات dex للحزمة والتحقق منها، إمّا بسبب عدم وجود مساحة تخزين كافية أو فشل التحقق</string>
     <string name="installer_rootless_error2_install_failed_older_sdk">إصدار Android على الجهاز أقل مما تتطلبه الحزمة</string>
     <string name="installer_rootless_error2_install_failed_conflicting_provider">تحتوي الحزمة على مزوّد محتوى بنفس الصلاحية الخاصة بمزوّد محتوى مثبّت مسبقًا في النظام</string>
     <string name="installer_rootless_error2_install_failed_newer_sdk">إصدار Android على الجهاز أعلى مما تتطلبه الحزمة</string>
-    <string name="installer_rootless_error2_install_failed_test_only">Installed package is test-only and INSTALL_ALLOW_TEST flag was not supplied</string>
+    <string name="installer_rootless_error2_install_failed_test_only">الحزمة مخصصة للاختبار فقط ولم يتم تمرير العلامة INSTALL_ALLOW_TEST</string>
     <string name="installer_rootless_error2_install_failed_cpu_abi_incompatible">لا تحتوي الحزمة على كود أصلي متوافق مع معالج هذا الجهاز</string>
-    <string name="installer_rootless_error2_install_failed_missing_feature">Package requires a feature that is not supported by this device</string>
+    <string name="installer_rootless_error2_install_failed_missing_feature">تتطلب الحزمة ميزة لا يدعمها الجهاز</string>
     <!-- no idea what this means, don't wanna dig android sources deeper for this -->
     <string name="installer_rootless_error2_install_failed_container_error">تعذّر الوصول إلى نقطة تركيب الحاوية الآمنة على وسيط خارجي</string>
     <string name="installer_rootless_error2_install_failed_invalid_install_location">تعذّر تثبيت الحزمة في الموقع المحدد</string>
@@ -111,9 +111,9 @@
     <string name="installer_rootless_error2_install_failed_aborted">ألغى المستخدم التثبيت أو تم إلغاؤه</string>
     <string name="installer_rootless_error2_install_failed_instant_app_invalid">عملية غير مدعومة مع تطبيق فوري</string>
     <string name="installer_rootless_error2_install_failed_bad_dex_metadata">ملف بيانات dex غير صالح أو لا يوجد ملف APK مطابق لملف بيانات dex</string>
-    <string name="installer_rootless_error2_install_failed_bad_signature">There\'s some problem with APK signature</string>
+    <string name="installer_rootless_error2_install_failed_bad_signature">توجد مشكلة في توقيع APK</string>
     <string name="installer_rootless_error2_install_failed_other_staged_session_in_progress">توجد بالفعل جلسة تثبيت حزمة قيد التنفيذ لاسم هذه الحزمة</string>
-    <string name="installer_rootless_error2_install_failed_multipackage_inconsistency">One of the child package installer sessions does not match the parent session in respect to staged or rollback enabled parameters</string>
+    <string name="installer_rootless_error2_install_failed_multipackage_inconsistency">لا تتطابق إحدى جلسات تثبيت الحزم الفرعية مع الجلسة الرئيسية فيما يتعلق بمعلمات التثبيت المرحلي أو تفعيل التراجع</string>
     <string name="installer_rootless_error2_install_failed_wrong_installed_version">إصدار الحزمة المثبّتة المطلوب لا يطابق الإصدار الفعلي للحزمة المثبّتة</string>
     <string name="backup_backup">نسخة احتياطية</string>
     <string name="backup_batch_backup">نسخ احتياطي دفعي</string>
@@ -128,7 +128,7 @@
     <string name="backup_search_hint">البحث فى التطبيقات</string>
     <string name="backup_search_splits_only">ملفات APK المقسمة فقط</string>
     <string name="backup_search_show_system_apps">إظهار تطبيقات النظام</string>
-    <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in BAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nBAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently BAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nBAI doesn\'t automatically keep track of external changes done to files in the backup directory. So, if you\'ve changed them outside of BAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
+    <string name="backup_warning"><b>النسخ الاحتياطية المُدارة لا تزال في مرحلة تجريبية. يرجى الإبلاغ عن المشكلات في مستودع BAI على GitHub (يمكنك العثور على الرابط في شاشة «حول»)</b>\n\n<b>تنسيق ملفات النسخ الاحتياطية</b>\nيحفظ BAI التطبيقات كملفات .apks (وهي أرشيفات ZIP تحتوي على ملفات .apk) ويضيف إليها بعض البيانات الوصفية، مثل اسم التطبيق وأيقونته. يمكن تثبيت ملفات .apks المنسوخة احتياطيًا كملفات .apks عادية، لأنها كذلك بالفعل باستثناء بعض الملفات الإضافية داخل الأرشيف التي يتجاهلها المثبّت.\n\n<b>ما الذي يتم نسخه احتياطيًا؟</b>\nحاليًا ينسخ BAI ملفات APK الخاصة بالتطبيقات فقط (وليس البيانات أو ملفات obb أو غيرها).\n\n<b>التغييرات الخارجية في مجلد النسخ الاحتياطية</b>\nلا يتتبّع BAI تلقائيًا التغييرات التي تُجرى على ملفات مجلد النسخ الاحتياطية من خارجه. إذا غيّرتها خارج BAI، فاستخدم خيار إعادة الفهرسة في قائمة النقاط الثلاث في أعلى يمين شاشة النسخ الاحتياطية لإعادة فحص المجلد.\n\n<b>يمكنك دائمًا فتح هذه المساعدة من قائمة النقاط الثلاث في أعلى يمين شاشة النسخ الاحتياطية</b></string>
     <string name="backup_export_all_splits">نسخ احتياطي لجميع APKs المقسّمة</string>
     <string name="backup_export_all_splits_prompt">هل تريد إنشاء نسخة احتياطية لجميع APKs المقسّمة؟</string>
     <string name="backup_export_selected_apps_prompt">هل تريد إنشاء نسخة احتياطية لـ %d تطبيق محدد؟</string>
@@ -175,7 +175,7 @@
     <string name="backup_component_apk_files">ملفات APK</string>
     <string name="backup_component_unknown">مكوّن غير معروف بنوع \"%s\"</string>
     <string name="backup_lbs_provider_name">وحدة تخزين محلية</string>
-    <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with BAI 3.10+ in the selected directory will be indexed as backups. Default directory for backups prior to BAI 4.0 used to be Internal Storage &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">يرجى اختيار مجلد لحفظ النسخ الاحتياطية. ستُفهرس ملفات .apks المصدّرة بواسطة SAI 3.10+ أو BAI 4.6+ في المجلد المحدد على أنها نسخ احتياطية. كان المجلد الافتراضي لنسخ SAI الاحتياطية هو وحدة التخزين الداخلية &gt; SAI.</string>
     <string name="backup_lbs_select_dir">اختر مجلدًا</string>
     <string name="backup_lbs_current_dir">مجلد النسخ الاحتياطية الحالي: %s\n\nملاحظة: سيعرض BAI النسخ الاحتياطية من المجلد المحدد حاليًا فقط.</string>
     <string name="backup_settings">إعدادات النسخ الاحتياطي</string>
@@ -195,6 +195,25 @@
     <string name="settings_main_use_root_error">يتعذر الحصول علي صلاحيات الروت</string>
     <string name="settings_main_sign_apks">توقيع ملفات الـ APK</string>
     <string name="settings_main_sign_apks_summary">قم بتوقيع ملفات الـ APK قبل التثبيت.</string>
+    <string name="settings_main_signing_key">مفتاح التوقيع</string>
+    <string name="signing_key_none">لم يتم إعداد مفتاح توقيع</string>
+    <string name="signing_key_fingerprint">المفتاح الحالي (SHA-256)</string>
+    <string name="signing_key_formats">مفتاح خاص بتنسيق PKCS#8 + شهادة X.509 (DER أو PEM)، مثل key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">كلمة المرور (إذا كانت مطلوبة)</string>
+    <string name="signing_key_import">استيراد</string>
+    <string name="signing_key_regenerate">إنشاء مفتاح جديد</string>
+    <string name="signing_key_regenerate_warning">يعني إنشاء مفتاح جديد أن ملفات APK الموقّعة به لن تُثبّت كتحديثات فوق أي تطبيق موقّع بالمفتاح السابق.</string>
+    <string name="signing_key_updated">تم تحديث مفتاح التوقيع</string>
+    <string name="signing_key_error">خطأ: %1$s</string>
+    <string name="settings_main_signature_schemes">مخططات التوقيع</string>
+    <string name="signing_schemes_note">إذا لم ينتج عن اختيارك ملف APK قابل للتثبيت، فسيضيف BAI ما ينقصه تلقائيًا.</string>
+    <string name="signing_schemes_v1">V1 (توقيع JAR)</string>
+    <string name="signing_schemes_v1_summary">مطلوب فقط للتثبيت على Android 6 والإصدارات الأقدم؛ يزيد من حجم APK</string>
+    <string name="signing_schemes_v2">V2 (توقيع APK بالكامل)</string>
+    <string name="signing_schemes_v2_summary">مدعوم على Android 7 والإصدارات الأحدث</string>
+    <string name="signing_schemes_v3">V3 (دعم تدوير مفاتيح التوقيع)</string>
+    <string name="signing_schemes_v3_summary">مدعوم على Android 9 والإصدارات الأحدث</string>
+    <string name="signing_schemes_v3_unsupported">غير مدعوم على هذا الجهاز</string>
     <string name="settings_main_extract_archives">إستخراج ملفات الـ APK من الأرشيف</string>
     <string name="settings_main_extract_archives_summary">إستخراج ملفات الـ APK من أرشيف . (zip/.apks) إلى ملفات مؤقتة قبل تثبيتها. في حالة تعطيل هذا الخيار، سيقوم تطبيق \"BAI\" بتثبيت ملفات الـ APK مباشرة من الأرشيف بدون ملفات مؤقتة. لا يوصي بتمكينه</string>
     <string name="settings_main_use_zipfile">استخدام ZipFile API</string>
@@ -221,7 +240,7 @@
     <string name="settings_category_main_parser">المحلِّل</string>
     <string name="settings_category_main_export">النسخ الاحتياطي</string>
     <string name="settings_category_main_other">أخرى</string>
-    <string name="settings_category_main_ui">UI</string>
+    <string name="settings_category_main_ui">واجهة المستخدم</string>
     <string name="settings_main_ui_show_app_features">إظهار ميزات التطبيق</string>
     <string name="settings_main_ui_show_app_features_summary">إظهار شارات مزايا التطبيق السياقية على شاشة النسخ الاحتياطي</string>
     <string name="settings_main_ui_theme">الثيم</string>    <string name="settings_main_auto_theme">السمة التلقائية</string>
@@ -229,8 +248,8 @@
     <string name="settings_main_auto_theme_picker">اختر السمات</string>
     <string name="settings_main_auto_theme_picker_summary">السمة الفاتحة الحالية: %1$s\nالسمة الداكنة الحالية: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">يرجى ملاحظة أن اتباع سمة النظام قد لا يعمل بشكل صحيح على إصدارات Android الأقل من Q</string>
-    <string name="settings_main_use_installerx">Pro mode</string>
-    <string name="settings_main_use_installerx_summary">Enable installer Pro mode that allows you to select parts to install from a .apks file (or other archives with multiple APK files). Please note that Pro mode is experimental and it may not work properly, feedback is welcome</string>
+    <string name="settings_main_use_installerx">الوضع الاحترافي</string>
+    <string name="settings_main_use_installerx_summary">يفعّل الوضع الاحترافي للمثبّت، الذي يتيح اختيار الأجزاء المراد تثبيتها من ملف .apks أو أرشيفات أخرى تحتوي على عدة ملفات APK. يرجى ملاحظة أن هذا الوضع تجريبي وقد لا يعمل بشكل صحيح. نرحّب بملاحظاتكم</string>
     <string name="settings_main_enable_analytics">التحليلات</string>
     <string name="settings_main_enable_analytics_summary">السماح لـ BAI بجمع بيانات التحليلات مثل بيانات استخدام التطبيق والأخطاء. يمكنك الاطّلاع على المزيد حول البيانات المُجمَّعة في سياسة الخصوصية التي تجدها في شاشة «حول». قد لا يُطبَّق تغيير هذا الإعداد بالكامل حتى تعيد تشغيل BAI</string>
     <string name="settings_main_backup_settings">إعدادات النسخ الاحتياطي</string>
@@ -243,7 +262,7 @@
     <!-- These strings that start with "sss_" don't really have to be translated except for the warning maybe -->
     <string name="sss">إعدادات سرية للغاية</string>
     <string name="sss_warning_title">تحذير</string>
-    <string name="sss_warning_summary">Don\'t touch anything here unless you know what you\'re doing. Some options here can break BAI or even damage your system</string>
+    <string name="sss_warning_summary"><b>لا تغيّر أي شيء هنا ما لم تكن تعرف ما تفعله. قد تعطل بعض الخيارات عمل BAI أو حتى تضر بنظامك</b></string>
     <string name="sss_dont_replace_dots_title">عدم إستبدال النقاط بفواصل</string>
     <string name="sss_dont_replace_dots_summary">في اسم ملف النسخة الاحتياطية</string>
     <string name="sss_custom_install_create_title">إنشاء أمر تثبيت مخصص</string>
@@ -254,7 +273,7 @@
     <string name="mi_continue_countdown">يمكنك المتابعة خلال %d ث.</string>
     <string name="mi_continue">الإستمرار</string>
     <string name="mi_miui_version">إصدار MIUI - %1$s (%2$d (%3$s))</string>
-    <string name="mi_consequences">Depending on your MIUI version, turning off MIUI optimization may do nothing, reset apps permissions or have other unexpected consequences</string>    <string name="installerx_dialog_title">تخصيص التثبيت</string>
+    <string name="mi_consequences">قد لا يؤدي إيقاف تحسين MIUI إلى أي تغيير، أو قد يعيد تعيين أذونات التطبيقات، أو يسبب نتائج أخرى غير متوقعة، وذلك حسب إصدار MIUI لديك</string>    <string name="installerx_dialog_title">تخصيص التثبيت</string>
     <string name="installerx_dialog_choose_filepicker">كيف تريد تحديد الملفات للتثبيت؟</string>
     <string name="installerx_dialog_loading">جارٍ تحليل APKs…</string>
     <string name="installerx_dialog_install">تثبيت</string>
@@ -281,7 +300,7 @@
     <string name="installerx_split_config_dpi_for_base">موارد %1$s (%2$d DPI) لـ APK الأساسي</string>
     <string name="installerx_split_config_dpi_for_module">موارد %1$s (%2$d DPI) للميزة \"%3$s\"</string>
     <string name="installerx_category_unknown">غير معروف</string>
-    <string name="installerx_category_unknown_desc">Split APK parts with unknown purpose, please open an issue on BAI\'s GitHub and attach this APK or at least a screenshot of parts names if you encounter this. It is highly recommended to install these parts unless you know their exact purpose</string>
+    <string name="installerx_category_unknown_desc">أجزاء APK مقسّمة ذات غرض غير معروف. إذا صادفتها، يرجى فتح بلاغ في مستودع BAI على GitHub وإرفاق ملف APK هذا أو لقطة شاشة لأسماء الأجزاء على الأقل. يُنصح بشدة بتثبيت هذه الأجزاء ما لم تكن تعرف غرضها بدقة</string>
     <string name="installerx_default_mess_resolver_error_unknown_extension">امتداد ملف غير متوقع: %s</string>
     <string name="installerx_dsas_meta_resolver_error_no_manifest">لم يُعثر على AndroidManifest.xml في APK</string>
     <string name="installerx_dsas_meta_resolver_error_dup_manifest_entry">تم العثور على إدخال بيان مكرر في AndroidManifest.xml</string>
@@ -315,7 +334,7 @@
     <string name="auto_theme_light_theme">السمة الفاتحة</string>
     <string name="auto_theme_dark_theme">السمة الداكنة</string>
     <string name="auto_theme_selection_hint">انقر للتغيير</string>
-    <string name="about_author">بواسطة (polychromaticfox)</string>
+    <string name="about_author">يتولى Sumon Kayal صيانة التطبيق\nمتفرّع من SAI الذي طوّره polychromaticfox</string>
     <string name="about_source">موقع (GitHub)</string>    <string name="about_licenses">التراخيص</string>
     <string name="about_translate">ساعد في ترجمة BAI</string>
     <string name="about_privacy">سياسة الخصوصية</string>
@@ -328,4 +347,9 @@
     <string name="settings_main_root_unavailable">إمكانية الوصول إلى root غير متاحة على هذا الجهاز.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku غير متاح أو لم يتم منح الإذن.</string>
 
+    <string name="settings_main_launcher_icon">أيقونة التطبيق</string>
+    <string name="launcher_icon_default">الأصلية</string>
+    <string name="launcher_icon_navy">أزرق كحلي</string>
+    <string name="launcher_icon_mint">أخضر نعناعي</string>
+    <string name="launcher_icon_change_failed">تعذّر تغيير أيقونة التطبيق.</string>
 </resources>
