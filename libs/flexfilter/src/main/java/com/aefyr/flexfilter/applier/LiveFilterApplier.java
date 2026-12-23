@@ -29,6 +29,8 @@ public class LiveFilterApplier<T> {
     private final FilterApplier<T> mApplier = new FilterApplier<>();
 
     private Handler mRequestHandler;
+    // Guarded by mLock; increment even when the newest request may fail.
+    private long mLatestGeneration;
     private final Handler mResultHandler;
 
     private final MutableLiveData<List<T>> mLiveData = new MutableLiveData<>(Collections.emptyList());
@@ -48,6 +50,7 @@ public class LiveFilterApplier<T> {
             Message message = mRequestHandler.obtainMessage(FILTER_TOKEN);
 
             RequestArguments<T> args = new RequestArguments<>();
+            args.generation = ++mLatestGeneration;
             args.filter = filter;
             args.listToFilter = list;
             message.obj = args;
@@ -58,8 +61,12 @@ public class LiveFilterApplier<T> {
         }
     }
 
-    private void publishResults(List<T> filteredList) {
-        mLiveData.setValue(filteredList);
+    private void publishResults(RequestArguments<T> args) {
+        synchronized (mLock) {
+            // apply() can supersede a result even after it is queued on the main thread.
+            if (args.generation == mLatestGeneration)
+                mLiveData.setValue(args.filteredList);
+        }
     }
 
     public LiveData<List<T>> asLiveData() {
@@ -67,6 +74,7 @@ public class LiveFilterApplier<T> {
     }
 
     private static class RequestArguments<T> {
+        long generation;
         ComplexCustomFilter<T> filter;
         List<T> listToFilter;
         List<T> filteredList;
@@ -126,7 +134,7 @@ public class LiveFilterApplier<T> {
 
             LiveFilterApplier<T> applier = mApplier.get();
             if (applier != null)
-                applier.publishResults(args.filteredList);
+                applier.publishResults(args);
         }
     }
 }

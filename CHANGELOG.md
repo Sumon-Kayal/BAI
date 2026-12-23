@@ -26,7 +26,7 @@ Splits BAI into two platform generations built from one codebase, and finishes w
 ### Fixed
 
 - The current rootless installer uses one package-scoped mutable status callback per session, allowing PackageInstaller to supply session/status extras and Android 15+ to accept the callback.
-- Preserve package identity on multi-result installations and address FlexFilter review findings, including selection persistence, rendering and filter failure recovery.
+- Preserve package identity on multi-result installations and address FlexFilter review findings, including selection persistence, rendering, filter failure recovery and suppression of superseded results.
 - Enable v1 APK re-signing on Android 6, which cannot verify APKs signed with only v2/v3.
 - Remove the obsolete APK-source builder and unreferenced donation resources.
 - Two permission-result handlers checked only `grantResults[0]`, so a denied second permission (of the two storage permissions requested together) read as fully granted.
