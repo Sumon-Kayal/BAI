@@ -12,18 +12,21 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.DialogFragment;
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
 import androidx.preference.SwitchPreference;
 
 import com.sumon.bundleapp.installer.shell.SuShell;
+import com.sumon.bundleapp.installer.ui.LauncherIcon;
 import com.sumon.bundleapp.installer.platform.DeviceGenerationFilePicker;
 import com.sumon.bundleapp.installer.platform.InternalPickerRequest;
 import com.sumon.bundleapp.installer.platform.OnInternalFilesSelectedListener;
@@ -141,6 +144,7 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements OnI
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.preferences_main, rootKey);
+        configureLauncherIconPreference();
 
         mAppLanguagePref = findPreference("app_language");
         updateAppLanguageSummary();
@@ -556,6 +560,31 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements OnI
                 updateHomeDirPrefSummary();
                 break;
         }
+    }
+
+    private void configureLauncherIconPreference() {
+        ListPreference preference = findPreference("launcher_icon");
+        LauncherIcon[] icons = LauncherIcon.values();
+        CharSequence[] labels = new CharSequence[icons.length];
+        CharSequence[] values = new CharSequence[icons.length];
+        for (int i = 0; i < icons.length; i++) {
+            labels[i] = getText(icons[i].labelRes);
+            values[i] = icons[i].name();
+        }
+        preference.setEntries(labels);
+        preference.setEntryValues(values);
+        LauncherIcon selected = LauncherIcon.selected(requireContext());
+        preference.setValue(selected.name());
+        preference.setIcon(selected.iconRes);
+        preference.setOnPreferenceChangeListener((p, value) -> {
+            LauncherIcon icon = LauncherIcon.valueOf(value.toString());
+            if (!icon.select(requireContext())) {
+                Toast.makeText(requireContext(), R.string.launcher_icon_change_failed, Toast.LENGTH_SHORT).show();
+                return false;
+            }
+            preference.setIcon(icon.iconRes);
+            return true;
+        });
     }
 
     @Override

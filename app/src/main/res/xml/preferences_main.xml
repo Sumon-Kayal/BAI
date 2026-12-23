@@ -22,6 +22,12 @@
             android:key="theme"
             android:title="@string/settings_main_ui_theme" />
 
+        <ListPreference
+            android:key="launcher_icon"
+            android:title="@string/settings_main_launcher_icon"
+            android:persistent="false"
+            app:useSimpleSummaryProvider="true" />
+
         <SwitchPreference
             android:icon="@drawable/ic_pref_auto_theme"
             android:key="auto_theme"

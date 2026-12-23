@@ -12,6 +12,10 @@ android {
         buildConfig false
     }
 
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
@@ -27,4 +31,7 @@ dependencies {
     // BaseBottomSheetDialogFragment extends BottomSheetDialogFragment, which is exposed on
     // this module's own public API, so material needs to be api(), not implementation().
     api libs.material
+
+    testImplementation libs.junit
+    testImplementation libs.robolectric
 }

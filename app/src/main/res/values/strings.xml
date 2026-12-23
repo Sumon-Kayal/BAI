@@ -367,4 +367,9 @@
     <string name="settings_main_root_unavailable">Root access is not available on this device.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku is not available or permission has not been granted.</string>
 
+    <string name="settings_main_launcher_icon">App icon</string>
+    <string name="launcher_icon_default">Original</string>
+    <string name="launcher_icon_navy">Navy</string>
+    <string name="launcher_icon_mint">Mint</string>
+    <string name="launcher_icon_change_failed">Could not change the app icon.</string>
 </resources>

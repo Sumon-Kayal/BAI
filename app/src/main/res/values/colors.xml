@@ -77,4 +77,6 @@
     <color name="mtrl_textinput_default_box_stroke_color" tools:override="true">
         @color/textinputlayout_outline_color
     </color>
+    <color name="launcher_navy_background">#10253F</color>
+    <color name="launcher_mint_background">#D9F5E6</color>
 </resources>

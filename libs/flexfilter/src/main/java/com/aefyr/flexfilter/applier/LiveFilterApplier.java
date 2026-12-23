@@ -4,6 +4,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
 import android.os.Message;
+import android.util.Log;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -11,8 +12,7 @@ import androidx.lifecycle.MutableLiveData;
 import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.List;
-
-//TODO rewrite applier, this sucks
+import java.util.Objects;
 
 /**
  * Similar to {@link android.widget.Filter}
@@ -29,6 +29,8 @@ public class LiveFilterApplier<T> {
     private final FilterApplier<T> mApplier = new FilterApplier<>();
 
     private Handler mRequestHandler;
+    // Guarded by mLock; increment even when the newest request may fail.
+    private long mLatestGeneration;
     private final Handler mResultHandler;
 
     private final MutableLiveData<List<T>> mLiveData = new MutableLiveData<>(Collections.emptyList());
@@ -48,6 +50,7 @@ public class LiveFilterApplier<T> {
             Message message = mRequestHandler.obtainMessage(FILTER_TOKEN);
 
             RequestArguments<T> args = new RequestArguments<>();
+            args.generation = ++mLatestGeneration;
             args.filter = filter;
             args.listToFilter = list;
             message.obj = args;
@@ -58,8 +61,12 @@ public class LiveFilterApplier<T> {
         }
     }
 
-    private void publishResults(List<T> filteredList) {
-        mLiveData.setValue(filteredList);
+    private void publishResults(RequestArguments<T> args) {
+        synchronized (mLock) {
+            // apply() can supersede a result even after it is queued on the main thread.
+            if (args.generation == mLatestGeneration)
+                mLiveData.setValue(args.filteredList);
+        }
     }
 
     public LiveData<List<T>> asLiveData() {
@@ -67,6 +74,7 @@ public class LiveFilterApplier<T> {
     }
 
     private static class RequestArguments<T> {
+        long generation;
         ComplexCustomFilter<T> filter;
         List<T> listToFilter;
         List<T> filteredList;
@@ -80,32 +88,29 @@ public class LiveFilterApplier<T> {
         @Override
         public void handleMessage(Message msg) {
             int what = msg.what;
-            Message message;
             switch (what) {
                 case FILTER_TOKEN:
                     @SuppressWarnings("unchecked")
                     RequestArguments<T> args = (RequestArguments<T>) msg.obj;
                     try {
-                        args.filteredList = mApplier.apply(args.filter, args.listToFilter);
-                    } catch (Exception e) {
-                        throw new RuntimeException(e);
-                    } finally {
-                        message = mResultHandler.obtainMessage(what);
-                        message.obj = args;
-                        message.sendToTarget();
+                        args.filteredList = Objects.requireNonNull(
+                                mApplier.apply(args.filter, args.listToFilter), "Filter returned null");
+                        mResultHandler.obtainMessage(what, args).sendToTarget();
+                    } catch (RuntimeException e) {
+                        // Keep the last good results. Showing every app could change a batch selection.
+                        Log.e("LiveFilterApplier", "Could not apply filters", e);
                     }
 
                     synchronized (mLock) {
-                        if (mRequestHandler != null) {
-                            Message finishMessage = mRequestHandler.obtainMessage(FINISH_TOKEN);
-                            mRequestHandler.sendMessageDelayed(finishMessage, 3000);
-                        }
+                        if (!hasMessages(FILTER_TOKEN))
+                            sendEmptyMessageDelayed(FINISH_TOKEN, 3000);
                     }
                     break;
                 case FINISH_TOKEN:
                     synchronized (mLock) {
-                        if (mRequestHandler != null) {
-                            mRequestHandler.getLooper().quit();
+                        // A request may have arrived after this idle message was dequeued.
+                        if (mRequestHandler == this && !hasMessages(FILTER_TOKEN)) {
+                            getLooper().quit();
                             mRequestHandler = null;
                         }
                     }
@@ -129,7 +134,7 @@ public class LiveFilterApplier<T> {
 
             LiveFilterApplier<T> applier = mApplier.get();
             if (applier != null)
-                applier.publishResults(args.filteredList);
+                applier.publishResults(args);
         }
     }
 }

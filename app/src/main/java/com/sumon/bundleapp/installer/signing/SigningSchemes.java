@@ -58,14 +58,23 @@ public final class SigningSchemes {
      */
     @NonNull
     public SigningSchemes resolveForThisDevice() {
+        return resolveForSdk(Build.VERSION.SDK_INT);
+    }
+
+    @NonNull
+    SigningSchemes resolveForSdk(int sdk) {
         int flags = mFlags;
 
         // Nothing selected at all would produce an APK no device can verify.
         if (flags == 0)
             flags = DEFAULT_SCHEMES;
 
+        // Android 6 verifies APKs using v1 only.
+        if (sdk < 24)
+            flags |= SCHEME_V1;
+
         // Below Android 9 a v3 signature is ignored, so something else has to carry the APK.
-        if (Build.VERSION.SDK_INT < MIN_SDK_FOR_V3 && (flags & (SCHEME_V1 | SCHEME_V2)) == 0)
+        if (sdk < MIN_SDK_FOR_V3 && (flags & (SCHEME_V1 | SCHEME_V2)) == 0)
             flags |= SCHEME_V2;
 
         // Android 11 and above refuse to install an APK targeting SDK 30+ that only carries v1.

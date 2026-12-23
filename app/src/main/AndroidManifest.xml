@@ -43,7 +43,6 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
             <intent-filter>
@@ -280,6 +279,45 @@
 
             </intent-filter>
         </activity>
+
+        <activity-alias
+            android:name=".launcher.Default"
+            android:targetActivity="com.sumon.bundleapp.installer.ui.activities.MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/icon"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".launcher.Navy"
+            android:targetActivity="com.sumon.bundleapp.installer.ui.activities.MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/icon_navy"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".launcher.Mint"
+            android:targetActivity="com.sumon.bundleapp.installer.ui.activities.MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/icon_mint"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <activity android:name="com.sumon.bundleapp.installer.ui.activities.ApkActionViewProxyActivity" android:exported="true">
             <intent-filter>
