@@ -6,6 +6,28 @@ Thank you for your interest in contributing to BAI (Bundle APKs Installer)! Cont
 
 BAI builds as two Gradle product flavors — `legacy` (Android 6–10, API 23–29) and `modern` (Android 11–16, API 30–36) — sharing one `main` source set for everything that doesn't differ by Android version, with `src/legacy/` and `src/modern/` holding only the parts that do (currently: storage/file-picking permissions and a couple of manifest entries). If you're adding something that behaves differently across Android versions, it likely belongs behind a shared interface in `platform/` with one implementation per flavor, not an inline SDK_INT check — see `platform/PlatformPermissions.java` and `platform/PlatformFilePicker.java` for the existing pattern.
 
+## Build and verification
+
+Use JDK 21, Android SDK platform 37 and the included Gradle wrapper. The shared
+APK source implementation is `model/apksource/`; use its builder for install
+and backup callers. The old installer API is still active for Legacy Installer
+and must not be deleted just because the newer installer exists.
+
+Legacy uses `app/libs/filepicker-release.aar`, while Modern uses Android SAF.
+The vendored `libs/filepicker/` tree is retained as a source reference; it is
+not a Gradle module in this build. FlexFilter is an active `:libs:flexfilter`
+module. See [BAI v4.7 Roadmap](BAI-v4.7-roadmap.md) for the output and validation
+matrix.
+
+```bash
+./gradlew :libs:flexfilter:testDebugUnitTest :app:testLegacyDebugUnitTest :app:testModernDebugUnitTest assembleLegacyDebug assembleModernDebug
+python3 scripts/validate_apks.py
+```
+
+Keep new shared strings in `app/src/main/res/values/strings.xml`; translation
+changes belong on the Translations branch. Do not introduce a duplicate
+application class or a second build script for a Gradle module.
+
 ## Discussions
 
 For general questions, ideas, feedback, or community discussions, please use GitHub Discussions:

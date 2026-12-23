@@ -136,11 +136,11 @@ If you are looking for a dedicated Android backup solution rather than an instal
 
 - **Separate package name:** `com.sumon.bundleapp.installer`, allowing BAI to coexist with the original SAI.
 - **GitHub Releases distribution:** BAI is distributed from this repository instead of through Google Play or F-Droid.
-- **Single build configuration:** The Google Play-specific flavor and related billing functionality have been removed.
+- **Two platform flavors:** BAI shares one common source set, with Legacy for API 23–29 and Modern for API 30–36. The Google Play billing flavor has been removed.
 - **Donation/billing code removed:** Donation UI and billing-status handling are not included.
 - **Offline EULA:** The EULA is bundled with the application and can be displayed without a network request.
-- **Per-app language selector:** Languages can be selected from the application's Settings instead of relying only on the system language.
-- **Modern Android build:** BAI currently uses Android Gradle Plugin 9.3.2, Gradle 9.7.1, JDK 17, compile SDK 37, and target SDK 36 while retaining a minimum SDK of 23.
+- **Per-app language and icon settings:** Select the app language and Original, Navy or Mint launcher icon in Settings.
+- **Modern Android build:** BAI currently uses Android Gradle Plugin 9.3.2, Gradle 9.7.1, JDK 21 recommended, compile SDK 37, Legacy min/target SDK 23/29 and Modern min/target SDK 30/36.
 - **Faster Shizuku-based operations:** commands run through Shizuku reuse a single long-lived shell session instead of starting a new process for every command.
 - **Vendored dependencies:** `flexfilter` and `pseudoapksigner` are included in the source tree instead of being fetched from JitPack.
 - **CI security scanning:** CodeQL runs through `.github/workflows/codeql.yml`.
@@ -199,7 +199,11 @@ Debug APKs are:
 - built for both platform generations across all four supported ABIs (eight APKs total);
 - signed with Android's debug keystore;
 - uploaded as workflow artifacts with 14-day retention; and
-- published to the rolling `debug-latest` GitHub pre-release.
+- published as a commit-specific `debug-v<version>-<short-sha>` GitHub prerelease.
+
+Use **Test Debug Release** (`test-debug-release.yml`) for a downloadable artifact without publishing a prerelease. Select Legacy or Modern and either all four ABIs or one architecture. The run summary links to the artifact (14-day retention; GitHub access required).
+
+Both workflows validate the actual APK package, version, SDK bounds, output metadata, count and debug signature. Versions come from the built APKs, so v4.7 development builds are not labeled v4.6 by an older changelog entry.
 
 Debug builds are intended for testing and development rather than normal public distribution.
 
@@ -207,8 +211,8 @@ Debug builds are intended for testing and development rather than normal public 
 
 ### Requirements
 
-- JDK 17
-- Android SDK with the required platform/build tools
+- JDK 21 recommended (the app targets Java 17, the FlexFilter library Java 21)
+- Android SDK platform 37 and build-tools
 - Git
 - Internet access for the initial Gradle dependency download
 
@@ -312,7 +316,16 @@ x86
 x86_64
 ```
 
-The exact APK filenames may vary depending on the Gradle configuration. Check the corresponding `app/build/outputs/apk/` directory after the build.
+Outputs are named `BAI-<legacy|modern>-<debug|release>-<abi>.apk` under `app/build/outputs/apk/<flavor>/<buildtype>/`. AGP generates matching `output-metadata.json` automatically.
+
+To build just one ABI for testing:
+
+```bash
+./gradlew assembleModernDebug -PbaiAbi=arm64-v8a
+python3 scripts/validate_apks.py --flavor modern --abi arm64-v8a
+```
+
+Omit `-PbaiAbi` to build all four architectures for the chosen flavor. There is no universal APK. See [the v4.7 roadmap and handover](BAI-v4.7-roadmap.md) for regression commands and release limitations.
 
 ## Release Signing
 
@@ -325,8 +338,9 @@ The repository contains separate workflows for different build and maintenance t
 | Workflow | Purpose |
 | --- | --- |
 | `release.yml` | Builds ABI-specific release APKs and publishes versioned GitHub Releases |
-| `debug-release.yml` | Builds and publishes the rolling `debug-latest` pre-release |
-| `test-debug-release.yml` | Builds a debug APK as a downloadable workflow artifact only, without publishing a release |
+| `debug-release.yml` | Verifies eight debug APKs, uploads an artifact, and publishes a commit-specific prerelease |
+| `test-debug-release.yml` | Builds the selected generation and ABI(s), verifies APKs, and links a downloadable artifact |
+| `regression.yml` | Runs both flavor test suites, FlexFilter tests and validates all eight debug APKs |
 | `codeql.yml` | Runs CodeQL security analysis |
 | `Dead code check.yml` | Checks the project for unused/dead code |
 | `stale.yml` | Handles stale GitHub issues/PRs |

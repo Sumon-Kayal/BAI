@@ -8,20 +8,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-Splits BAI into two platform generations built from one codebase, and finishes wiring in APK signing-key management. See `BAI-ROADMAP-AND-TODO.md` and `BAI-v4_7-roadmap.md` for the full architecture and phase-by-phase status.
+Splits BAI into two platform generations built from one codebase, and finishes wiring in APK signing-key management. See [BAI v4.7 Roadmap](BAI-v4.7-roadmap.md) for architecture and remaining validation.
 
 ### Added
 
-- **Platform split**: `flavorDimensions = ["platform"]` with `legacy` (Android 6–10, API 23–29) and `modern` (Android 11–16, API 30–36) product flavors, each still producing all four ABI-specific APKs — eight APKs total from one build. Same `applicationId` for both; a physical device only ever qualifies for one generation's SDK range.
+- **Platform split**: `flavorDimensions = ["platform"]` with `legacy` (Android 6–10, API 23–29) and `modern` (Android 11–16, API 30–36) product flavors, each still producing all four ABI-specific APKs — eight APKs total from one build. Same `applicationId` for both; use the flavor recommended for the device OS (Legacy can also install on newer Android, but is not supported there).
 - **`platform/` package**: shared interfaces (`PlatformPermissions`, `PlatformFilePicker`) with one implementation per generation in `src/legacy/java` and `src/modern/java`, resolved at compile time via Gradle's flavor source sets rather than runtime `SDK_INT` branching.
 - **Generation-appropriate file picking**: Legacy keeps the internal file browser (backed by the vendored `com.github.angads25.filepicker`, now scoped to `legacyImplementation` and moved to `src/legacy/java` — Modern never compiles or ships it); Modern uses the system SAF picker exclusively, since Legacy's storage-permission model doesn't grant real access on API 30+.
 - **APK signing-key management UI**: `SigningKeyDialogFragment` and `SignatureSchemesDialogFragment`, wired into Preferences, backed by `signing/SigningKey`, `SigningKeyManager`, and `SigningSchemes` (V1/V2/V3 scheme selection, with V3 correctly greyed out below API 28). `PreferencesHelper.getSigningSchemes()`/`setSigningSchemes()` persist the selection.
 - **ZIP-read fallback**: `model/apksource/FallbackZipApkSource` retries with random-access `ZipFile` reading if the normal streaming read throws `ZipException`, for archives streaming can't handle. All APK-source call sites (backup storage, the Legacy/Modern/InstallerX installer view models) now go through this instead of the plain non-fallback reader.
-- **Output naming**: `BAI-<flavor>-<buildtype>-<abi>.apk`, applied via `androidComponents.onVariants` + a finalizer rename task, matching what this generation of AGP (9.3.x) actually supports.
+- **Output naming**: `BAI-<flavor>-<buildtype>-<abi>.apk`, applied through AGP 9.3.2’s `VariantOutput.outputFileName`, so APKs and output metadata agree.
+
+- **Targeted debug builds**: Test Debug Release selects a generation and either all ABIs or one ABI, with a downloadable artifact. Debug Release uses the built APK version and verifies all eight signed outputs.
+- **Regression CI**: Runs FlexFilter and both application flavor unit-test suites, builds both flavors, and validates debug APKs on pushes and pull requests.
+- **Launcher icon selection**: Original, Navy and Mint choices in Settings; retains the selected launcher alias and leaves APK-opening and Android TV entry points intact.
 
 ### Fixed
 
-- A `PendingIntent` in the rootless installer used `FLAG_MUTABLE` on a bare implicit intent with no explicit package — restored to `FLAG_IMMUTABLE` with the package set, avoiding a real crash risk on Android 12+.
+- The current rootless installer uses one package-scoped mutable status callback per session, allowing PackageInstaller to supply session/status extras and Android 15+ to accept the callback.
+- Preserve package identity on multi-result installations and address FlexFilter review findings, including selection persistence, rendering and filter failure recovery.
+- Enable v1 APK re-signing on Android 6, which cannot verify APKs signed with only v2/v3.
+- Remove the obsolete APK-source builder and unreferenced donation resources.
 - Two permission-result handlers checked only `grantResults[0]`, so a denied second permission (of the two storage permissions requested together) read as fully granted.
 - The backup-folder SAF picker never requested `FLAG_GRANT_PERSISTABLE_URI_PERMISSION`, so `takePersistableUriPermission()` threw immediately after a successful folder pick.
 - An error path in the rootless confirmation-intent wrapper could relaunch the exact intent that had just failed, in a loop, instead of finishing cleanly.
