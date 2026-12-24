@@ -155,8 +155,12 @@ jobs:
           # specifically fail on findings that indicate unused/dead Android
           # resources or unused declarations when those checks are available
           # in the project's AGP/lint version.
+          # Gradle may print only the first lint error to the console. Search
+          # the generated text reports as well as the console output.
+          mapfile -d '' -t lint_reports < <(find app/build libs/flexfilter/build \
+            -type f -name 'lint-results*.txt' -print0 2>/dev/null)
           dead_code=$(grep -E '\[(UnusedResources|UnusedIds|UnusedPrivateMethod|UnusedPrivateClass|UnusedVariable)\]' \
-            "$RUNNER_TEMP/lint-dead-code.log" || true)
+            "$RUNNER_TEMP/lint-dead-code.log" "${lint_reports[@]}" || true)
 
           if [ -n "$dead_code" ]; then
             echo "::error::Potential dead/unused code detected:"
@@ -209,9 +213,13 @@ jobs:
 
       - name: Check Git status
         run: |
-          output=$(git status --short)
-          if [ -n "$output" ]; then
-            echo "$output"
+          # Room exports schema files at compile time. Keep checking tracked
+          # schema changes and all other unexpected files; exempt only
+          # untracked files beneath the configured schema output directory.
+          output=$(git status --short --untracked-files=all)
+          unexpected=$(printf '%s\n' "$output" | sed '/^?? app\/schemas\//d')
+          if [ -n "$unexpected" ]; then
+            echo "$unexpected"
             exit 1
           fi
-          echo "Git working tree is clean."
+          echo "Git working tree is clean (excluding untracked Room schema exports)."

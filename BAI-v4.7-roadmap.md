@@ -52,7 +52,7 @@ outputs per flavor; targeted debug builds can select one ABI using `-PbaiAbi`.
 | [Release](.github/workflows/release.yml) | Manual existing tag; JDK 17 setup, eight APKs, mandatory signing secrets and expected-certificate verification before publishing |
 | [Stale](.github/workflows/stale.yml) | Daily schedule; marks issues and PRs stale after 60 inactive days, closes after 7 additional days |
 
-All six action dependencies have pinned stable versions: Checkout `v7.0.1`, Setup Java `v6.3.0`, Upload Artifact `v7.0.2`, CodeQL `v4.39.7`, GH Release `v3.1.0` and Stale `v11.0.0`. The merged App Builder has separate build/test and dead-code jobs. The dead-code job makes the Gradle wrapper executable before invoking Android lint; R8 usage analysis is optional when a minified variant is available. CodeQL and Stale must be enabled in repository Actions settings to run.
+All six action dependencies have pinned stable versions: Checkout `v7.0.1`, Setup Java `v6.3.0`, Upload Artifact `v7.0.2`, CodeQL `v4.39.7`, GH Release `v3.1.0` and Stale `v11.0.0`. The merged App Builder has separate build/test and dead-code jobs. The dead-code job makes the Gradle wrapper executable before invoking Android lint and checks both its console output and generated text reports for dead-code findings; R8 usage analysis is optional when a minified variant is available. CodeQL and Stale must be enabled in repository Actions settings to run.
 
 Verify Actions runs belong to the intended PR source commit and workflow.
 A passing Java setup signature check verifies the JDK distribution, not APKs;
@@ -72,7 +72,7 @@ production release workflow publishes after its checks pass; it has no dry-run m
 | APK signing dependency and settings | Implemented; representative key parsing and scheme regression checks |
 | APK naming and metadata | Implemented using public AGP variant API |
 | Debug and targeted test workflows | Implemented; GitHub manual run validation still needed |
-| CI regression and security | App Builder previously passed both jobs after the action upgrades, but Android lint and R8 were skipped because the Gradle wrapper was not executable. The wrapper permission and CI setup are corrected; verify actual lint execution on the candidate commit. R8 is optional (release minification is disabled). CodeQL requires re-enabling and a successful scan. |
+| CI regression and security | App Builder previously passed both jobs after the action upgrades, but Android lint and R8 were skipped because the Gradle wrapper was not executable. The wrapper permission and CI setup are corrected. Lint executed in the first corrected run and reported existing diagnostics; the clean-tree check now permits only untracked Room schema exports. Verify the lint results on each candidate commit. R8 is optional (release minification is disabled). CodeQL requires re-enabling and a successful scan. |
 | Obsolete code | Old APK-source builder and unused donation resources removed; active Legacy Installer and FilePicker source retained |
 | Launcher icon choices | Implemented; verify on physical devices and launchers |
 | Localized text | All 350 translatable strings and 8 translatable arrays are present in each of the 19 non-English locales; linguistic and on-device review pending |
