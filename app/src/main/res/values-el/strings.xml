@@ -62,7 +62,7 @@
     <string name="installer_show_full_error">Εμφάνιση πλήρους σφάλματος</string>
     <string name="installer_placeholder_text">Δεν υπάρχουν συνεδρίες εγκατάστασης</string>
     <string name="installer_saf_tip">Παρατεταμένο πάτημα για χρήση του επιλογέα αρχείων συστήματος.\n(Πατήστε αυτή την υπόδειξη για να την κρύψετε οριστικά)</string>
-    <string name="installer_recoverable_error_use_zipfile">Το αρχείο δεν μπορεί να αναγνωστεί με τον συνηθισμένο τρόπο. Ενεργοποιήστε το "Use ZipFile API" στις ρυθμίσεις και δοκιμάστε ξανά.</string>
+    <string name="installer_recoverable_error_use_zipfile">Το αρχείο δεν μπορεί να αναγνωστεί με τον συνηθισμένο τρόπο. Ενεργοποιήστε την επιλογή «Χρήση του API ZipFile» στις ρυθμίσεις και δοκιμάστε ξανά.</string>
     <string name="installer_rootless_error2_unknown">Άγνωστο σφάλμα</string>
     <string name="installer_rootless_error2_install_failed_already_exists">Αυτό το πακέτο είναι ήδη εγκατεστημένο</string>
     <string name="installer_rootless_error2_install_failed_invalid_apk">Το αρχείο APK δεν είναι έγκυρο</string>

@@ -351,7 +351,7 @@ The repository contains separate workflows for different build and maintenance t
 | --- | --- |
 | [`release.yml`](.github/workflows/release.yml) | Builds ABI-specific release APKs and publishes versioned GitHub Releases |
 | [`debug-release.yml`](.github/workflows/debug-release.yml) | Manual test mode for selected generation/ABI artifacts; prerelease mode verifies and publishes all eight debug APKs |
-| [`app-builder.yml`](.github/workflows/app-builder.yml) | Push, PR and manual; unit tests, eight verified debug APKs, 14-day artifact and dead-code checks |
+| [`app-builder.yml`](.github/workflows/app-builder.yml) | Push, PR and manual; unit tests, eight verified debug APKs, 14-day artifact, Android lint dead-code checks and optional R8 analysis |
 | [`codeql.yml`](.github/workflows/codeql.yml) | Configured for security analysis on pushes, pull requests, manual runs and a weekly schedule; compiles the Modern flavor |
 | [`stale.yml`](.github/workflows/stale.yml) | Daily scheduled maintenance; marks issues/PRs stale after 60 inactive days and closes after another 7 days |
 

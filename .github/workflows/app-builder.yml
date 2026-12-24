@@ -139,15 +139,13 @@ jobs:
             keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
       - name: Run Android lint dead-code checks
         shell: bash
         run: |
           set +e
-
-          if [ ! -x "./gradlew" ]; then
-            echo "::warning::Gradle wrapper not found; Android lint dead-code checks were skipped."
-            exit 0
-          fi
 
           echo "Running Android lint..."
           ./gradlew lint --continue --console=plain 2>&1 | tee "$RUNNER_TEMP/lint-dead-code.log"
@@ -167,20 +165,15 @@ jobs:
           fi
 
           if [ "$lint_exit" -ne 0 ]; then
-            echo "::warning::Gradle lint exited with code $lint_exit, but no supported dead-code findings were detected."
+            echo "::warning::Gradle lint exited with code $lint_exit; no supported dead-code findings were detected in the available output. Inspect the lint log for incomplete analysis or unrelated failures."
+          else
+            echo "No supported dead-code findings detected."
           fi
-
-          echo "No supported dead-code findings detected."
 
       - name: Run R8 usage analysis when available
         shell: bash
         run: |
           set +e
-
-          if [ ! -x "./gradlew" ]; then
-            echo "Gradle wrapper not found; R8 analysis skipped."
-            exit 0
-          fi
 
           # R8's usage.txt is the strongest build-level signal available for
           # unreachable/unused code. Do not fail the workflow merely because

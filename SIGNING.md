@@ -485,7 +485,14 @@ release build
 
 ## 11. Test a release
 
-Test production signing **locally**, before publishing. In a private checkout, create the gitignored `keystore.properties` with the following entries (replace placeholders locally; use an absolute keystore path and escape characters as required by Java properties syntax):
+Test production signing **locally**, before publishing. In a clean, private checkout, fetch tags and check out the exact existing release tag you intend to publish. Replace `YOUR_EXISTING_RELEASE_TAG` with that tag:
+
+```bash
+git fetch --tags
+git switch --detach refs/tags/YOUR_EXISTING_RELEASE_TAG
+```
+
+The same Git commands can be run in PowerShell. Do not move or replace the tested tag before publishing. Create the gitignored `keystore.properties` with the following entries (replace placeholders locally; use an absolute keystore path and escape characters as required by Java properties syntax):
 
 ```properties
 storeFile=/absolute/path/to/bai-release.jks
@@ -494,16 +501,24 @@ keyAlias=bai-release
 keyPassword=YOUR_KEY_PASSWORD
 ```
 
-Build and validate both flavors from the repository root:
+Build and validate both flavors from the repository root. The Python validator requires `ANDROID_HOME` or `ANDROID_SDK_ROOT` to point to the installed Android SDK with `aapt2` and `apksigner` in its build-tools directory (even if Gradle already knows the SDK path through `local.properties`).
+
+On Linux or macOS:
 
 ```bash
 ./gradlew assembleLegacyRelease assembleModernRelease
 python3 scripts/validate_apks.py --build-type release --require-signature
 ```
 
-The validator currently uses Unix-style build-tools executable names. Use `apksigner` directly on Windows and compare the certificate fingerprint for every APK as described below.
+On Windows (PowerShell):
 
-Only once the eight APKs and signing certificates have been verified, open **GitHub → Actions → Release → Run workflow**, select the intended workflow branch and enter the existing release tag in `release_tag`. The tag must point to compatible two-flavor source code. This workflow publishes the signed APKs to GitHub Releases after its checks pass; it is not a test run.
+```powershell
+.\gradlew.bat assembleLegacyRelease assembleModernRelease
+```
+
+The validator currently uses Unix-style build-tools executable names. On Windows, use `apksigner.bat` from your Android SDK build-tools directory directly and compare the certificate fingerprint for every APK as described below. Confirm that each of the two flavor output directories contains the four expected ABI-specific APKs.
+
+Only once the eight APKs and signing certificates have been verified, open **GitHub → Actions → Release → Run workflow**, select the intended workflow branch and enter the **same tag you checked out, built and tested locally** in `release_tag`. The tag must point to compatible two-flavor source code. This workflow publishes the signed APKs to GitHub Releases after its checks pass; it is not a test run.
 
 For debug-only tests, use the separate **Debug Release** workflow with its default `test` mode. That produces a 14-day artifact, uses a debug keystore and does not publish a release. It does not test the production signing key.
 

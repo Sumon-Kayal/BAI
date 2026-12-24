@@ -19,7 +19,7 @@ The 4.7 development build uses version code 61, with `4.7-legacy` and `4.7-moder
 - **ZIP-read fallback**: `model/apksource/FallbackZipApkSource` retries with random-access `ZipFile` reading if the normal streaming read throws `ZipException`, for archives streaming can't handle. All APK-source call sites (backup storage, the Legacy/Modern/InstallerX installer view models) now go through this instead of the plain non-fallback reader.
 - **Output naming**: `BAI-<flavor>-<buildtype>-<abi>.apk`, applied through AGP 9.3.2’s `VariantOutput.outputFileName`, so APKs and output metadata agree.
 - **Targeted debug builds**: Debug Release has a default artifact-only test mode (generation and all or one ABI) and an explicit prerelease mode (all eight signed outputs). Both use the built APK version.
-- **App Builder CI**: Runs FlexFilter and both application flavor unit-test suites, builds and validates all eight debug APKs in the same job, uploads a 14-day artifact, and runs dead-code checks in a separate job on pushes, pull requests and manual branch-selected runs.
+- **App Builder CI**: Runs FlexFilter and both application flavor unit-test suites, builds and validates all eight debug APKs in the same job, uploads a 14-day artifact, and runs Android lint dead-code checks and optional R8 usage analysis in a separate job on pushes, pull requests and manual branch-selected runs.
 - **Launcher icon selection**: Original, Navy and Mint choices in Settings; retains the selected launcher alias and leaves APK-opening and Android TV entry points intact.
 
 ### Changed
@@ -32,6 +32,7 @@ The 4.7 development build uses version code 61, with `4.7-legacy` and `4.7-moder
 
 ### Fixed
 
+- **Dead-code CI**: Marked the Gradle wrapper executable and explicitly prepared it in the dead-code job, preventing Android lint and the optional R8 check from silently skipping on a fresh checkout.
 - **Localization**: Added 456 missing launcher-icon and signing translations across all 19 non-English locales and corrected 125 existing strings, including untranslated help, backup version references, and maintainer attribution. All locales now contain every translatable application string and array.
 - The current rootless installer uses one package-scoped mutable status callback per session, allowing PackageInstaller to supply session/status extras and Android 15+ to accept the callback.
 - Preserve package identity on multi-result installations and address FlexFilter review findings, including selection persistence, rendering, filter failure recovery and suppression of superseded results.

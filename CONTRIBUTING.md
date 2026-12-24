@@ -26,7 +26,7 @@ matrix.
 python3 scripts/validate_apks.py
 ```
 
-Set `ANDROID_HOME` or `ANDROID_SDK_ROOT` with the required Android build-tools. App Builder runs these checks and a separate dead-code job on pushes and PRs. For a targeted development build, manually run Debug Release in its default `test` mode with a generation and ABI, or pass `-PbaiAbi=arm64-v8a` to a matching assemble task. Do not select `prerelease` unless you intend to publish an internal release.
+Set `ANDROID_HOME` or `ANDROID_SDK_ROOT` with the required Android build-tools. App Builder runs these checks and a separate Android lint dead-code job with optional R8 analysis on pushes and PRs. For a targeted development build, manually run Debug Release in its default `test` mode with a generation and ABI, or pass `-PbaiAbi=arm64-v8a` to a matching assemble task. Do not select `prerelease` unless you intend to publish an internal release.
 
 Keep new shared strings in `app/src/main/res/values/strings.xml`; translation
 changes belong on the Translations branch. Do not introduce a duplicate
