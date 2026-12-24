@@ -10,7 +10,7 @@ If you're adding something that behaves differently across Android versions, it 
 
 ## Build and verification
 
-Use JDK 21, Android SDK platform 37 and the included Gradle wrapper. The shared
+Use JDK 21 or 25, Android SDK platform 37, Python 3 and the included Gradle 9.7.1 wrapper (AGP 9.3.2). The Gradle daemon toolchain requests Java 25; the app compiles with Java 17 compatibility and FlexFilter with Java 21. The shared
 APK source implementation is `model/apksource/`; use its builder for install
 and backup callers. The old installer API is still active for Legacy Installer
 and must not be deleted just because the newer installer exists.
@@ -25,6 +25,8 @@ matrix.
 ./gradlew :libs:flexfilter:testDebugUnitTest :app:testLegacyDebugUnitTest :app:testModernDebugUnitTest assembleLegacyDebug assembleModernDebug
 python3 scripts/validate_apks.py
 ```
+
+Set `ANDROID_HOME` or `ANDROID_SDK_ROOT` with the required Android build-tools. App Builder runs these checks and a separate dead-code job on pushes and PRs. For a targeted development build, manually run Debug Release in its default `test` mode with a generation and ABI, or pass `-PbaiAbi=arm64-v8a` to a matching assemble task. Do not select `prerelease` unless you intend to publish an internal release.
 
 Keep new shared strings in `app/src/main/res/values/strings.xml`; translation
 changes belong on the Translations branch. Do not introduce a duplicate
@@ -47,7 +49,7 @@ Please **do not** submit translation pull requests to the main branch.
 
 Instead, contribute translations through the dedicated [Translations branch](https://github.com/Sumon-Kayal/BAI/tree/Translations).
 
-If your language is not yet available, open a discussion or issue requesting its addition.
+The current 20 languages have complete resource-key coverage (350 translatable strings and 8 arrays in each of the 19 non-English locales). Review wording, placeholders, right-to-left layout and on-device truncation as well as key completeness. If your language is not yet available, open a discussion or issue requesting its addition.
 
 ## Reporting bugs
 
@@ -73,7 +75,7 @@ If you've identified a well-defined enhancement, open a GitHub Issue describing:
 ## Code contributions
 
 1. Fork the BAI repository.
-2. Create a new branch for your changes.
+2. Create a new branch from the relevant development branch, not from an unrelated release tag.
 3. Implement and test your changes.
 4. Submit a Pull Request.
 

@@ -2,19 +2,19 @@
 
 All notable changes to BAI (Bundle APKs Installer) are documented in this file.
 
-This changelog documents BAI's divergence from the upstream SAI `master` branch, verified by a direct file-by-file comparison of the two source trees (506 files in SAI vs. 479 in BAI).
+This changelog records BAI's differences from upstream SAI and subsequent independent development. The 4.6 entry records the original source-tree comparison; the Unreleased section describes the current 4.7 development codebase.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-Splits BAI into two platform generations built from one codebase, and finishes wiring in APK signing-key management. See [BAI v4.7 Roadmap](BAI-v4.7-roadmap.md) for architecture and remaining validation.
+The 4.7 development build uses version code 61, with `4.7-legacy` and `4.7-modern` version names. It splits BAI into two platform generations built from one codebase, and finishes wiring in APK signing-key management. See [BAI v4.7 Roadmap](BAI-v4.7-roadmap.md) for architecture and remaining validation.
 
 ### Added
 
 - **Platform split**: `flavorDimensions = ["platform"]` with `legacy` (Android 6–10, API 23–29) and `modern` (Android 11–16, API 30–36) product flavors, each still producing all four ABI-specific APKs — eight APKs total from one build. Same `applicationId` for both; use the flavor recommended for the device OS (Legacy can also install on newer Android, but is not supported there).
 - **`platform/` package**: shared interfaces (`PlatformPermissions`, `PlatformFilePicker`) with one implementation per generation in `src/legacy/java` and `src/modern/java`, resolved at compile time via Gradle's flavor source sets rather than runtime `SDK_INT` branching.
-- **Generation-appropriate file picking**: Legacy keeps the internal file browser (backed by the vendored `com.github.angads25.filepicker`, now scoped to `legacyImplementation` and moved to `src/legacy/java` — Modern never compiles or ships it); Modern uses the system SAF picker exclusively, since Legacy's storage-permission model doesn't grant real access on API 30+.
+- **Generation-appropriate file picking**: Legacy keeps the internal file browser (backed by the vendored FilePicker AAR, now scoped to `legacyImplementation`, with the Legacy platform implementation in `src/legacy/java` — Modern does not package the FilePicker dependency); Modern uses the system SAF picker exclusively, since Legacy's storage-permission model doesn't grant real access on API 30+.
 - **APK signing-key management UI**: `SigningKeyDialogFragment` and `SignatureSchemesDialogFragment`, wired into Preferences, backed by `signing/SigningKey`, `SigningKeyManager`, and `SigningSchemes` (V1/V2/V3 scheme selection, with V3 correctly greyed out below API 28). `PreferencesHelper.getSigningSchemes()`/`setSigningSchemes()` persist the selection.
 - **ZIP-read fallback**: `model/apksource/FallbackZipApkSource` retries with random-access `ZipFile` reading if the normal streaming read throws `ZipException`, for archives streaming can't handle. All APK-source call sites (backup storage, the Legacy/Modern/InstallerX installer view models) now go through this instead of the plain non-fallback reader.
 - **Output naming**: `BAI-<flavor>-<buildtype>-<abi>.apk`, applied through AGP 9.3.2’s `VariantOutput.outputFileName`, so APKs and output metadata agree.
@@ -26,6 +26,9 @@ Splits BAI into two platform generations built from one codebase, and finishes w
 
 - **Workflow consolidation**: Combined regression and dead-code checks into App Builder and Test Debug Release into Debug Release. Retained separate CodeQL, production Release and Stale workflows.
 - **CodeQL CI**: Uses JDK 21 and forces a fresh compilation for the existing Modern security scan.
+- **Action dependencies**: Pinned Checkout v7.0.1, Setup Java v6.3.0, Upload Artifact v7.0.2, CodeQL v4.39.7, GH Release v3.1.0 and Stale v11.0.0. Setup Java explicitly retains compiler annotations. CodeQL v4.39.7 includes the published security fix and defaults to the updated CodeQL bundle.
+- **Build configuration**: Gradle 9.7.1 / AGP 9.3.2; daemon toolchain Java 25, application Java 17 compatibility and FlexFilter Java 21.
+- **Documentation**: Distinguished the 4.7 development build from the public 4.6 release, clarified signed release publishing, backup metadata and current CI.
 
 ### Fixed
 

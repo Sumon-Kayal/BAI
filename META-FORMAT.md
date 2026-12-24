@@ -4,15 +4,17 @@
 
 Since version 3.10, SAI has added metadata to the `.apks` files it exports. BAI uses this metadata format.
 
-The metadata consists of three files in the root directory of an `.apks` file, which is a renamed ZIP archive:
+BAI writes UTF-8 JSON metadata to the root of its `.apks` ZIP archive, along with the selected APK files. The archive contains both metadata versions for compatibility with SAI and BAI:
 
-- `icon.png`
-- `meta.sai_v1.json`
-- `meta.sai_v2.json`
+- `meta.sai_v2.json` (written first)
+- `meta.sai_v1.json` (backward compatibility)
+- `icon.png` (optional; only written when the icon can be saved)
+
+The app backs up APK files only, not app data or OBB files. Exporting a single APK as a plain `.apk` does not add this archive metadata.
 
 ## `icon.png`
 
-The app icon in PNG format. The image size depends on the device DPI; there is no required exact size.
+The optional app icon in PNG format. The image size depends on device DPI; there is no required exact size. A missing icon does not invalidate the metadata.
 
 ## `meta.sai_v1.json`
 
@@ -54,18 +56,19 @@ All fields are contained in the root JSON object. The following table describes 
 | `version_name` | string | App version name. |
 | `export_timestamp` | long | Export time in milliseconds since the Unix epoch. |
 | `split_apk` | boolean | True if the app is a split APK. |
-| `meta_version` | long | Metadata file version. |
-| `min_sdk` | long | Minimum Android SDK version supported by the app. |
-| `target_sdk` | long | Target Android SDK version of the app. |
-| `backup_components` | array | Backup component objects, described below. |
+| `meta_version` | long | Metadata file version; currently `2`. |
+| `min_sdk` | optional long | Minimum Android SDK version of the backed-up app; absent on API 23 (Android 6). |
+| `target_sdk` | optional long | Target Android SDK version of the backed-up app; absent on API 23 (Android 6). |
+| `backup_components` | optional array | Backup component objects; BAI adds an APK-files component when writing an `.apks` backup. |
 
 ### Backup components
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `type` | string | Backup component type. |
-| `size` | long | Backup component size in bytes. |
-| `data` | optional string | Optional data specific to the component. |
+| `type` | string | Currently `apk_files` for a BAI-created backup. |
+| `size` | long | Sum of the selected APK file sizes in bytes (not the size of the entire ZIP archive). |
+
+BAI does not write or consume a `data` field in these component objects. Readers should tolerate absent optional fields and older v1 archives.
 
 ### Example (v2)
 

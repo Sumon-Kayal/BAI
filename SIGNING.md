@@ -2,7 +2,7 @@
 
 Universal guide for **Windows, macOS, Linux, and Termux**.
 
-This guide explains how to create, protect, prepare, and use a personal Android release signing key for bai/BAI releases and GitHub Actions.
+This guide explains how to create, protect, prepare, and use a personal Android release signing key for BAI releases and GitHub Actions. This distribution key signs the BAI application itself; the in-app APK re-signing settings use a separate device-backed signing key.
 
 > [!IMPORTANT]
 > **Golden rule:** Generate the release key **once**. Keep the original keystore safe and reuse it for every future release.
@@ -33,7 +33,7 @@ This guide explains how to create, protect, prepare, and use a personal Android 
 
 You need:
 
-- Java JDK with `keytool`
+- Java JDK with `keytool` (Java 17 or later is sufficient for key generation; use JDK 21 or 25 for local project builds. Gradle requests Java 25 for its daemon.)
 - An Android project using Gradle
 - Access to the GitHub repository
 - A secure place to back up the release keystore
@@ -288,7 +288,7 @@ Do not rely on a single copy stored on one computer or phone.
 
 ### Never commit the keystore
 
-Do not commit `bai-release.jks` or `keystore.properties` to Git.
+Do not commit `bai-release.jks`, `keystore.properties` or the Base64 representation of the key to Git. The repository already ignores `*.jks`, `*.keystore` and `keystore.properties`; keep Base64 files outside the checkout too.
 
 Add appropriate entries to `.gitignore`, for example:
 
@@ -316,20 +316,7 @@ base64 ~/bai-keys/bai-release.jks | tr -d '\n' > ~/bai-keys/bai-release-base64.t
 
 ### Termux
 
-For a copy in Android Downloads:
-
-```bash
-mkdir -p /sdcard/Download/bai-keys
-cp ~/bai-keys/bai-release.jks /sdcard/Download/bai-keys/bai-release.jks
-```
-
-Then:
-
-```bash
-base64 -w 0 \
-  /sdcard/Download/bai-keys/bai-release.jks \
-  > /sdcard/Download/bai-keys/bai-release-base64.txt
-```
+Keep the keystore and encoded file in Termux's private home directory. Use the Linux command above; avoid placing private signing material in shared Android Downloads.
 
 ### Windows PowerShell
 
@@ -346,7 +333,7 @@ bai-release.jks
 bai-release-base64.txt
 ```
 
-The Base64 file is only an encoded representation of the same keystore. It is **not a new key**.
+The Base64 file is only an encoded representation of the same keystore. It is **not a new key or encryption**; protect it exactly like the keystore.
 
 ## 8. GitHub Actions secrets
 
@@ -360,12 +347,6 @@ Linux/macOS/Termux:
 
 ```bash
 cat ~/bai-keys/bai-release-base64.txt
-```
-
-Termux example:
-
-```bash
-cat /sdcard/Download/bai-keys/bai-release-base64.txt
 ```
 
 Copy the entire output into the GitHub secret.
@@ -399,7 +380,7 @@ If the keystore password and key password are identical, both password secrets c
 
 ## 9. GitHub Actions workflow
 
-The workflow should reconstruct the keystore during the GitHub Actions run.
+The existing [Release workflow](.github/workflows/release.yml) reconstructs the keystore during the GitHub Actions run. It runs manually against the existing ref entered as `release_tag`, sets up JDK 17 and requires all four signing secrets before building. The Gradle daemon follows the configuration in the selected source revision.
 
 Conceptually:
 
@@ -428,7 +409,7 @@ assembleRelease
 Signed APK
 ```
 
-A typical decoding step looks like:
+The workflow's decoding step is:
 
 ```yaml
 - name: Decode signing keystore
@@ -449,15 +430,13 @@ A typical decoding step looks like:
 ```
 
 > [!NOTE]
-> Adapt the command to the existing workflow rather than blindly replacing your release workflow.
+`release.yml` already implements this step and verifies every APK's signing certificate before publishing. There is no unsigned-release fallback or dry-run mode in this workflow.
 
 For Windows runners, use the appropriate PowerShell decoding command if the workflow runs on Windows.
 
 ## 10. Gradle signing configuration
 
-The Android module should read the generated `keystore.properties`.
-
-A Groovy `build.gradle` configuration can look like:
+The existing [Android module](app/build.gradle) reads the generated `keystore.properties`. Its relevant configuration is:
 
 ```groovy
 def keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -492,9 +471,7 @@ android {
 }
 ```
 
-If your project already has equivalent logic, do not duplicate it.
-
-For Kotlin DSL (`build.gradle.kts`), use the Kotlin DSL equivalent.
+BAI already has this logic; do not duplicate it. Local builds without `keystore.properties` are unsigned, while production GitHub Releases refuse to publish without the four required signing secrets.
 
 The important relationship is:
 
@@ -508,26 +485,27 @@ release build
 
 ## 11. Test a release
 
-If the GitHub Actions release workflow is manual-only:
+Test production signing **locally**, before publishing. In a private checkout, create the gitignored `keystore.properties` with the following entries (replace placeholders locally; use an absolute keystore path and escape characters as required by Java properties syntax):
 
-```text
-GitHub
-  ↓
-Actions
-  ↓
-Release workflow
-  ↓
-Run workflow
+```properties
+storeFile=/absolute/path/to/bai-release.jks
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyAlias=bai-release
+keyPassword=YOUR_KEY_PASSWORD
 ```
 
-Run a test release before publishing a production release.
+Build and validate both flavors from the repository root:
 
-Check the workflow logs for:
+```bash
+./gradlew assembleLegacyRelease assembleModernRelease
+python3 scripts/validate_apks.py --build-type release --require-signature
+```
 
-- Keystore successfully decoded
-- Gradle successfully loaded signing configuration
-- Release APK successfully built
-- APK successfully signed
+The validator currently uses Unix-style build-tools executable names. Use `apksigner` directly on Windows and compare the certificate fingerprint for every APK as described below.
+
+Only once the eight APKs and signing certificates have been verified, open **GitHub → Actions → Release → Run workflow**, select the intended workflow branch and enter the existing release tag in `release_tag`. The tag must point to compatible two-flavor source code. This workflow publishes the signed APKs to GitHub Releases after its checks pass; it is not a test run.
+
+For debug-only tests, use the separate **Debug Release** workflow with its default `test` mode. That produces a 14-day artifact, uses a debug keystore and does not publish a release. It does not test the production signing key.
 
 Do not print secret values into workflow logs.
 
@@ -539,7 +517,7 @@ Android's `apksigner` can display the certificate used to sign an APK.
 apksigner verify \
   --verbose \
   --print-certs \
-  app-release.apk
+  app/build/outputs/apk/modern/release/BAI-modern-release-arm64-v8a.apk
 ```
 
 Look for:
@@ -671,7 +649,7 @@ bai-release
 ### Verify APK
 
 ```bash
-apksigner verify --verbose --print-certs app-release.apk
+apksigner verify --verbose --print-certs app/build/outputs/apk/modern/release/BAI-modern-release-arm64-v8a.apk
 ```
 
 ## 16. Security checklist
@@ -690,7 +668,9 @@ Before publishing:
 - [ ] GitHub `BAI_KEY_PASSWORD` is configured
 - [ ] Release workflow can decode the keystore
 - [ ] Gradle uses the release signing configuration
-- [ ] APK certificate fingerprint matches the original key
+- [ ] All eight APK certificate fingerprints match the original key
+- [ ] The selected release tag points to compatible source code
+- [ ] Signed APKs were installed on representative devices before publishing
 - [ ] No passwords or Base64 key material appear in workflow logs
 
 ## Final reminder

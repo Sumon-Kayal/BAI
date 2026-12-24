@@ -6,7 +6,7 @@
 
 <img src="assets/BAI%20Banner.png" alt="BAI Banner">
 
-<p><b>Install and back up split APKs and Android App Bundles — with rootless, root/shell, or Shizuku support.</b></p>
+<p><b>Install and back up split APK packages — with rootless, root/shell, or Shizuku support.</b></p>
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License"></a>
@@ -28,7 +28,10 @@
 
 **BAI (Bundle APKs Installer)** is an Android application for installing and backing up APK packages, including split APK bundles commonly distributed through Android App Bundles.
 
-It can install multiple APKs as a single application package and provides several installation backends, including the standard Android package installer, root/shell-based installation, and Shizuku where available.
+It can install multiple APKs as a single application package and provides several installation backends, including the standard Android package installer, root/shell-based installation, and Shizuku where available. BAI installs APK files generated from Android App Bundles; it does not build APKs directly from `.aab` files.
+
+> [!IMPORTANT]
+> This documentation describes the **4.7 development codebase** (`versionCode` 61), not the older public 4.6 release. The 4.7 build produces Legacy and Modern variants; production release signing and representative device validation remain pending.
 
 ## Table of contents
 
@@ -54,6 +57,8 @@ It can install multiple APKs as a single application package and provides severa
 - [License](#license)
 
 ## Screenshots
+
+These screenshots show the earlier 4.6 interface; file-picking options differ by generation in 4.7.
 
 <details>
 <summary><strong>App UI</strong></summary>
@@ -99,16 +104,18 @@ It can install multiple APKs as a single application package and provides severa
 ## Features
 
 - Install split APKs and APK bundles as a single application.
-- Install `.apk`, `.apks`, `.apkm`, and supported ZIP-based APK collections.
+- Install `.apk`, `.apks`, `.apkm`, `.xapk` APK collections, and other supported ZIP-based APK collections. XAPK OBB extraction is not supported.
 - Select multiple APK files or a single archive containing the required APKs.
 - Rootless installation when supported by the device.
 - Root/shell-based installation on devices where the required access is available.
 - Shizuku-based installation support.
-- Backup installed applications and their APK components.
+- Back up installed applications and their APK components (not app data or OBB files). Managed backups are currently in beta.
 - Export backups in `.apks` format.
 - Built-in support for the `.apks` metadata format used by BAI.
-- System file picker support for files stored on external storage.
-- Per-app language selection from **Settings → Languages**.
+- Legacy internal or system file picking; Modern uses the Android Storage Access Framework (SAF) exclusively.
+- Per-app language selection from **Settings → Languages → App language**.
+- Select Original, Navy, or Mint launcher icons from Settings.
+- Optional APK re-signing before installation, with import or generation of a signing key and configurable signature schemes (v1, v2, v3, subject to device compatibility).
 - Light and dark themes.
 - Edge-to-edge display that insets content properly around the system bars.
 - Android TV/Leanback launcher support.
@@ -125,9 +132,12 @@ The available method can vary by Android version, ROM, device configuration, and
 
 ## Supported Android versions
 
-- **Minimum:** Android 6.0 (API 23)
-- **Target:** Android 16 (API 36)
-- **Compile SDK:** Android API 37
+| Edition | Recommended Android version | Minimum SDK | Target SDK |
+| --- | --- | --- | --- |
+| Legacy | Android 6–10 | API 23 | API 29 |
+| Modern | Android 11–16 | API 30 | API 36 |
+
+Both editions compile against Android SDK 37 and share the same application ID (`com.sumon.bundleapp.installer`). They cannot be installed side by side. Legacy may install on newer versions, but Modern is the supported edition for Android 11 and later.
 
 ## Supported CPU architectures
 
@@ -144,7 +154,7 @@ There is no universal APK in the CI builds.
 
 ## State of BAI
 
-BAI is a maintained fork of [SAI (Split APKs Installer)](https://github.com/Aefyr/SAI). Development on upstream SAI has slowed considerably, with its author indicating that future updates there will likely be limited to occasional bug fixes — BAI continues active development on top of that codebase.
+BAI is a maintained fork of [SAI (Split APKs Installer)](https://github.com/Aefyr/SAI). BAI is independently maintained on top of that codebase.
 
 BAI uses SAI's installer and backup code as its foundation while carrying its own package name, build system, translations, UI changes, and maintenance work.
 
@@ -158,7 +168,7 @@ If you are looking for a dedicated Android backup solution rather than an instal
 - **Donation/billing code removed:** Donation UI and billing-status handling are not included.
 - **Offline EULA:** The EULA is bundled with the application and can be displayed without a network request.
 - **Per-app language and icon settings:** Select the app language and Original, Navy or Mint launcher icon in Settings.
-- **Modern Android build:** BAI currently uses Android Gradle Plugin 9.3.2, Gradle 9.7.1, JDK 21 recommended, compile SDK 37, Legacy min/target SDK 23/29 and Modern min/target SDK 30/36.
+- **Modern Android build:** BAI currently uses Android Gradle Plugin 9.3.2, Gradle 9.7.1, JDK 21 for normal CI setup (Gradle daemon pinned to Java 25), compile SDK 37, Legacy min/target SDK 23/29 and Modern min/target SDK 30/36.
 - **Faster Shizuku-based operations:** commands run through Shizuku reuse a single long-lived shell session instead of starting a new process for every command.
 - **Vendored dependencies:** `flexfilter` and `pseudoapksigner` are included in the source tree instead of being fetched from JitPack.
 - **CI security scanning:** CodeQL runs through `.github/workflows/codeql.yml`.
@@ -170,13 +180,13 @@ The latest public builds are available from the repository's [GitHub Releases](h
 
 ### Which APK do I want?
 
-BAI ships as **eight APKs, built from one codebase** — two Android generations, times four CPU architectures. Pick one of each:
+The **4.7 development build** produces eight APKs from one codebase — two Android generations, times four CPU architectures. The existing public `4.6` release instead has four ABI-specific APKs without generation suffixes. For 4.7 builds, pick one of each:
 
 #### 1. Which Android version?
 
 | Edition | Covers | Pick this if |
 | --- | --- | --- |
-| **BAI Legacy** | Android 6–10 (API 23–29) | Your phone shipped with, or is running, Android 10 or older |
+| **BAI Legacy** | Android 6–10 (API 23–29) | Your device is currently running Android 6–10 |
 | **BAI Modern** | Android 11–16 (API 30–36) | Your phone is running Android 11 or newer |
 
 Check your version under Settings → About phone if you're not sure.
@@ -185,23 +195,13 @@ Check your version under Settings → About phone if you're not sure.
 
 Most phones from the last several years are **arm64-v8a**. If a build doesn't install, or your device is older/32-bit, try **armeabi-v7a**. `x86`/`x86_64` are for emulators and x86-based devices, not typical phones.
 
-Filenames follow `BAI-<version>-<legacy|modern>-<abi>.apk` — e.g. `BAI-4.6-modern-arm64-v8a.apk` is Modern, arm64.
+4.7 production asset filenames follow `BAI-<release-tag>-<legacy|modern>-<abi>.apk` (with unsafe tag characters replaced by hyphens). Debug assets include the built APK version, UTC date and short commit SHA. The published 4.6 assets use `BAI-4.6-<abi>.apk`.
 
 ### Stable releases
 
 Stable releases are created by manually running the `release.yml` workflow in
 GitHub Actions and providing an existing version tag in the `release_tag` input.
-Version tags use the pattern:
-
-```text
-v*.*.*
-```
-
-For example:
-
-```text
-v4.6.0
-```
+Choose a tag that points to a compatible two-flavor source revision. The previous public release uses the tag `4.6`; it predates the 4.7 two-flavor build. Do not point the new eight-APK workflow at an incompatible older revision or assume that selecting a tag creates a test-only build.
 
 The release workflow builds all eight platform-generation × ABI combinations and publishes them to the corresponding GitHub Release, with a compatibility table in the release notes.
 
@@ -221,7 +221,7 @@ Select `prerelease` in the `mode` input for a full internal debug release. These
 
 For a downloadable artifact without publishing a prerelease, select `test` (the default mode). Select Legacy or Modern and either all four ABIs or one architecture. The run summary links to the artifact (14-day retention; GitHub access required). Generation and architecture selections apply only to test mode.
 
-Both modes validate the actual APK package, version, SDK bounds, output metadata, count and debug signature. Versions come from the built APKs, so v4.7 development builds are not labeled v4.6 by an older changelog entry.
+Both modes validate the APK package, version, SDK bounds, output metadata, count, ZIP integrity and APK signature. Versions come from the built APKs (`4.7-legacy` and `4.7-modern` in this development version). The collected asset names follow `BAI-debug-v<version>-<UTC-date>-<short-sha>-<flavor>-<abi>.apk`. Debug signatures are not the production signing identity.
 
 Debug builds are intended for testing and development rather than normal public distribution.
 
@@ -229,12 +229,13 @@ Debug builds are intended for testing and development rather than normal public 
 
 ### Requirements
 
-- JDK 21 recommended (the app targets Java 17, the FlexFilter library Java 21)
-- Android SDK platform 37 and build-tools
+- JDK 21 or 25 for local Gradle invocation; the Gradle daemon toolchain is pinned to Java 25 in `gradle/gradle-daemon-jvm.properties` (Gradle can provision it using the Foojay resolver). The app compiles with Java 17 compatibility; FlexFilter uses Java 21.
+- Android SDK platform 37 and Android build-tools (`aapt2` and `apksigner` for the validator)
+- Python 3 for `scripts/validate_apks.py` (the current validator uses Unix-style build-tools executable names)
 - Git
 - Internet access for the initial Gradle dependency download
 
-The project uses the Gradle Wrapper, so you do not need to install Gradle separately.
+The project uses Android Gradle Plugin 9.3.2 and the Gradle 9.7.1 Wrapper, so you do not need to install Gradle separately. Check out the intended 4.7 development branch or tag after cloning; older source revisions may have different build instructions. Set `ANDROID_HOME` or `ANDROID_SDK_ROOT` for the APK validator.
 
 ### Linux
 
@@ -269,7 +270,7 @@ The project uses the Gradle Wrapper, so you do not need to install Gradle separa
    ./gradlew assembleDebug
    ```
 
-The generated APKs are placed under:
+Local release outputs are unsigned unless you configure `keystore.properties` as described in [the signing guide](SIGNING.md). The generated APKs are placed under:
 
 ```text
 app/build/outputs/apk/legacy/release/
@@ -338,7 +339,7 @@ Omit `-PbaiAbi` to build all four architectures for the chosen flavor. There is 
 
 ## Release signing
 
-See the [Release Signing Guide](SIGNING.md) for creating a personal release signing key and wiring it into the GitHub Actions release workflow.
+See the [Release Signing Guide](SIGNING.md) for creating or reusing a distribution signing key and wiring it into GitHub Actions. This key signs BAI itself; it is separate from the AndroidKeyStore-backed APK re-signing feature available inside the app.
 
 <a name="release-ci"></a>
 
@@ -351,14 +352,17 @@ The repository contains separate workflows for different build and maintenance t
 | [`release.yml`](.github/workflows/release.yml) | Builds ABI-specific release APKs and publishes versioned GitHub Releases |
 | [`debug-release.yml`](.github/workflows/debug-release.yml) | Manual test mode for selected generation/ABI artifacts; prerelease mode verifies and publishes all eight debug APKs |
 | [`app-builder.yml`](.github/workflows/app-builder.yml) | Push, PR and manual; unit tests, eight verified debug APKs, 14-day artifact and dead-code checks |
-| [`codeql.yml`](.github/workflows/codeql.yml) | Runs CodeQL security analysis on pushes, pull requests, manual runs, and the weekly schedule |
-| [`stale.yml`](.github/workflows/stale.yml) | Handles stale GitHub issues/PRs |
+| [`codeql.yml`](.github/workflows/codeql.yml) | Configured for security analysis on pushes, pull requests, manual runs and a weekly schedule; compiles the Modern flavor |
+| [`stale.yml`](.github/workflows/stale.yml) | Daily scheduled maintenance; marks issues/PRs stale after 60 inactive days and closes after another 7 days |
 
-Release and Debug Release must be started manually in GitHub Actions. For a production release, provide the existing version tag to build in the `release_tag` input. Debug Release builds the selected branch or ref. App Builder and CodeQL also support the native branch selector for manual runs.
+Release and Debug Release must be started manually in GitHub Actions. For a production release, provide the existing version tag to build in the `release_tag` input. Debug Release builds the selected branch or ref. App Builder and CodeQL also support the native branch selector for manual runs. All action dependencies use exact commit SHA pins (Checkout `v7.0.1`, Setup Java `v6.3.0`, Upload Artifact `v7.0.2`, CodeQL `v4.39.7`, GH Release `v3.1.0`, Stale `v11.0.0`). App Builder, Debug Release and CodeQL set up Java 21; production Release sets up Java 17, with the daemon toolchain configured by the checked-out revision.
+
+> [!NOTE]
+> Scheduled and automatic workflows require GitHub to keep them enabled. If GitHub has disabled CodeQL or Stale for inactivity, re-enable the workflow in Actions before relying on it.
 
 ## Translations
 
-BAI includes a per-app language selector and currently ships resources for 20 languages.
+BAI includes a per-app language selector and currently ships resources for 20 languages. All 350 translatable strings and 8 translatable arrays are present in the 19 non-English locales; linguistic and on-device reviews remain necessary.
 
 <details>
 <summary>Show supported languages</summary>
@@ -386,11 +390,11 @@ BAI includes a per-app language selector and currently ships resources for 20 la
 
 </details>
 
-Translations are maintained through the project's translation workflow. Please see the contribution documentation before editing translated resources manually.
+Translations follow the project's [translation contribution guidelines](CONTRIBUTING.md#translations).
 
 ## Exported `.apks` metadata
 
-BAI adds metadata to `.apks` files it exports.
+BAI adds v1 and v2 JSON metadata and, when available, an app icon to `.apks` files it exports. APK-only backups do not include app data or OBB files.
 
 The format is documented in [META-FORMAT.md](META-FORMAT.md).
 
@@ -416,7 +420,7 @@ Please read the EULA before installing or distributing the application.
 
 ## License
 
-BAI is licensed under the [GNU General Public License v3.0](LICENSE).
+BAI is licensed under the [GNU General Public License v3.0 or later](LICENSE), as stated in the EULA.
 
 The BAI name, project identity, and branding are associated with the BAI project maintained by Sumon Kayal. Logo artwork was generated using Google Gemini.
 

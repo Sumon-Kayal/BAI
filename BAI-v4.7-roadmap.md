@@ -11,8 +11,7 @@ Both variants share the same application ID and cannot be installed side by side
 | Legacy | Android 6–10 | 23 | 29 | `armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64` |
 | Modern | Android 11–16 | 30 | 36 | `armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64` |
 
-The build uses compile SDK 37, AGP 9.3.2, Gradle 9.7.1 and JDK 21 recommended.
-The application targets Java 17; the FlexFilter module targets Java 21.
+The build uses version name `4.7` (`4.7-legacy` / `4.7-modern`), version code 61, compile SDK 37, AGP 9.3.2 and Gradle 9.7.1. JDK 21 or 25 can be used for local invocation; the daemon toolchain is pinned to Java 25. The application compiles with Java 17 compatibility and FlexFilter with Java 21.
 `src/main` contains shared implementation; `src/legacy` and `src/modern` contain
 generation-specific file picking, storage permissions and manifest entries.
 
@@ -50,8 +49,10 @@ outputs per flavor; targeted debug builds can select one ABI using `-PbaiAbi`.
 | [Debug Release](.github/workflows/debug-release.yml) | Manual; test mode selects generation and ABI(s), uploads a 14-day artifact; prerelease mode verifies and publishes all eight debug APKs |
 | [App Builder](.github/workflows/app-builder.yml) | Push, PR and manual; FlexFilter and both flavor unit tests, eight verified debug APKs, 14-day artifact and dead-code checks |
 | [CodeQL](.github/workflows/codeql.yml) | Push, PR, manual and weekly schedule; JDK 21 and security analysis of the Modern build |
-| [Release](.github/workflows/release.yml) | Existing manual production workflow retained unchanged |
-| [Stale](.github/workflows/stale.yml) | Existing stale issue and pull request maintenance retained unchanged |
+| [Release](.github/workflows/release.yml) | Manual existing tag; JDK 17 setup, eight APKs, mandatory signing secrets and expected-certificate verification before publishing |
+| [Stale](.github/workflows/stale.yml) | Daily schedule; marks issues and PRs stale after 60 inactive days, closes after 7 additional days |
+
+All six action dependencies have pinned stable versions: Checkout `v7.0.1`, Setup Java `v6.3.0`, Upload Artifact `v7.0.2`, CodeQL `v4.39.7`, GH Release `v3.1.0` and Stale `v11.0.0`. The merged App Builder has separate build/test and dead-code jobs. CodeQL and Stale must be enabled in repository Actions settings to run.
 
 Verify Actions runs belong to the intended PR source commit and workflow.
 A passing Java setup signature check verifies the JDK distribution, not APKs;
@@ -61,7 +62,7 @@ Follow the [release signing guide](SIGNING.md) for release key configuration. Us
 `python3 scripts/validate_apks.py --build-type release --require-signature`
 for signed release APKs. Do not publish a stable release until production
 signatures and installation on representative devices are verified. The existing
-release workflow is deliberately not altered in this development pass.
+production release workflow publishes after its checks pass; it has no dry-run mode. Test production signing locally before dispatching it.
 
 ## Stabilization priorities
 
@@ -71,11 +72,11 @@ release workflow is deliberately not altered in this development pass.
 | APK signing dependency and settings | Implemented; representative key parsing and scheme regression checks |
 | APK naming and metadata | Implemented using public AGP variant API |
 | Debug and targeted test workflows | Implemented; GitHub manual run validation still needed |
-| CI regression and security | Regression and dead-code checks consolidated into App Builder; verify against candidate commit |
+| CI regression and security | Consolidated App Builder passed both jobs after the action upgrades ([verified run](https://github.com/Sumon-Kayal/BAI/actions/runs/51507432584)); recheck each candidate commit. CodeQL requires re-enabling and a successful scan. |
 | Obsolete code | Old APK-source builder and unused donation resources removed; active Legacy Installer and FilePicker source retained |
 | Launcher icon choices | Implemented; verify on physical devices and launchers |
 | Localized text | All 350 translatable strings and 8 translatable arrays are present in each of the 19 non-English locales; linguistic and on-device review pending |
-| Production signing/release | Release workflow unchanged; actual production signing and release publishing pending |
+| Production signing/release | Release workflow updated to current action pins; actual production signing and release publishing pending |
 
 ## Release validation still required
 
