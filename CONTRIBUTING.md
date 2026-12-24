@@ -49,7 +49,7 @@ Please **do not** submit translation pull requests to the main branch.
 
 Instead, contribute translations through the dedicated [Translations branch](https://github.com/Sumon-Kayal/BAI/tree/Translations).
 
-The current 20 languages have complete resource-key coverage (350 translatable strings and 8 arrays in each of the 19 non-English locales). Review wording, placeholders, right-to-left layout and on-device truncation as well as key completeness. If your language is not yet available, open a discussion or issue requesting its addition.
+The current 20 languages have complete resource-key coverage (330 translatable strings and 7 arrays in each of the 19 non-English locales). Review wording, placeholders, right-to-left layout and on-device truncation as well as key completeness. If your language is not yet available, open a discussion or issue requesting its addition.
 
 ## Reporting bugs
 

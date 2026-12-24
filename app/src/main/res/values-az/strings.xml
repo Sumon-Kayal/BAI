@@ -9,7 +9,6 @@
     <string name="copy2">Köçür</string>
     <string name="copied">Köçürüldü</string>
     <string name="dont_show_again">Birdə göstərmə</string>
-    <string name="warning">Xəbərdarlıq</string>
     <string name="filepicker_internal">Daxili fayl götürmə</string>
     <string name="filepicker_saf">Sistem faylı götürmə</string>
     <string name="permissions_required_storage">BAI yaddaşdan istifadə üçün icazə istəyir</string>
@@ -26,7 +25,6 @@
     <string name="installer_app_installed">Tətbiq quruldu</string>
     <string name="installer_open">Aç</string>
     <string name="installer_app_installed_full">%s qurulub</string>
-    <string name="installer_no_root">Root icazəsi alınmadı, root\'suz qurma ilə davam edilir</string>
     <string name="installer_error_generic">Qurma alınmadı</string>
     <string name="installer_error_aborted">Qurma istifadəçi tərəfindən ləğv edildi</string>
     <string name="installer_error_blocked">Qurma %s tərəfindən saxlanıldı</string>
@@ -40,11 +38,9 @@
     <string name="installer_error_rootless">Root\'suz qurucu səhvi:\n\n%s</string>
     <string name="installer_error_root_no_root">Root icazəsi almaq olmur</string>
     <string name="installer_error_shizuku_unavailable">Shizuku Server\'ə qoşulmaq olmur, xahiş olunur onun işlədiyindən və BAI\'nin onun istifadəsinə icazəsi olduğundan əmin olun</string>
-    <string name="installer_error_while_extracting">ZIP\'dən APK fayllarını çıxararkən səhvlik oldu:%s</string>
     <string name="installer_error_zip_contains_no_apks">ZIP\'də apk faylları yoxdur</string>
     <string name="installer_error_mixed_extensions">Ya tək bir .zip/.apks faylı ya da çoxlu .apk faylları seçməlisiniz</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Qarışıq əlavələrə icazə verilmir, bir və ya daha artıq .apk/.apks/.zip faylı seçməlsiniz</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Ya tək bir .zip/.apks faylı ya da çoxlu .apk faylları seçməlisiniz</string>
     <string name="installer_error_unknown_apk_size">Arxivdən APK ölçüsünü almaq olmur, xahiş olunur \"Arxivlərdən APKları çıxar\" seçimini açın və bir də yoxlayın</string>
     <string name="installer_select_theme">Mövzu seçin</string>
     <string name="installer_device">Cihaz</string>
@@ -118,7 +114,7 @@
     <string name="backup_backup">Nüsxə</string>
     <string name="backup_batch_backup">Toplu nüsxə</string>
     <string name="backup_backup_export_in_progress_2">Nüsxələmə davam edir, %d əməliyyat qalıb</string>
-    <string name="backup_backup_in_progress">%s nüsxələnir...</string>
+    <string name="backup_backup_in_progress">%s nüsxələnir…</string>
     <string name="backup_backup_success">%s uğurla nüsxələndi</string>
     <string name="backup_backup_failed">%s nüsxələmə alınmadı</string>
     <string name="backup_batch_backup_completed">Toplu nüsxə bitdi</string>
@@ -126,21 +122,17 @@
     <string name="backup_batch_backup_result_failed">%d tətbiqlərini nüsxələmə alınmadı</string>
     <string name="backup_batch_backup_result_cancelled">%d tətbiqlərinin nüsxələnməsi ləğv edildi</string>
     <string name="backup_search_hint">Tətbiqləri axtar</string>
-    <string name="backup_search_splits_only">Yalnız Split APKlar</string>
-    <string name="backup_search_show_system_apps">Sistem tətbiqlərini göstər</string>
     <string name="backup_warning"><b>İdarəli nüsxələr hazırda betadadır, xahiş olunur səhvləri BAI\'nin GitHub repo\'suna bildirin (keçidi haqqında ekranında görə bilərsiniz).</b>\n\n<b>Nüsxə fayl formatı</b>\n BAI tətbiqləri arxivə meta məlumatlar (məsələn işarə və tətbiq adı) əlavə olunmaqla .apks faylları (hansı ki, .apk fayllarından ibarət ZIP arxividir) şəklində nüsxələyir. Nüsxələnmiş .apks faylları adi .apks faylları kimi qurula bilər (çünki onlar daxilində qurucu tərəfindən əhəmiyyət verilməyən əlavə fayllardan ibarət .apks fayllarıdır)\n\n<b>Nüsxələnmiş nə deməkdir</b>\nHazırda BAI yalnız tətbiq APK fayllarını nüsxələyir (data/obb/ və sairə yox)\n\n<b>Nüsxə yerinə xarici dəyişikliklər</b>\nBAI nüsxə yerində olan fayllara edilən xarici dəyişikliklərin avtomatik qeydini tutmur. Yəni, əgər BAI xaricində onları dəyişmisinizsə, nüsxə ekranının sağ üst hissəsindəki 3-nöqtə menyusundakı yenidən işarələ seçimindən istifadə edərək nüsxələrin yerini yenidən axtarın.\n\n<b>Bu kömək bölməsini istədiyiniz vaxt nüsxə ekranının sağ üst hissəsindəki 3-nöqtə menyusundan aça bilərsiniz.</b></string>
     <string name="backup_export_all_splits">Bütün split APKları nüsxələ</string>
     <string name="backup_export_all_splits_prompt">Bütün split APKları nüsxələmək istəyirsiniz?</string>
     <string name="backup_export_selected_apps_prompt">Seçilmiş %d tətbiqlərini nüsxələmək istəyirsiniz?</string>
-    <string name="backup_preparing">Tətbiqlər hazırlanır...</string>
+    <string name="backup_preparing">Tətbiqlər hazırlanır…</string>
     <string name="backup_enqueue">Nüsxələ</string>
     <string name="backup_dialog_title">Split APK hissələrini nüsxələmə üçün seç</string>
     <string name="backup_load_splits_error">Split APK hissələrini götürmək olmur</string>
-    <string name="backup_splits_loading">Yüklənir...</string>
     <string name="backup_filter">Filtrlə</string>
     <string name="backup_filter_common_option_doesnt_matter">Fərqi yoxdur</string>
     <string name="backup_filter_common_option_yes">Bəli</string>
-    <string name="backup_filter_common_option_no">Xeyr</string>
     <string name="backup_filter_split_apk">Bölünmüş APK</string>
     <string name="backup_filter_system_app">Sistem tətbiqi</string>
     <string name="backup_filter_sort">Nizamla</string>
@@ -157,10 +149,9 @@
     <string name="backup_app_feature_system_app">Sistem tətbiqi</string>
     <string name="backup_app_feature_install_date">Quruldu: %s</string>
     <string name="backup_app_feature_update_date">Yeniləndi: %s</string>
-    <string name="backup_selection_cleared_notice">Seçim tətbiq siyahı yeniləməsi səbəbindən təmizləndi</string>
     <string name="backup_reindex">Nüsxələri yenidən işarələ</string>
-    <string name="backup_indexing">Nüsxələr işarələnir (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Yüklənir...</string>
+    <string name="backup_indexing">Nüsxələr işarələnir (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Yüklənir…</string>
     <string name="backup_app_details_error">Tətbiq ya silinib ya da açılmır</string>
     <string name="backup_app_details_backup">Nüsxələ</string>
     <string name="backup_app_details_delete">Sil</string>
@@ -177,7 +168,6 @@
     <string name="backup_lbs_provider_name">Yerli yaddaş</string>
     <string name="backup_lbs_warning_no_dir">Ehtiyat nüsxələri saxlamaq üçün qovluq seçin. Seçilmiş qovluqda SAI 3.10+ və ya BAI 4.6+ ilə ixrac edilmiş .apks faylları ehtiyat nüsxələri kimi indekslənəcək. SAI-nin ehtiyat nüsxələri üçün standart qovluğu Daxili yaddaş &gt; SAI idi.</string>
     <string name="backup_lbs_select_dir">Yeri seç</string>
-    <string name="backup_lbs_current_dir">Hazırkı nüsxə yer: %s\n\nQeyd: BAI yalnız hazırkı yerdən seçilmiş nüsxələri göstərəcək.</string>
     <string name="backup_settings">Nüsxə tənzimləmələri</string>
     <string name="backup_open_app_in_system_settings">Sistem tənzimləmələrində aç</string>
     <string name="backup_open_app_in_system_settings_error">Tətbiqi sistem tənzimləmələrində açmaq olmur</string>
@@ -190,9 +180,6 @@
     <string name="settings_main_file_picker_sort_summary">APKları seçərkən\nHazırkı: %s</string>
     <string name="settings_main_pick_dir">Yer Seç</string>
     <string name="settings_main_about">Haqqında</string>
-    <string name="settings_main_use_root">Root işlət</string>
-    <string name="settings_main_use_root_summary">Root\'lu qurucudan istifadə etməyi yoxlayın. Əgər BAI root icazəsi ala bilməsə, root\'suz qurucuya geri qayıdacaq</string>
-    <string name="settings_main_use_root_error">Root icazəsi almaq olmur</string>
     <string name="settings_main_sign_apks">APKları imzala</string>
     <string name="settings_main_sign_apks_summary">APKları qurmadan əvvəl imzala</string>
     <string name="settings_main_signing_key">İmzalama açarı</string>
@@ -220,11 +207,8 @@
     <string name="settings_main_use_zipfile_summary">ZIP arxivlərini (.apks faylları daxil olmaqla) oxumaq üçün ZipFayl API İşlət seçimindən istifadə etmək bəzi arxivlərdəki uyğunsuzluq xətalarını aradan qaldırır. Bu əlavə yük mindirdiyindən, qurucu səhvi mesajı sizdən tələb etmədikcə açmaq tövsiyyə olunmur</string>
     <string name="settings_main_use_brute_parser">APK bölməyə qayıt</string>
     <string name="settings_main_use_brute_parser_summary">Pro modda, BAI mənbədən (məsələn .apks yaxud ZIP arxivindən) tətbiq haqda meta məlumatı (məsələn işarəsini və başlığını) tapa bilmədikdə, baza APK faylını müvəqqəti fayla köçürüb tətbiq haqda meta məlumatı əldə etmək üçün onu birbaşa böləcək. BAI 100MB\'dan böyük APKları köçürüb bölməyəcək</string>
-    <string name="settings_main_reset_one_time_warnings">Birdəfəlik xəbərdarlıqları təzələ</string>
     <string name="settings_main_installer">Qurucu</string>
     <string name="settings_main_installer_summary">APKların qurulmasında işlənəcək qurucu.\nHazırkı: %s</string>
-    <string name="settings_main_installer_error_no_shizuku">Shizuku qurmamısınız, xahiş olunur Google Play\'dən əldə edin və qurun</string>
-    <string name="settings_main_installer_error_shizuku_pre_m">BAI Android 6.0\'dan aşağı versiyalarda Shizuku dəstəkləmir</string>
     <string name="settings_main_backup_file_name_format">Nüsxə fayl adı</string>
     <string name="settings_main_backup_file_name_format_summary">Nüsxə fayl adı formatı.\nHazırkı:%s</string>
     <string name="settings_main_backup_backup_dir">Nüsxə fayllarının yeri</string>
@@ -250,8 +234,6 @@
     <string name="settings_main_auto_theme_pre_q_warning">Xahiş edirik sistem mövzuları ilə keçiş etmək Android Q versiyasından aşağı olduqda düzgün işləməyə bilər</string>
     <string name="settings_main_use_installerx">Pro mod</string>
     <string name="settings_main_use_installerx_summary">Sizə hər hansı .apks faylından (yaxud digər çoxlu APK faylları arxivlərindən) hissələr seçib qurmağa imkan yaradan qurucu Pro modunu açın. Xahiş olunur Pro modun yoxlama halında olduğunu və düzgün işləməyə biləcəyini nəzərinizdə saxlayın</string>
-    <string name="settings_main_enable_analytics">Analitik</string>
-    <string name="settings_main_enable_analytics_summary">BAI\'yə tətbiq istifadəsi məlumatı və xətalar kimi analitik məlumatları yığmağa icazə verin. Məxfilik Siyasəti\'ndə məlumatların yığılması barədə əlavə məlumat ala bilərsiniz. Bu seçimi dəyişmək BAI\'ni yenidən başladana qədər tam effekt verməyə bilər</string>
     <string name="settings_main_backup_settings">Nüsxə tənzimləmələri</string>
     <string name="settings_main_backup_settings_summary">Nüsxə tənzimləmələrini açmaq üçün toxun</string>
     <string name="settings_main_enable_apk_action_view">.apk fayllarını BAI vasitəsilə açmağı aktivləşdir</string>
@@ -317,7 +299,6 @@
     <string name="installerx_notice_no_locale_for_feature">\"%s\" xüsusiyyəti üçün olan yerli konfiqurasiya split hissələrinin heç biri dilinizə uyğun gəlmir</string>
     <string name="installerx_notice_huge_app">Bu tətbiq çox böyükdür (>150MB). Böyük tətbiqlərdə quraşdırmanın donub qalma ehtimalı var (tətbiq nə qədər böyükdürsə, ehtimal bir o qədər yüksəkdir), lakin tətbiq yaddaş saxlama yerini tutmağa davam edəcək və siz root istifadə etmədən və ya zavod sıfırlaması etmədən bu yeri geri qaytara bilməyəcəksiniz</string>
     <string name="installerx_android_uri_host_file_too_big">Fayl kopyalamaq üçün həddən artıq böyükdür və sisteminiz SAF fayllarını kopyalamadan oxumağı dəstəkləmir</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">Android 11 və yuxarısında BAI, scoped storage tətbiqinin heç bir məna kəsb etməməsi səbəbindən sistem fayl seçicisi ilə seçilmiş faylları birbaşa oxumaq üçün yaddaş icazəsi tələb edir. Yaddaş icazəsini rədd edə bilərsiniz, lakin o zaman BAI seçilmiş faylları təhlil etmək üçün kopyalamalı olacaq, BAI böyük faylları kopyalamayacaq və təhlil etməyəcək.</string>
     <string name="theme_sai">BAI</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
@@ -340,7 +321,6 @@
     <string name="about_privacy">Məxfilik Siyasəti</string>
     <string name="about_eula">İstifadəçi Lisenziya Razılaşması</string>
 
-    <string name="apply">Tətbiq et</string>
     <string name="settings_category_main_languages">Dillər</string>
     <string name="settings_main_app_language">Tətbiq dili</string>
     <string name="eula_load_error">Lisenziya müqaviləsini yükləmək mümkün olmadı.</string>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
@@ -23,7 +24,7 @@
             android:id="@+id/tv_split_part_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Beb.apk"
+            tools:text="Beb.apk"
             android:textColor="?android:attr/textColorPrimary"
             android:textSize="16sp" />
 
@@ -31,14 +32,14 @@
             android:id="@+id/tv_split_part_size"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="beb.apk"
+            tools:text="beb.apk"
             android:textColor="?android:attr/textColorSecondary" />
 
         <TextView
             android:id="@+id/tv_split_part_path"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="beb.apk"
+            tools:text="beb.apk"
             android:textColor="?android:attr/textColorSecondary" />
 
     </LinearLayout>

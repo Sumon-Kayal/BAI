@@ -9,7 +9,6 @@
     <string name="copy2">Αντιγραφή</string>
     <string name="copied">Αντιγράφηκε</string>
     <string name="dont_show_again">Να μην εμφανιστεί ξανά</string>
-    <string name="warning">Προειδοποίηση</string>
     <string name="filepicker_internal">Εσωτερικός επιλογέας αρχείων</string>
     <string name="filepicker_saf">Προεπιλεγμένος επιλογέας αρχείων συστήματος</string>
     <string name="permissions_required_storage">Το BAI απαιτεί άδεια πρόσβασης στον αποθηκευτικό χώρο</string>
@@ -26,7 +25,6 @@
     <string name="installer_app_installed">Η εφαρμογή εγκαταστάθηκε</string>
     <string name="installer_open">Άνοιγμα</string>
     <string name="installer_app_installed_full">Το %s εγκαταστάθηκε</string>
-    <string name="installer_no_root">Αδυναμία απόκτησης πρόσβασης root, χρήση του εγκαταστάτη χωρίς root</string>
     <string name="installer_error_generic">Η εγκατάσταση απέτυχε</string>
     <string name="installer_error_aborted">Η εγκατάσταση ακυρώθηκε από τον χρήστη</string>
     <string name="installer_error_blocked">Η εγκατάσταση μπλοκαρίστηκε από %s</string>
@@ -40,11 +38,9 @@
     <string name="installer_error_rootless">Σφάλμα εγκαταστάτη χωρίς root:\n\n %s</string>
     <string name="installer_error_root_no_root">Αδυναμία απόκτησης πρόσβασης root</string>
     <string name="installer_error_shizuku_unavailable">Αδυναμία πρόσβασης στον διακομιστή Shizuku, βεβαιωθείτε ότι τρέχει και ότι το BAI είναι εξουσιοδοτημένο να τον χρησιμοποιεί</string>
-    <string name="installer_error_while_extracting">Σφάλμα κατά την εξαγωγή αρχείων APK από ZIP: %s</string>
     <string name="installer_error_zip_contains_no_apks">Το ZIP δεν περιέχει αρχεία apk</string>
     <string name="installer_error_mixed_extensions">Πρέπει να επιλέξετε είτε ένα αρχείο .zip/.apks είτε πολλαπλά αρχεία .apk</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Πρέπει να επιλέξετε ένα ή περισσότερα αρχεία .apk/.apks/.zip, δεν επιτρέπονται μεικτές επεκτάσεις</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Πρέπει να επιλέξετε είτε ένα αρχείο .zip/.apks είτε πολλαπλά αρχεία .apk</string>
     <string name="installer_error_unknown_apk_size">Αδυναμία λήψης μεγέθους APK από το αρχείο, ενεργοποιήστε τη ρύθμιση "Εξαγωγή APKs από αρχεία" και δοκιμάστε ξανά</string>
     <string name="installer_select_theme">Επιλογή θέματος</string>
     <string name="installer_device">Συσκευή</string>
@@ -118,7 +114,7 @@
     <string name="backup_backup">Αντίγραφο ασφαλείας</string>
     <string name="backup_batch_backup">Μαζικό αντίγραφο ασφαλείας</string>
     <string name="backup_backup_export_in_progress_2">Αντίγραφο ασφαλείας σε εξέλιξη, απομένουν %d εργασίες</string>
-    <string name="backup_backup_in_progress">Αντιγραφή ασφαλείας %s...</string>
+    <string name="backup_backup_in_progress">Αντιγραφή ασφαλείας %s…</string>
     <string name="backup_backup_success">Επιτυχές αντίγραφο ασφαλείας %s</string>
     <string name="backup_backup_failed">Αποτυχία αντιγράφου ασφαλείας %s</string>
     <string name="backup_batch_backup_completed">Ολοκληρώθηκε το μαζικό αντίγραφο ασφαλείας</string>
@@ -126,21 +122,17 @@
     <string name="backup_batch_backup_result_failed">Αποτυχία αντιγράφου ασφαλείας %d εφαρμογών</string>
     <string name="backup_batch_backup_result_cancelled">Ακυρώθηκε το αντίγραφο ασφαλείας %d εφαρμογών</string>
     <string name="backup_search_hint">Αναζήτηση εφαρμογών</string>
-    <string name="backup_search_splits_only">Μόνο split APKs</string>
-    <string name="backup_search_show_system_apps">Εμφάνιση εφαρμογών συστήματος</string>
     <string name="backup_warning"><b>Τα διαχειριζόμενα αντίγραφα ασφαλείας βρίσκονται επί του παρόντος σε έκδοση beta. Αναφέρετε τυχόν προβλήματα στο αποθετήριο του BAI στο GitHub (ο σύνδεσμος βρίσκεται στην οθόνη πληροφοριών)</b>\n\n<b>Μορφή αρχείων αντιγράφων ασφαλείας</b>\nΤο BAI δημιουργεί αντίγραφα εφαρμογών ως αρχεία .apks (αρχεία ZIP που περιέχουν αρχεία .apk) και προσθέτει στο αρχείο μεταδεδομένα, όπως το όνομα και το εικονίδιο της εφαρμογής. Τα αντίγραφα σε αρχεία .apks μπορούν να εγκατασταθούν όπως τα κανονικά αρχεία .apks, καθώς είναι κανονικά αρχεία .apks με πρόσθετα αρχεία που αγνοούνται από το πρόγραμμα εγκατάστασης.\n\n<b>Τι αντιγράφεται</b>\nΠρος το παρόν το BAI δημιουργεί αντίγραφα μόνο των αρχείων APK των εφαρμογών (όχι δεδομένων, obb κ.λπ.).\n\n<b>Εξωτερικές αλλαγές στον κατάλογο αντιγράφων ασφαλείας</b>\nΤο BAI δεν παρακολουθεί αυτόματα αλλαγές που γίνονται στα αρχεία του καταλόγου αντιγράφων ασφαλείας εκτός της εφαρμογής. Αν αλλάξατε τα αρχεία εκτός του BAI, χρησιμοποιήστε την επιλογή επανευρετηρίασης στο μενού με τις τρεις τελείες επάνω δεξιά στην οθόνη αντιγράφων ασφαλείας για εκ νέου σάρωση του καταλόγου.\n\n<b>Μπορείτε πάντα να ανοίξετε αυτή τη βοήθεια από το μενού με τις τρεις τελείες επάνω δεξιά στην οθόνη αντιγράφων ασφαλείας</b></string>
     <string name="backup_export_all_splits">Αντίγραφο ασφαλείας όλων των split APKs</string>
     <string name="backup_export_all_splits_prompt">Θέλετε να πάρετε αντίγραφο ασφαλείας όλων των split APKs;</string>
     <string name="backup_export_selected_apps_prompt">Θέλετε να πάρετε αντίγραφο ασφαλείας %d επιλεγμένων εφαρμογών;</string>
-    <string name="backup_preparing">Προετοιμασία εφαρμογών...</string>
+    <string name="backup_preparing">Προετοιμασία εφαρμογών…</string>
     <string name="backup_enqueue">Αντίγραφο ασφαλείας</string>
     <string name="backup_dialog_title">Επιλογή τμημάτων split APK για αντίγραφο ασφαλείας</string>
     <string name="backup_load_splits_error">Αδυναμία λήψης τμημάτων split APK</string>
-    <string name="backup_splits_loading">Φόρτωση...</string>
     <string name="backup_filter">Φίλτρο</string>
     <string name="backup_filter_common_option_doesnt_matter">Δεν έχει σημασία</string>
     <string name="backup_filter_common_option_yes">Ναι</string>
-    <string name="backup_filter_common_option_no">Όχι</string>
     <string name="backup_filter_split_apk">Διαιρεμένο APK</string>
     <string name="backup_filter_system_app">Εφαρμογή συστήματος</string>
     <string name="backup_filter_sort">Ταξινόμηση</string>
@@ -157,10 +149,9 @@
     <string name="backup_app_feature_system_app">Εφαρμογή συστήματος</string>
     <string name="backup_app_feature_install_date">Εγκαταστάθηκε: %s</string>
     <string name="backup_app_feature_update_date">Ενημερώθηκε: %s</string>
-    <string name="backup_selection_cleared_notice">Η επιλογή καθαρίστηκε λόγω ενημέρωσης της λίστας εφαρμογών</string>
     <string name="backup_reindex">Επαναευρετηρίαση αντιγράφων</string>
-    <string name="backup_indexing">Ευρετηρίαση αντιγράφων (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Φόρτωση...</string>
+    <string name="backup_indexing">Ευρετηρίαση αντιγράφων (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Φόρτωση…</string>
     <string name="backup_app_details_error">Η εφαρμογή απέτυχε να φορτώσει ή διαγράφηκε</string>
     <string name="backup_app_details_backup">Αντίγραφο ασφαλείας</string>
     <string name="backup_app_details_delete">Διαγραφή</string>
@@ -177,7 +168,6 @@
     <string name="backup_lbs_provider_name">Τοπικός αποθηκευτικός χώρος</string>
     <string name="backup_lbs_warning_no_dir">Επιλέξτε έναν κατάλογο για την αποθήκευση αντιγράφων ασφαλείας. Τα αρχεία .apks που εξήχθησαν με SAI 3.10+ ή BAI 4.6+ στον επιλεγμένο κατάλογο θα ευρετηριαστούν ως αντίγραφα ασφαλείας. Ο προεπιλεγμένος κατάλογος αντιγράφων ασφαλείας του SAI ήταν Εσωτερικός χώρος αποθήκευσης &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Επιλογή καταλόγου</string>
-    <string name="backup_lbs_current_dir">Τρέχων κατάλογος αντιγράφων: %s\n\nΣημείωση: Το BAI θα εμφανίζει μόνο αντίγραφα από τον τρέχοντα επιλεγμένο κατάλογο.</string>
     <string name="backup_settings">Ρυθμίσεις αντιγράφων</string>
     <string name="backup_open_app_in_system_settings">Άνοιγμα στις ρυθμίσεις συστήματος</string>
     <string name="backup_open_app_in_system_settings_error">Αδυναμία ανοίγματος της εφαρμογής στις ρυθμίσεις συστήματος</string>
@@ -190,9 +180,6 @@
     <string name="settings_main_file_picker_sort_summary">Κατά την επιλογή APKs\nΤρέχον: %s</string>
     <string name="settings_main_pick_dir">Επιλογή καταλόγου</string>
     <string name="settings_main_about">Σχετικά</string>
-    <string name="settings_main_use_root">Χρήση root</string>
-    <string name="settings_main_use_root_summary">Δοκιμή χρήσης εγκαταστάτη με root. Αν το BAI δεν μπορέσει να αποκτήσει πρόσβαση root θα χρησιμοποιήσει τον εγκαταστάτη χωρίς root</string>
-    <string name="settings_main_use_root_error">Αδυναμία απόκτησης πρόσβασης root</string>
     <string name="settings_main_sign_apks">Υπογραφή APKs</string>
     <string name="settings_main_sign_apks_summary">Υπογραφή των APKs πριν την εγκατάσταση</string>
     <string name="settings_main_signing_key">Κλειδί υπογραφής</string>
@@ -220,11 +207,8 @@
     <string name="settings_main_use_zipfile_summary">Χρήση του ZipFile API για ανάγνωση αρχείων ZIP (συμπεριλαμβανομένων αρχείων .apks), λύνει προβλήματα συμβατότητας με ορισμένα αρχεία. Δεν συνιστάται η ενεργοποίηση εκτός αν σας το ζητήσει μήνυμα σφάλματος εγκαταστάτη, επειδή προσθέτει περιττό φόρτο</string>
     <string name="settings_main_use_brute_parser">Εφεδρική ανάλυση APK</string>
     <string name="settings_main_use_brute_parser_summary">Σε Pro mode, όταν το BAI δεν μπορεί να βρει μεταδεδομένα (όπως εικονίδιο και τίτλο) για μια εφαρμογή στην πηγή (όπως αρχείο .apks ή ZIP), θα αντιγράψει το βασικό APK σε προσωρινό αρχείο και θα το αναλύσει απευθείας. Το BAI δεν θα αντιγράψει και δεν θα αναλύσει APKs μεγαλύτερα από 100MB</string>
-    <string name="settings_main_reset_one_time_warnings">Επαναφορά προειδοποιήσεων μιας χρήσης</string>
     <string name="settings_main_installer">Εγκαταστάτης</string>
     <string name="settings_main_installer_summary">Εγκαταστάτης που θα χρησιμοποιηθεί για εγκατάσταση APKs.\nΤρέχον: %s</string>
-    <string name="settings_main_installer_error_no_shizuku">Δεν έχετε εγκατεστημένο το Shizuku, αποκτήστε το από το Google Play και ρυθμίστε το</string>
-    <string name="settings_main_installer_error_shizuku_pre_m">Το BAI δεν υποστηρίζει το Shizuku σε εκδόσεις Android μικρότερες από 6.0</string>
     <string name="settings_main_backup_file_name_format">Όνομα αρχείου αντιγράφου</string>
     <string name="settings_main_backup_file_name_format_summary">Μορφή ονόματος αρχείου αντιγράφου.\nΤρέχον: %s</string>
     <string name="settings_main_backup_backup_dir">Κατάλογος αρχείων αντιγράφων</string>
@@ -250,8 +234,6 @@
     <string name="settings_main_auto_theme_pre_q_warning">Σημειώστε ότι η ακολούθηση του θέματος συστήματος ενδέχεται να μην λειτουργεί σωστά σε εκδόσεις Android μικρότερες από Q</string>
     <string name="settings_main_use_installerx">Επαγγελματική λειτουργία</string>
     <string name="settings_main_use_installerx_summary">Ενεργοποιεί την επαγγελματική λειτουργία του προγράμματος εγκατάστασης, που επιτρέπει την επιλογή των τμημάτων προς εγκατάσταση από ένα αρχείο .apks ή άλλα αρχεία με πολλαπλά APK. Η λειτουργία είναι πειραματική και ενδέχεται να μη λειτουργεί σωστά. Τα σχόλιά σας είναι ευπρόσδεκτα</string>
-    <string name="settings_main_enable_analytics">Αναλυτικά στοιχεία</string>
-    <string name="settings_main_enable_analytics_summary">Να επιτρέπεται στο BAI να συλλέγει αναλυτικά στοιχεία όπως δεδομένα χρήσης εφαρμογής και σφάλματα. Μπορείτε να μάθετε περισσότερα για τα δεδομένα που συλλέγονται στην Πολιτική Απορρήτου που βρίσκεται στην οθόνη Σχετικά. Η αλλαγή αυτής της ρύθμισης ενδέχεται να μην εφαρμοστεί πλήρως μέχρι να επανεκκινήσετε το BAI</string>
     <string name="settings_main_backup_settings">Ρυθμίσεις αντιγράφων</string>
     <string name="settings_main_backup_settings_summary">Πατήστε για άνοιγμα των ρυθμίσεων αντιγράφων</string>
     <string name="settings_main_enable_apk_action_view">Ενεργοποίηση ανοίγματος αρχείων .apk μέσω BAI</string>
@@ -317,7 +299,6 @@
     <string name="installerx_notice_no_locale_for_feature">Κανένα από τα τμήματα διαμόρφωσης τοπικών ρυθμίσεων για το χαρακτηριστικό "%s" δεν ταιριάζει με τις γλώσσες σας</string>
     <string name="installerx_notice_huge_app">Αυτή η εφαρμογή είναι τεράστια (>150MB). Με τεράστιες εφαρμογές υπάρχει πιθανότητα (όσο μεγαλύτερη η εφαρμογή, τόσο υψηλότερη) η εγκατάσταση να κολλήσει αλλά η εφαρμογή να καταλάβει χώρο αποθήκευσης που δεν θα μπορείτε να ανακτήσετε χωρίς χρήση root ή εργοστασιακή επαναφορά</string>
     <string name="installerx_android_uri_host_file_too_big">Το αρχείο είναι πολύ μεγάλο για αντιγραφή και το σύστημά σας δεν υποστηρίζει την ανάγνωση αρχείων SAF χωρίς αντιγραφή</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">Σε Android 11 και άνω το BAI απαιτεί άδεια αποθηκευτικού χώρου για να διαβάσει απευθείας αρχεία που επιλέχθηκαν μέσω του επιλογέα αρχείων συστήματος, επειδή η υλοποίηση scoped storage δεν βγάζει καθόλου νόημα. Μπορείτε να αρνηθείτε την άδεια αποθήκευσης, αλλά τότε το BAI θα πρέπει να αντιγράψει τα επιλεγμένα αρχεία για να τα αναλύσει και δεν θα αντιγράφει και δεν θα αναλύει μεγάλα αρχεία.</string>
     <string name="theme_sai">BAI</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
@@ -340,7 +321,6 @@
     <string name="about_privacy">Πολιτική Απορρήτου</string>
     <string name="about_eula">Άδεια Χρήσης Τελικού Χρήστη</string>
 
-    <string name="apply">Εφαρμογή</string>
     <string name="settings_category_main_languages">Γλώσσες</string>
     <string name="settings_main_app_language">Γλώσσα εφαρμογής</string>
     <string name="eula_load_error">Αποτυχία φόρτωσης της άδειας χρήσης.</string>

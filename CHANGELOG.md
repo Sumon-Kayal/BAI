@@ -33,6 +33,7 @@ The 4.7 development build uses version code 61, with `4.7-legacy` and `4.7-moder
 ### Fixed
 
 - **Dead-code CI**: Marked the Gradle wrapper executable and explicitly prepared it in the dead-code job, preventing Android lint and the optional R8 check from silently skipping on a fresh checkout.
+- **Lint and compatibility fixes**: Run both app flavor debug lint tasks and FlexFilter lint, publish diagnostic reports, handle denied or revoked notification permission safely, use API-23-compatible Base64 signing, dispatch back navigation through AndroidX, and scope installation-status broadcasts to BAI. Remove 39 confirmed unused resources and retain the two Material Components theme resources needed at runtime. All 19 non-English locales retain complete coverage of the remaining 330 translatable strings and 7 arrays.
 - **Localization**: Added 456 missing launcher-icon and signing translations across all 19 non-English locales and corrected 125 existing strings, including untranslated help, backup version references, and maintainer attribution. All locales now contain every translatable application string and array.
 - The current rootless installer uses one package-scoped mutable status callback per session, allowing PackageInstaller to supply session/status extras and Android 15+ to accept the callback.
 - Preserve package identity on multi-result installations and address FlexFilter review findings, including selection persistence, rendering, filter failure recovery and suppression of superseded results.

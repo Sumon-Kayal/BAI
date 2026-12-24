@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/container_single_choice_item"
     android:layout_width="match_parent"
@@ -33,7 +34,7 @@
         android:minHeight="48dp"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:text="Some item"
+        tools:text="Some item"
         android:textColor="?android:textColorPrimary"
         android:textSize="18sp" />
 </LinearLayout>

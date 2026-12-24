@@ -9,7 +9,6 @@
     <string name="copy2">نسخ</string>
     <string name="copied">تم النسخ</string>
     <string name="dont_show_again">لا تظهر مرة أخرى</string>
-    <string name="warning">تحذير</string>
     <string name="filepicker_internal">منتقي الملفات الداخلية</string>
     <string name="filepicker_saf">منتقي ملفات النظام</string>
     <string name="permissions_required_storage">يتطلب \"BAI\" إذناً للوصول إلى التخزين</string>
@@ -19,14 +18,13 @@
     <string name="main_navigation_disabled">يتعذر إجراء الفتح أثناء التثبيت المستمر</string>
     <string name="installer_installation_confirmation">تثبيت \"%s\"؟</string>
     <string name="installer_installation_failed">التطبيق ليس مثبتاً</string>
-    <string name="installer_installation_in_progress">جارٍ التثبيت...</string>
+    <string name="installer_installation_in_progress">جارٍ التثبيت…</string>
     <string name="installer_install_apks">تثبيت ملفات الـ APK</string>
     <string name="installer_help"><b>ما هو تطبيق الـ (BAI) ؟</b>\nتطبيق الـ (BAI)( تثبيت ملفات APK المجمعة) هو تطبيق يتيح لك تثبيت العديد من ملفات الـ APK كما لو كانت حزمة واحدة. يعد ذلك مفيداً لتثبيت التطبيقات التي يتم توزيعها على شكل حزم تطبيقات لأن نظام أندرويد لا يوفر طريقة مضمنة لتثبيتها من مصادر أخرى غير Google Play .\n\n<b>كيفية إستخدام تطبيق الـ (BAI) ؟</b>\nأنقر على زر \"تثبيت ملفات الـ APK\" وحدد الـ APK الأساسي وملفات الـ APK الإضافية الخاصة بجهازك أو أرشيف(ZIP) الذي يحتوي على كل ملفات الـ (APK) المطلوبة، ثم أنقر على زر \"تحديد\" لبدء عملية التثبيت..\n\n<b>.ملفات الـ (APK) </b>\nيمكن إعادة تسمية أرشيف(zip) الذي يحتوي على ملفات الـ (apk) إلى (apks) (مثال: somesplitapp.zip -&gt; somesplitapp.apks) ، بحيث يمكن فتحه بواسطة تطبيق (BAI) من تطبيقات أخرى..</string>
     <string name="installer_pick_apks">حدد الملفات التي تريد تثبيتها</string>
     <string name="installer_app_installed">تم تثبيت التطبيق</string>
     <string name="installer_open">فتح</string>
     <string name="installer_app_installed_full">تم تثبيت %s</string>
-    <string name="installer_no_root">يتعذر الحصول علي صلاحيات الروت, المتابعة مع التثبيت بدون روت</string>
     <string name="installer_error_generic">فشل التثبيت</string>
     <string name="installer_error_aborted">تم إلغاء التثبيت بواسطة المستخدم</string>
     <string name="installer_error_blocked">تم حظر التثبيت بواسطة %s</string>
@@ -40,11 +38,9 @@
     <string name="installer_error_rootless">خطأ فى التثبيت بدون روت:\n\n %s</string>
     <string name="installer_error_root_no_root">يتعذر الحصول علي صلاحيات الروت</string>
     <string name="installer_error_shizuku_unavailable">يتعذر الوصول إلى خادم (Shizuku) ، يرجى التأكد من تشغيله و \"BAI\" مصرح له باستخدامه</string>
-    <string name="installer_error_while_extracting">حدث خطأ أثناء إستخراج ملفات الـ APK من ملف (الـ ZIP):%s</string>
     <string name="installer_error_zip_contains_no_apks">لا يحتوي ملف الـ ZIP علي أي ملفات APK</string>
     <string name="installer_error_mixed_extensions">يجب تحديد إما ملف (zip/.apks) واحد أو ملفات (apk) متعددة</string>
     <string name="installer_error_installer2_mixed_extensions_internal">يجب عليك تحديد ملف apk /apks / zip واحد أو أكثر ، غير مسموح بإستخدام ملحقات مختلطة</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">يجب عليك تحديد ملف zip/apks واحد أو ملفات متعددة</string>
     <string name="installer_error_unknown_apk_size">يتعذر الحصول على حجم الـ APK من الأرشيف، يرجى تمكين إعداد \" إستخراج ملفات الـ APK من الأرشيف/\" وحاول مرة أخرى</string>
     <string name="installer_select_theme">حدد السمة</string>
     <string name="installer_device">الجهاز</string>
@@ -118,7 +114,7 @@
     <string name="backup_backup">نسخة احتياطية</string>
     <string name="backup_batch_backup">نسخ احتياطي دفعي</string>
     <string name="backup_backup_export_in_progress_2">النسخ الاحتياطي قيد التنفيذ، تبقّى %d مهمة</string>
-    <string name="backup_backup_in_progress">جارٍ إنشاء نسخة احتياطية من %s...</string>
+    <string name="backup_backup_in_progress">جارٍ إنشاء نسخة احتياطية من %s…</string>
     <string name="backup_backup_success">تم إنشاء نسخة احتياطية من %s بنجاح</string>
     <string name="backup_backup_failed">تعذّر إنشاء نسخة احتياطية من %s</string>
     <string name="backup_batch_backup_completed">اكتمل النسخ الاحتياطي الدفعي</string>
@@ -126,21 +122,17 @@
     <string name="backup_batch_backup_result_failed">تعذّر إنشاء نسخة احتياطية من %d تطبيق</string>
     <string name="backup_batch_backup_result_cancelled">تم إلغاء النسخ الاحتياطي لـ %d تطبيق</string>
     <string name="backup_search_hint">البحث فى التطبيقات</string>
-    <string name="backup_search_splits_only">ملفات APK المقسمة فقط</string>
-    <string name="backup_search_show_system_apps">إظهار تطبيقات النظام</string>
     <string name="backup_warning"><b>النسخ الاحتياطية المُدارة لا تزال في مرحلة تجريبية. يرجى الإبلاغ عن المشكلات في مستودع BAI على GitHub (يمكنك العثور على الرابط في شاشة «حول»)</b>\n\n<b>تنسيق ملفات النسخ الاحتياطية</b>\nيحفظ BAI التطبيقات كملفات .apks (وهي أرشيفات ZIP تحتوي على ملفات .apk) ويضيف إليها بعض البيانات الوصفية، مثل اسم التطبيق وأيقونته. يمكن تثبيت ملفات .apks المنسوخة احتياطيًا كملفات .apks عادية، لأنها كذلك بالفعل باستثناء بعض الملفات الإضافية داخل الأرشيف التي يتجاهلها المثبّت.\n\n<b>ما الذي يتم نسخه احتياطيًا؟</b>\nحاليًا ينسخ BAI ملفات APK الخاصة بالتطبيقات فقط (وليس البيانات أو ملفات obb أو غيرها).\n\n<b>التغييرات الخارجية في مجلد النسخ الاحتياطية</b>\nلا يتتبّع BAI تلقائيًا التغييرات التي تُجرى على ملفات مجلد النسخ الاحتياطية من خارجه. إذا غيّرتها خارج BAI، فاستخدم خيار إعادة الفهرسة في قائمة النقاط الثلاث في أعلى يمين شاشة النسخ الاحتياطية لإعادة فحص المجلد.\n\n<b>يمكنك دائمًا فتح هذه المساعدة من قائمة النقاط الثلاث في أعلى يمين شاشة النسخ الاحتياطية</b></string>
     <string name="backup_export_all_splits">نسخ احتياطي لجميع APKs المقسّمة</string>
     <string name="backup_export_all_splits_prompt">هل تريد إنشاء نسخة احتياطية لجميع APKs المقسّمة؟</string>
     <string name="backup_export_selected_apps_prompt">هل تريد إنشاء نسخة احتياطية لـ %d تطبيق محدد؟</string>
-    <string name="backup_preparing">جارٍ تحضير التطبيقات ...</string>
+    <string name="backup_preparing">جارٍ تحضير التطبيقات …</string>
     <string name="backup_enqueue">نسخة احتياطية</string>
     <string name="backup_dialog_title">حدّد أجزاء APK المقسّمة للنسخ الاحتياطي</string>
     <string name="backup_load_splits_error">يتعذر الحصول علي أجزاء APK المقسمة</string>
-    <string name="backup_splits_loading">جارٍ التحميل...</string>
     <string name="backup_filter">الفلترة</string>
     <string name="backup_filter_common_option_doesnt_matter">لا شي</string>
     <string name="backup_filter_common_option_yes">نعم</string>
-    <string name="backup_filter_common_option_no">لا</string>
     <string name="backup_filter_split_apk">APK مقسّم</string>
     <string name="backup_filter_system_app">تطبيق النظام</string>
     <string name="backup_filter_sort">فرز</string>
@@ -157,10 +149,9 @@
     <string name="backup_app_feature_system_app">تطبيق النظام</string>
     <string name="backup_app_feature_install_date">مثبت في : %s</string>
     <string name="backup_app_feature_update_date">محدث في: %s</string>
-    <string name="backup_selection_cleared_notice">تم مسح التحديد بسبب تحديث قائمة التطبيقات</string>
     <string name="backup_reindex">إعادة فهرسة النسخ الاحتياطية</string>
-    <string name="backup_indexing">جارٍ فهرسة النسخ الاحتياطية (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">جارٍ التحميل...</string>
+    <string name="backup_indexing">جارٍ فهرسة النسخ الاحتياطية (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">جارٍ التحميل…</string>
     <string name="backup_app_details_error">تعذّر تحميل التطبيق أو تم حذفه</string>
     <string name="backup_app_details_backup">نسخة احتياطية</string>
     <string name="backup_app_details_delete">حذف</string>
@@ -177,7 +168,6 @@
     <string name="backup_lbs_provider_name">وحدة تخزين محلية</string>
     <string name="backup_lbs_warning_no_dir">يرجى اختيار مجلد لحفظ النسخ الاحتياطية. ستُفهرس ملفات .apks المصدّرة بواسطة SAI 3.10+ أو BAI 4.6+ في المجلد المحدد على أنها نسخ احتياطية. كان المجلد الافتراضي لنسخ SAI الاحتياطية هو وحدة التخزين الداخلية &gt; SAI.</string>
     <string name="backup_lbs_select_dir">اختر مجلدًا</string>
-    <string name="backup_lbs_current_dir">مجلد النسخ الاحتياطية الحالي: %s\n\nملاحظة: سيعرض BAI النسخ الاحتياطية من المجلد المحدد حاليًا فقط.</string>
     <string name="backup_settings">إعدادات النسخ الاحتياطي</string>
     <string name="backup_open_app_in_system_settings">فتح في إعدادات النظام</string>
     <string name="backup_open_app_in_system_settings_error">تعذّر فتح التطبيق في إعدادات النظام</string>
@@ -190,9 +180,6 @@
     <string name="settings_main_file_picker_sort_summary">عند تحديد ملفات (الـ APK)\nحالياً: %s</string>
     <string name="settings_main_pick_dir">إختار المجلد</string>
     <string name="settings_main_about">حول</string>
-    <string name="settings_main_use_root">إستخدام الروت</string>
-    <string name="settings_main_use_root_summary">حاول إستخدام التثبيت بالروت. إذا تعذر على تطبيق \"BAI\" الحصول على صلاحيات الروت فسيتم الرجوع إلي التثبيت بدون روت</string>
-    <string name="settings_main_use_root_error">يتعذر الحصول علي صلاحيات الروت</string>
     <string name="settings_main_sign_apks">توقيع ملفات الـ APK</string>
     <string name="settings_main_sign_apks_summary">قم بتوقيع ملفات الـ APK قبل التثبيت.</string>
     <string name="settings_main_signing_key">مفتاح التوقيع</string>
@@ -220,11 +207,8 @@
     <string name="settings_main_use_zipfile_summary">استخدام ZipFile API لقراءة أرشيفات ZIP (بما فيها ملفات .apks)، يحلّ مشكلات التوافق مع بعض الأرشيفات. لا يُنصح بالتفعيل إلا إذا طلبت منك رسالة خطأ في المثبّت ذلك، لأن هذا يضيف عبئًا غير ضروري</string>
     <string name="settings_main_use_brute_parser">اللجوء إلى تحليل APK</string>
     <string name="settings_main_use_brute_parser_summary">في Pro mode، عندما يعجز BAI عن إيجاد معلومات وصفية (مثل الأيقونة والعنوان) حول تطبيق في المصدر (مثل ملف .apks أو أرشيف ZIP)، سيقوم بنسخ الـ APK الأساسي إلى ملف مؤقت وتحليله مباشرةً للحصول على المعلومات الوصفية عن التطبيق. لن يقوم BAI بنسخ وتحليل ملفات APK أكبر من 100 ميغابايت</string>
-    <string name="settings_main_reset_one_time_warnings">إعادة تعيين التحذيرات لمرة واحدة</string>
     <string name="settings_main_installer">التثبيت</string>
     <string name="settings_main_installer_summary">التثبيت المستخدم لتثبيت ملفات الـ (APK)\nحالياً: %s</string>
-    <string name="settings_main_installer_error_no_shizuku">ليس لديك تطبيق (Shizuku) مثبتاً ، يرجى الحصول عليه من Google Play وإعداده</string>
-    <string name="settings_main_installer_error_shizuku_pre_m">تطبيق\"BAI\" لا يدعم (Shizuku) علي إصدارات الأندرويد الاقل من 6.0</string>
     <string name="settings_main_backup_file_name_format">اسم ملف النسخة الاحتياطية</string>
     <string name="settings_main_backup_file_name_format_summary">تنسيق اسم ملف النسخة الاحتياطية.\nالحالي: %s</string>
     <string name="settings_main_backup_backup_dir">مجلد ملفات النسخ الاحتياطي</string>
@@ -250,8 +234,6 @@
     <string name="settings_main_auto_theme_pre_q_warning">يرجى ملاحظة أن اتباع سمة النظام قد لا يعمل بشكل صحيح على إصدارات Android الأقل من Q</string>
     <string name="settings_main_use_installerx">الوضع الاحترافي</string>
     <string name="settings_main_use_installerx_summary">يفعّل الوضع الاحترافي للمثبّت، الذي يتيح اختيار الأجزاء المراد تثبيتها من ملف .apks أو أرشيفات أخرى تحتوي على عدة ملفات APK. يرجى ملاحظة أن هذا الوضع تجريبي وقد لا يعمل بشكل صحيح. نرحّب بملاحظاتكم</string>
-    <string name="settings_main_enable_analytics">التحليلات</string>
-    <string name="settings_main_enable_analytics_summary">السماح لـ BAI بجمع بيانات التحليلات مثل بيانات استخدام التطبيق والأخطاء. يمكنك الاطّلاع على المزيد حول البيانات المُجمَّعة في سياسة الخصوصية التي تجدها في شاشة «حول». قد لا يُطبَّق تغيير هذا الإعداد بالكامل حتى تعيد تشغيل BAI</string>
     <string name="settings_main_backup_settings">إعدادات النسخ الاحتياطي</string>
     <string name="settings_main_backup_settings_summary">اضغط لفتح إعدادات النسخ الاحتياطي</string>
     <string name="settings_main_enable_apk_action_view">تفعيل فتح ملفات .apk عبر BAI</string>
@@ -317,7 +299,6 @@
     <string name="installerx_notice_no_locale_for_feature">لا تطابق أية أجزاء إعداد لغة مقسّمة للميزة \"%s\" لغاتك</string>
     <string name="installerx_notice_huge_app">هذا التطبيق ضخم (>150 ميغابايت). مع التطبيقات الضخمة هناك احتمال (كلما زاد حجم التطبيق، زاد الاحتمال) أن يتعلّق التثبيت لكن التطبيق سيظل يشغل مساحة تخزين لن تتمكن من استرجاعها دون استخدام root أو إجراء إعادة ضبط المصنع</string>
     <string name="installerx_android_uri_host_file_too_big">الملف كبير جدًا للنسخ ولا يدعم نظامك قراءة ملفات SAF دون نسخها</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">على Android 11 وأحدث يتطلب BAI إذن التخزين لقراءة الملفات المحددة عبر منتقي ملفات النظام مباشرةً بسبب تنفيذ التخزين المحدود النطاق الذي لا منطق له. يمكنك رفض إذن التخزين، لكن عندها سيتعين على BAI نسخ الملفات المحددة لتحليلها، ولن يقوم BAI بنسخ وتحليل الملفات الكبيرة.</string>
     <string name="theme_sai">فاتح (BAI)</string>
     <string name="theme_ruby">أحمر داكن</string>
     <string name="theme_rena">أحمر</string>
@@ -340,7 +321,6 @@
     <string name="about_privacy">سياسة الخصوصية</string>
     <string name="about_eula">اتفاقية ترخيص المستخدم النهائي</string>
 
-    <string name="apply">تطبيق</string>
     <string name="settings_category_main_languages">اللغات</string>
     <string name="settings_main_app_language">لغة التطبيق</string>
     <string name="eula_load_error">تعذّر تحميل اتفاقية الترخيص.</string>

@@ -170,7 +170,6 @@ public class BackupViewModel extends AndroidViewModel {
 
     @Override
     protected void onCleared() {
-        super.onCleared();
         mBackupManager.getApps().removeObserver(mBackupRepoPackagesObserver);
         mLiveFilterApplier.asLiveData().removeObserver(mLiveFilterObserver);
     }

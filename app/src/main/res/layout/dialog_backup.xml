@@ -64,8 +64,7 @@
                 android:clickable="false"
                 android:focusable="false"
                 android:paddingStart="12dp"
-                android:textOff="true"
-                android:textOn="false" />
+                app:showText="false" />
 
         </LinearLayout>
 
@@ -106,6 +105,7 @@
 
         <ImageView
             android:id="@+id/iv_backup_dialog_error"
+            android:contentDescription="@null"
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:layout_gravity="center"

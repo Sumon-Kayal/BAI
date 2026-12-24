@@ -5,7 +5,6 @@
     <string name="app_name_full" translatable="false">Bundle APKs Installer</string>
 
     <string name="yes">Yes</string>
-    <string name="apply">Apply</string>
     <string name="no">No</string>
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>
@@ -14,7 +13,6 @@
     <string name="copy2">Copy</string>
     <string name="copied">Copied</string>
     <string name="dont_show_again">Don\'t show again</string>
-    <string name="warning">Warning</string>
 
     <string name="filepicker_internal">Internal file picker</string>
     <string name="filepicker_saf">System file picker</string>
@@ -35,7 +33,6 @@
     <string name="installer_app_installed">App installed</string>
     <string name="installer_open">Open</string>
     <string name="installer_app_installed_full">%s has been installed</string>
-    <string name="installer_no_root">Unable to acquire root access, proceeding with rootless installer</string>
     <string name="installer_error_generic">Installation failed</string>
     <string name="installer_error_aborted">Installation was cancelled by user</string>
     <string name="installer_error_blocked">Installation was blocked by %s</string>
@@ -49,11 +46,9 @@
     <string name="installer_error_rootless">Rootless installer error:\n\n %s</string>
     <string name="installer_error_root_no_root">Unable to acquire root access</string>
     <string name="installer_error_shizuku_unavailable">Unable to access Shizuku Server, please make sure it\'s running and BAI is authorized to use it</string>
-    <string name="installer_error_while_extracting">Error while extracting APK files from ZIP: %s</string>
     <string name="installer_error_zip_contains_no_apks">ZIP doesn\'t contain any apk files</string>
     <string name="installer_error_mixed_extensions">You must select either a single .zip/.apks file or multiple .apk files</string>
     <string name="installer_error_installer2_mixed_extensions_internal">You have to select one or more .apk/.apks/.zip files, no mixed extensions allowed</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">You have to select either a single .zip/.apks file or multiple .apk files</string>
     <string name="installer_error_unknown_apk_size">Unable to get APK size from the archive, please enable \"Extract APKs from archives\" setting and try again</string>
     <string name="installer_select_theme">Select theme</string>
     <string name="installer_device">Device</string>
@@ -126,7 +121,7 @@
     <string name="backup_backup">Backup</string>
     <string name="backup_batch_backup">Batch backup</string>
     <string name="backup_backup_export_in_progress_2">Backup in progress, %d tasks remaining</string>
-    <string name="backup_backup_in_progress">Backing up %s...</string>
+    <string name="backup_backup_in_progress">Backing up %s…</string>
     <string name="backup_backup_success">Successfully backed up %s</string>
     <string name="backup_backup_failed">Failed to backup %s</string>
     <string name="backup_batch_backup_completed">Batch backup completed</string>
@@ -134,21 +129,17 @@
     <string name="backup_batch_backup_result_failed">Failed to backup %d apps</string>
     <string name="backup_batch_backup_result_cancelled">Backup of %d apps has been cancelled</string>
     <string name="backup_search_hint">Search apps</string>
-    <string name="backup_search_splits_only">Split APKs only</string>
-    <string name="backup_search_show_system_apps">Show system apps</string>
     <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in BAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nBAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently BAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nBAI doesn\'t automatically keep track of external changes done to files in the backup directory. If you\'ve changed them outside of BAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
     <string name="backup_export_all_splits">Backup all split APKs</string>
     <string name="backup_export_all_splits_prompt">Do you want to backup all split APKs?</string>
     <string name="backup_export_selected_apps_prompt">Do you want to backup %d selected apps?</string>
-    <string name="backup_preparing">Preparing apps...</string>
+    <string name="backup_preparing">Preparing apps…</string>
     <string name="backup_enqueue">Backup</string>
     <string name="backup_dialog_title">Select split APK parts to backup</string>
     <string name="backup_load_splits_error">Unable to get split APK parts</string>
-    <string name="backup_splits_loading">Loading...</string>
     <string name="backup_filter">Filter</string>
     <string name="backup_filter_common_option_doesnt_matter">Doesn\'t matter</string>
     <string name="backup_filter_common_option_yes">Yes</string>
-    <string name="backup_filter_common_option_no">No</string>
     <string name="backup_filter_split_apk">Split APK</string>
     <string name="backup_filter_system_app">System app</string>
     <string name="backup_filter_sort">Sort</string>
@@ -165,10 +156,9 @@
     <string name="backup_app_feature_system_app">System app</string>
     <string name="backup_app_feature_install_date">Installed: %s</string>
     <string name="backup_app_feature_update_date">Updated: %s</string>
-    <string name="backup_selection_cleared_notice">Selection was cleared due to app list update</string>
     <string name="backup_reindex">Reindex backups</string>
-    <string name="backup_indexing">Indexing backups (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Loading...</string>
+    <string name="backup_indexing">Indexing backups (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Loading…</string>
     <string name="backup_app_details_error">App failed to load or was deleted</string>
     <string name="backup_app_details_backup">Backup</string>
     <string name="backup_app_details_delete">Delete</string>
@@ -185,7 +175,6 @@
     <string name="backup_lbs_provider_name">Local storage</string>
     <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with SAI 3.10+ or BAI 4.6+ in the selected directory will be indexed as backups. Default directory for backups used by SAI was Internal Storage &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Select directory</string>
-    <string name="backup_lbs_current_dir">Current backups directory: %s\n\nNote: BAI will only show backups from the currently selected directory.</string>
     <string name="backup_settings">Backup settings</string>
     <string name="backup_open_app_in_system_settings">Open in system settings</string>
     <string name="backup_open_app_in_system_settings_error">Unable to open app in system settings</string>
@@ -201,9 +190,6 @@
     <string name="settings_main_file_picker_sort_summary">When selecting APKs\nCurrently: %s</string>
     <string name="settings_main_pick_dir">Pick Directory</string>
     <string name="settings_main_about">About</string>
-    <string name="settings_main_use_root">Use root</string>
-    <string name="settings_main_use_root_summary">Try using rooted installer. If BAI is unable to acquire root access it will fallback to rootless installer</string>
-    <string name="settings_main_use_root_error">Unable to acquire root access</string>
     <string name="settings_main_sign_apks">Sign APKs</string>
     <string name="settings_main_sign_apks_summary">Sign APKs before installing</string>
     <string name="settings_main_signing_key">Signing key</string>
@@ -231,11 +217,8 @@
     <string name="settings_main_use_zipfile_summary">Use ZipFile API to read ZIP archives (including .apks files), solves compatibility issues with some archives. Not recommended to enable unless an installer error message asks you to because this adds otherwise unnecessary overhead</string>
     <string name="settings_main_use_brute_parser">Fallback to parsing APK</string>
     <string name="settings_main_use_brute_parser_summary">In Pro mode, when BAI is unable to find meta information (such as icon and title) about an app in the source (such as a .apks file or a ZIP archive), it will copy the base APK to a temp file and parse it directly to obtain meta information about the app. BAI will not copy and parse APKs larger than 100MBs</string>
-    <string name="settings_main_reset_one_time_warnings">Reset one-time warnings</string>
     <string name="settings_main_installer">Installer</string>
     <string name="settings_main_installer_summary">Installer to use for APKs installation.\nCurrently: %s</string>
-    <string name="settings_main_installer_error_no_shizuku">You don\'t have Shizuku installed, please get it from Google Play and set it up</string>
-    <string name="settings_main_installer_error_shizuku_pre_m">BAI doesn\'t support Shizuku on Android versions lower than 6.0</string>
     <string name="settings_main_backup_file_name_format">Backup file name</string>
     <string name="settings_main_backup_file_name_format_summary">Backup file name format.\nCurrently: %s</string>
     <string name="settings_main_backup_backup_dir">Backup files directory</string>
@@ -262,8 +245,6 @@
     <string name="settings_main_auto_theme_pre_q_warning">Please note that following the system theme may not work correctly on Android versions lower than Q</string>
     <string name="settings_main_use_installerx">Pro mode</string>
     <string name="settings_main_use_installerx_summary">Enable installer Pro mode that allows you to select parts to install from a .apks file (or other archives with multiple APK files). Please note that Pro mode is experimental and it may not work properly. Feedback is welcome</string>
-    <string name="settings_main_enable_analytics">Analytics</string>
-    <string name="settings_main_enable_analytics_summary">Allow BAI to collect analytics data such as app usage data and errors. You can find out more about data being collected in Privacy Policy which you can find on about screen. Changing this setting may not fully apply it until you restart BAI</string>
     <string name="settings_main_backup_settings">Backup settings</string>
     <string name="settings_main_backup_settings_summary">Tap to open backup settings</string>
     <string name="settings_main_enable_apk_action_view">Enable opening .apk files via BAI</string>
@@ -336,7 +317,6 @@
     <string name="installerx_notice_huge_app">This app is huge (>150MB). With huge apps there\'s a chance (the bigger the app size, the higher) that installation will hang but app will still take up storage space that you won\'t be able to reclaim without using root or doing factory reset</string>
 
     <string name="installerx_android_uri_host_file_too_big">File is too big to copy and your system doesn\'t support reading SAF files without copying</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">On Android 11 and up BAI requires storage permission to directly read files selected via system file picker due to scoped storage implementation making 0 sense. You can deny storage permission, but then BAI will have to copy selected files to parse them, BAI won\'t copy and parse large files.</string>
 
     <string name="theme_sai">BAI</string>
     <string name="theme_ruby">Ruby</string>

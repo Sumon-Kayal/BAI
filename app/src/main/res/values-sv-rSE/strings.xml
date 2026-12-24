@@ -9,7 +9,6 @@
     <string name="copy2">Kopiera</string>
     <string name="copied">Kopierad</string>
     <string name="dont_show_again">Visa inte igen</string>
-    <string name="warning">Varning</string>
     <string name="filepicker_internal">Intern filväljare</string>
     <string name="filepicker_saf">Systemets filväljare</string>
     <string name="permissions_required_storage">BAI kräver behörighet för åtkomst till lagring</string>
@@ -26,7 +25,6 @@
     <string name="installer_app_installed">Appen är installerad</string>
     <string name="installer_open">Öppna</string>
     <string name="installer_app_installed_full">%s har installerats</string>
-    <string name="installer_no_root">Kunde inte få root-åtkomst, fortsätter med rootless installerare</string>
     <string name="installer_error_generic">Installationen misslyckades</string>
     <string name="installer_error_aborted">Installationen avbröts av användaren</string>
     <string name="installer_error_blocked">Installationen blockerades av %s</string>
@@ -40,11 +38,9 @@
     <string name="installer_error_rootless">Root-lös installationsfel:\n\n %s</string>
     <string name="installer_error_root_no_root">Det gick inte att få root-åtkomst</string>
     <string name="installer_error_shizuku_unavailable">Kan inte komma åt Shizuku Server, se till att den körs och att BAI är godkänd att använda den</string>
-    <string name="installer_error_while_extracting">Fel vid extrahering av APK-filer från ZIP: %s</string>
     <string name="installer_error_zip_contains_no_apks">ZIP-filen innehåller inga apk-filer</string>
     <string name="installer_error_mixed_extensions">Du måste antingen välja en .zip-/.apks-fil eller flera .apk-filer</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Du måste välja en eller flera .apk-/.apks-/.zip-filer, du kan inte blanda filändelserna</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Du måste antingen välja en .zip-/.apks-fil eller flera .apk-filer</string>
     <string name="installer_error_unknown_apk_size">Kunde inte hämta APK-storlek från arkivet, aktivera inställningen \"Extrahera APKs från arkiv\" och försök igen</string>
     <string name="installer_select_theme">Välj tema</string>
     <string name="installer_device">Enhet</string>
@@ -118,7 +114,7 @@
     <string name="backup_backup">Säkerhetskopia</string>
     <string name="backup_batch_backup">Batch-säkerhetskopiering</string>
     <string name="backup_backup_export_in_progress_2">Säkerhetskopiering pågår, %d uppgifter kvar</string>
-    <string name="backup_backup_in_progress">Säkerhetskopierar %s...</string>
+    <string name="backup_backup_in_progress">Säkerhetskopierar %s…</string>
     <string name="backup_backup_success">Säkerhetskopiering av %s lyckades</string>
     <string name="backup_backup_failed">Kunde inte säkerhetskopiera %s</string>
     <string name="backup_batch_backup_completed">Batch-säkerhetskopiering slutförd</string>
@@ -126,21 +122,17 @@
     <string name="backup_batch_backup_result_failed">Det gick inte att säkerhetskopiera %d appar</string>
     <string name="backup_batch_backup_result_cancelled">Säkerhetskopiering av %d appar har avbrutits</string>
     <string name="backup_search_hint">Sök appar</string>
-    <string name="backup_search_splits_only">Endast delade APKs</string>
-    <string name="backup_search_show_system_apps">Visa systemappar</string>
     <string name="backup_warning"><b>Hanterade säkerhetskopior är för närvarande i betaversion. Rapportera problem i BAI:s GitHub-repo (länken finns på informationsskärmen)</b>\n\n<b>Filformat för säkerhetskopior</b>\nBAI säkerhetskopierar appar som .apks-filer (ZIP-arkiv med .apk-filer) och lägger till metadata som appnamn och ikon i arkivet. Säkerhetskopierade .apks-filer kan fortfarande installeras som vanliga .apks-filer, eftersom de är vanliga .apks-filer bortsett från några extra filer i arkivet som installeraren ignorerar.\n\n<b>Vad som säkerhetskopieras</b>\nFör närvarande säkerhetskopierar BAI endast apparnas APK-filer (inte data, obb-filer osv.).\n\n<b>Externa ändringar av katalogen för säkerhetskopior</b>\nBAI håller inte automatiskt reda på externa ändringar av filer i katalogen för säkerhetskopior. Om du har ändrat dem utanför BAI använder du alternativet för omindexering i menyn med tre punkter längst upp till höger på skärmen för säkerhetskopior för att genomsöka katalogen igen.\n\n<b>Du kan alltid öppna den här hjälpen via menyn med tre punkter längst upp till höger på skärmen för säkerhetskopior</b></string>
     <string name="backup_export_all_splits">Säkerhetskopiera alla split APKs</string>
     <string name="backup_export_all_splits_prompt">Vill du säkerhetskopiera alla split APKs?</string>
     <string name="backup_export_selected_apps_prompt">Vill du säkerhetskopiera %d valda appar?</string>
-    <string name="backup_preparing">Förbereder appar...</string>
+    <string name="backup_preparing">Förbereder appar…</string>
     <string name="backup_enqueue">Säkerhetskopiera</string>
     <string name="backup_dialog_title">Välj split APK-delar att säkerhetskopiera</string>
     <string name="backup_load_splits_error">Det gick inte att hämta split APK-delar</string>
-    <string name="backup_splits_loading">Laddar...</string>
     <string name="backup_filter">Filter</string>
     <string name="backup_filter_common_option_doesnt_matter">Spelar ingen roll</string>
     <string name="backup_filter_common_option_yes">Ja</string>
-    <string name="backup_filter_common_option_no">Nej</string>
     <string name="backup_filter_split_apk">Dela APK</string>
     <string name="backup_filter_system_app">Systemapp</string>
     <string name="backup_filter_sort">Sortera</string>
@@ -157,10 +149,9 @@
     <string name="backup_app_feature_system_app">Systemapp</string>
     <string name="backup_app_feature_install_date">Installerad: %s</string>
     <string name="backup_app_feature_update_date">Uppdaterad: %s</string>
-    <string name="backup_selection_cleared_notice">Markeringen rensades på grund av uppdatering av applistan</string>
     <string name="backup_reindex">Indexera om säkerhetskopior</string>
-    <string name="backup_indexing">Indexerar säkerhetskopior (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Laddar...</string>
+    <string name="backup_indexing">Indexerar säkerhetskopior (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Laddar…</string>
     <string name="backup_app_details_error">Appen kunde inte läsas in eller har raderats</string>
     <string name="backup_app_details_backup">Säkerhetskopiera</string>
     <string name="backup_app_details_delete">Ta bort</string>
@@ -177,7 +168,6 @@
     <string name="backup_lbs_provider_name">Lokal lagring</string>
     <string name="backup_lbs_warning_no_dir">Välj en katalog för lagring av säkerhetskopior. .apks-filer som exporterats med SAI 3.10+ eller BAI 4.6+ i den valda katalogen indexeras som säkerhetskopior. Standardkatalogen för säkerhetskopior i SAI var Intern lagring &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Välj katalog</string>
-    <string name="backup_lbs_current_dir">Aktuell katalog för säkerhetskopior: %s\n\nObs: BAI visar endast säkerhetskopior från den valda katalogen.</string>
     <string name="backup_settings">Inställningar för säkerhetskopiering</string>
     <string name="backup_open_app_in_system_settings">Öppna i systeminställningar</string>
     <string name="backup_open_app_in_system_settings_error">Kunde inte öppna appen i systeminställningarna</string>
@@ -190,9 +180,6 @@
     <string name="settings_main_file_picker_sort_summary">När APKs väljs\nAktuell: %s</string>
     <string name="settings_main_pick_dir">Välj katalog</string>
     <string name="settings_main_about">Om</string>
-    <string name="settings_main_use_root">Använd root</string>
-    <string name="settings_main_use_root_summary">Försök använda rootad installerare. Om BAI inte kan få root-åtkomst faller den tillbaka på rootless installerare</string>
-    <string name="settings_main_use_root_error">Det gick inte att få root-åtkomst</string>
     <string name="settings_main_sign_apks">Signera APKs</string>
     <string name="settings_main_sign_apks_summary">Signera APKs innan installationen</string>
     <string name="settings_main_signing_key">Signeringsnyckel</string>
@@ -220,11 +207,8 @@
     <string name="settings_main_use_zipfile_summary">Använd ZipFile API för att läsa ZIP-arkiv (inklusive .apks-filer), löser kompatibilitetsproblem med vissa arkiv. Rekommenderas inte att aktivera om inte ett installationsfelmeddelande ber om det, eftersom det lägger till onödig overhead</string>
     <string name="settings_main_use_brute_parser">Fall tillbaka på APK-tolkning</string>
     <string name="settings_main_use_brute_parser_summary">I Pro mode, när BAI inte kan hitta metainformation (som ikon och titel) om en app i källan (som en .apks-fil eller ett ZIP-arkiv), kopierar den bas-APK till en temp-fil och tolkar den direkt för att få metainformation om appen. BAI kopierar och tolkar inte APKs större än 100 MB</string>
-    <string name="settings_main_reset_one_time_warnings">Återställ engångsvarningar</string>
     <string name="settings_main_installer">Installerare</string>
     <string name="settings_main_installer_summary">Installerare att använda för APKs-installation.\nAktuell: %s</string>
-    <string name="settings_main_installer_error_no_shizuku">Du har inte Shizuku installerat, hämta det från Google Play och konfigurera det</string>
-    <string name="settings_main_installer_error_shizuku_pre_m">BAI stöder inte Shizuku på Android-versioner lägre än 6.0</string>
     <string name="settings_main_backup_file_name_format">Filnamn för säkerhetskopia</string>
     <string name="settings_main_backup_file_name_format_summary">Format för filnamn på säkerhetskopior.\nAktuell: %s</string>
     <string name="settings_main_backup_backup_dir">Katalog för säkerhetskopior</string>
@@ -250,8 +234,6 @@
     <string name="settings_main_auto_theme_pre_q_warning">Observera att följa systemtemat kanske inte fungerar korrekt på Android-versioner lägre än Q</string>
     <string name="settings_main_use_installerx">Pro-läge</string>
     <string name="settings_main_use_installerx_summary">Aktivera installerarens proffsläge som låter dig välja vilka delar som ska installeras från en .apks-fil eller andra arkiv med flera APK-filer. Observera att proffsläget är experimentellt och kanske inte fungerar korrekt. Feedback är välkommen</string>
-    <string name="settings_main_enable_analytics">Analys</string>
-    <string name="settings_main_enable_analytics_summary">Tillåt BAI att samla in analysdata som appanvändningsdata och fel. Du kan läsa mer om data som samlas in i sekretesspolicyn, som du hittar på om-skärmen. Ändring av den här inställningen kanske inte tillämpas fullt ut förrän du startar om BAI</string>
     <string name="settings_main_backup_settings">Inställningar för säkerhetskopiering</string>
     <string name="settings_main_backup_settings_summary">Tryck för att öppna inställningar för säkerhetskopiering</string>
     <string name="settings_main_enable_apk_action_view">Aktivera öppning av .apk-filer via BAI</string>
@@ -317,7 +299,6 @@
     <string name="installerx_notice_no_locale_for_feature">Inga språkkonfigurationsdelar för funktionen \"%s\" matchar dina språk</string>
     <string name="installerx_notice_huge_app">Den här appen är enorm (>150 MB). Med enorma appar finns en risk (ju större app, desto högre) att installationen hänger sig men appen kommer ändå att ta upp lagringsutrymme som du inte kan frigöra utan att använda root eller göra fabriksåterställning</string>
     <string name="installerx_android_uri_host_file_too_big">Filen är för stor för att kopiera och ditt system stöder inte läsning av SAF-filer utan att kopiera</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">På Android 11 och senare kräver BAI lagringsbehörighet för att direkt läsa filer som valts via systemets filväljare, eftersom implementeringen av scoped storage inte ger mening. Du kan neka lagringsbehörigheten, men då måste BAI kopiera valda filer för att tolka dem, BAI kopierar och tolkar inte stora filer.</string>
     <string name="theme_sai">BAI</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
@@ -340,7 +321,6 @@
     <string name="about_privacy">Integritetspolicy</string>
     <string name="about_eula">Licensavtal för slutanvändare</string>
 
-    <string name="apply">Tillämpa</string>
     <string name="settings_category_main_languages">Språk</string>
     <string name="settings_main_app_language">Appspråk</string>
     <string name="eula_load_error">Det gick inte att läsa in licensavtalet.</string>

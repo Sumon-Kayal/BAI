@@ -1,6 +1,6 @@
 package com.sumon.bundleapp.installer.utils;
 
-import android.annotation.TargetApi;
+import androidx.annotation.RequiresApi;
 import android.os.Build;
 
 import java.util.HashMap;
@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public abstract class MapBackedLocker<T> implements Locker<T> {
 
     public static <T> MapBackedLocker<T> create() {
-        if (Utils.apiIsAtLeast(Build.VERSION_CODES.N))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
             return new ConcurrentHashMapLocker<>();
 
         return new HashMapLocker<>();
@@ -44,7 +44,7 @@ public abstract class MapBackedLocker<T> implements Locker<T> {
         }
     }
 
-    @TargetApi(Build.VERSION_CODES.N)
+    @RequiresApi(Build.VERSION_CODES.N)
     private static class ConcurrentHashMapLocker<T> extends MapBackedLocker<T> {
 
         private final ConcurrentHashMap<T, Object> mLocks = new ConcurrentHashMap<>();

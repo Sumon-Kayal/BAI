@@ -9,7 +9,6 @@
     <string name="copy2">복사</string>
     <string name="copied">복사됨</string>
     <string name="dont_show_again">다시는 보지 않기</string>
-    <string name="warning">경고</string>
     <string name="filepicker_internal">내부 저장소 파일 선택기</string>
     <string name="filepicker_saf">시스템 파일 선택기</string>
     <string name="permissions_required_storage">BAI는 스토리지 접근 권한을 필요로 합니다.</string>
@@ -26,7 +25,6 @@
     <string name="installer_app_installed">앱 설치됨</string>
     <string name="installer_open">열기</string>
     <string name="installer_app_installed_full">%s 설치 완료</string>
-    <string name="installer_no_root">루트 권한을 획득할 수 없어 루트 없이 설치를 진행합니다.</string>
     <string name="installer_error_generic">설치 실패</string>
     <string name="installer_error_aborted">설치가 사용자에 의해 취소되었습니다.</string>
     <string name="installer_error_blocked">설치가 %s에 의해 차단됨</string>
@@ -40,11 +38,9 @@
     <string name="installer_error_rootless">루트리스 인스톨러 오류:\n\n %s</string>
     <string name="installer_error_root_no_root">루트 접근 권한을 획득할 수 없음</string>
     <string name="installer_error_shizuku_unavailable">Shizuku 서버에 접근할 수 없습니다. Shizuku 서버가 실행되어있는지, BAI가 이를 사용할 수 있는지 확인해주십시오.</string>
-    <string name="installer_error_while_extracting">ZIP 파일 %s 로부터 APK 파일을 추출하는데 실패했습니다.</string>
     <string name="installer_error_zip_contains_no_apks">ZIP에 apk 파일이 포함되어 있지 않습니다</string>
     <string name="installer_error_mixed_extensions">단일 .zip/.apks 파일 하나 또는 여러 .apk 파일을 선택해야 합니다</string>
     <string name="installer_error_installer2_mixed_extensions_internal">하나 또는 여러개 .apk/.apks/.zip 파일을 선택해주세요. 서로 다른 확장자 파일들을 선택할 수는 없습니다.</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">단일 .zip/.apks 파일 하나 또는 여러 .apk 파일을 선택해야 합니다</string>
     <string name="installer_error_unknown_apk_size">아카이브에서 APK 크기를 가져올 수 없습니다. \"Extract APKs from archives\" 설정을 활성화한 후 다시 시도해 주세요</string>
     <string name="installer_select_theme">테마 선택</string>
     <string name="installer_device">기기</string>
@@ -118,7 +114,7 @@
     <string name="backup_backup">백업</string>
     <string name="backup_batch_backup">백업 묶음</string>
     <string name="backup_backup_export_in_progress_2">백업중: %d개의 작업이 남음.</string>
-    <string name="backup_backup_in_progress">%s 백업 중...</string>
+    <string name="backup_backup_in_progress">%s 백업 중…</string>
     <string name="backup_backup_success">성공적으로 %s을(를) 백업함</string>
     <string name="backup_backup_failed">%s 백업 실패</string>
     <string name="backup_batch_backup_completed">백업 묶음 완료</string>
@@ -126,21 +122,17 @@
     <string name="backup_batch_backup_result_failed">%d 앱 백업 실패</string>
     <string name="backup_batch_backup_result_cancelled">%d개의 앱을 백업하는 과정이 취소되었습니다.</string>
     <string name="backup_search_hint">앱 검색</string>
-    <string name="backup_search_splits_only">Split APK만</string>
-    <string name="backup_search_show_system_apps">시스템 앱 보기</string>
     <string name="backup_warning"><b>관리형 백업 기능은 현재 베타 버전입니다. 문제가 발생하면 BAI의 GitHub 저장소에 신고해 주세요(정보 화면에서 링크를 확인할 수 있습니다)</b>\n\n<b>백업 파일 형식</b>\nBAI는 앱을 .apks 파일(.apk 파일이 들어 있는 ZIP 압축 파일)로 백업하며, 앱 이름과 아이콘 등의 메타데이터를 압축 파일에 추가합니다. 백업한 .apks 파일은 일반 .apks 파일처럼 설치할 수 있습니다. 설치 프로그램이 무시하는 추가 파일이 압축 파일에 들어 있다는 점을 제외하면 일반 .apks 파일이기 때문입니다.\n\n<b>백업 대상</b>\n현재 BAI는 앱의 APK 파일만 백업합니다(데이터, obb 등은 백업하지 않습니다).\n\n<b>백업 폴더의 외부 변경 사항</b>\nBAI는 백업 폴더의 파일이 외부에서 변경된 사항을 자동으로 추적하지 않습니다. BAI 이외의 앱에서 파일을 변경했다면 백업 화면 오른쪽 위에 있는 점 세 개 메뉴에서 인덱스 다시 생성 옵션을 사용해 백업 폴더를 다시 검색하세요.\n\n<b>백업 화면 오른쪽 위의 점 세 개 메뉴에서 이 도움말을 언제든지 열 수 있습니다</b></string>
     <string name="backup_export_all_splits">모든 Split APK 백업하기</string>
     <string name="backup_export_all_splits_prompt">모든 split APK를 백업하시겠습니까?</string>
     <string name="backup_export_selected_apps_prompt">정말로 %d개의 선택된 앱을 백업하시겠습니까?</string>
-    <string name="backup_preparing">앱 준비 중...</string>
+    <string name="backup_preparing">앱 준비 중…</string>
     <string name="backup_enqueue">백업</string>
     <string name="backup_dialog_title">백업할 split APK 부품 선택</string>
     <string name="backup_load_splits_error">Split APK 부분을 얻을 수 없음</string>
-    <string name="backup_splits_loading">로딩 중...</string>
     <string name="backup_filter">필터</string>
     <string name="backup_filter_common_option_doesnt_matter">상관 없음</string>
     <string name="backup_filter_common_option_yes">예</string>
-    <string name="backup_filter_common_option_no">아니요</string>
     <string name="backup_filter_split_apk">분할 APK</string>
     <string name="backup_filter_system_app">시스템 앱</string>
     <string name="backup_filter_sort">정렬</string>
@@ -157,10 +149,9 @@
     <string name="backup_app_feature_system_app">시스템 앱</string>
     <string name="backup_app_feature_install_date">설치됨: %s</string>
     <string name="backup_app_feature_update_date">업데이트됨: %s</string>
-    <string name="backup_selection_cleared_notice">앱 목록 업데이트에 따라 모든 선택이 해제되었습니다.</string>
     <string name="backup_reindex">백업 다시 색인하기</string>
-    <string name="backup_indexing">백업 색인 중 (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">로딩 중...</string>
+    <string name="backup_indexing">백업 색인 중 (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">로딩 중…</string>
     <string name="backup_app_details_error">앱이 삭제되었거나 앱의 정보를 불러오는데 실패했습니다.</string>
     <string name="backup_app_details_backup">백업</string>
     <string name="backup_app_details_delete">삭제</string>
@@ -177,7 +168,6 @@
     <string name="backup_lbs_provider_name">로컬 저장소</string>
     <string name="backup_lbs_warning_no_dir">백업을 저장할 폴더를 선택하세요. 선택한 폴더에 있는 SAI 3.10+ 또는 BAI 4.6+로 내보낸 .apks 파일은 백업으로 인덱싱됩니다. SAI의 기본 백업 폴더는 내부 저장소 &gt; SAI였습니다.</string>
     <string name="backup_lbs_select_dir">디렉토리 선택</string>
-    <string name="backup_lbs_current_dir">현재 백업 디렉토리: %s\n\n참고: BAI는 현재 선택된 디렉토리의 백업만 표시합니다.</string>
     <string name="backup_settings">백업 설정</string>
     <string name="backup_open_app_in_system_settings">시스템 설정에서 열기</string>
     <string name="backup_open_app_in_system_settings_error">시스템 설정에서 앱을 열 수 없습니다</string>
@@ -190,9 +180,6 @@
     <string name="settings_main_file_picker_sort_summary">APKs 선택 시\n현재: %s</string>
     <string name="settings_main_pick_dir">디렉토리 선택</string>
     <string name="settings_main_about">소개</string>
-    <string name="settings_main_use_root">루트 사용</string>
-    <string name="settings_main_use_root_summary">rooted 설치기 사용을 시도합니다. BAI가 root 접근 권한을 획득하지 못하면 rootless 설치기로 대체됩니다</string>
-    <string name="settings_main_use_root_error">루트 접근 권한을 획득할 수 없음</string>
     <string name="settings_main_sign_apks">APK 서명</string>
     <string name="settings_main_sign_apks_summary">설치 전에 APK 서명하기</string>
     <string name="settings_main_signing_key">서명 키</string>
@@ -220,11 +207,8 @@
     <string name="settings_main_use_zipfile_summary">ZIP 아카이브(.apks 파일 포함)를 읽기 위해 ZipFile API를 사용합니다. 일부 아카이브의 호환성 문제를 해결합니다. 설치기 오류 메시지에서 요청하지 않는 한 활성화하지 마세요. 불필요한 오버헤드가 추가됩니다</string>
     <string name="settings_main_use_brute_parser">APK 해석 폴백</string>
     <string name="settings_main_use_brute_parser_summary">Pro mode에서 BAI가 소스(.apks 파일이나 ZIP 아카이브)에서 앱의 메타 정보(아이콘, 제목 등)를 찾지 못하면, 기본 APK를 임시 파일로 복사하여 직접 파싱해 앱의 메타 정보를 가져옵니다. BAI는 100MB 이상의 APK는 복사하여 파싱하지 않습니다</string>
-    <string name="settings_main_reset_one_time_warnings">일회성 경고 초기화</string>
     <string name="settings_main_installer">인스톨러</string>
     <string name="settings_main_installer_summary">APKs 설치에 사용할 설치기입니다.\n현재: %s</string>
-    <string name="settings_main_installer_error_no_shizuku">Shizuku가 설치되어있지 않습니다. Google Play에서 설치 후 설정해주세요.</string>
-    <string name="settings_main_installer_error_shizuku_pre_m">BAI는 안드로이드 버전 6.0 이하의 디바이스에서 Shizuku를 지원하지 않습니다.</string>
     <string name="settings_main_backup_file_name_format">백업 파일 이름</string>
     <string name="settings_main_backup_file_name_format_summary">백업 파일 이름 형식.\n현재: %s</string>
     <string name="settings_main_backup_backup_dir">백업 파일 디렉토리</string>
@@ -250,8 +234,6 @@
     <string name="settings_main_auto_theme_pre_q_warning">안드로이드 Q보다 낮은 버전에서는 시스템 테마 기능이 정상적으로 작동하지 않을 수 있습니다.</string>
     <string name="settings_main_use_installerx">Pro 모드</string>
     <string name="settings_main_use_installerx_summary">설치할 구성 요소를 .apks 파일 또는 여러 APK가 포함된 다른 압축 파일에서 선택할 수 있는 설치 프로그램의 전문가 모드를 활성화합니다. 전문가 모드는 실험적인 기능으로 제대로 작동하지 않을 수 있습니다. 의견을 보내 주세요</string>
-    <string name="settings_main_enable_analytics">분석</string>
-    <string name="settings_main_enable_analytics_summary">BAI가 앱 사용 데이터 및 오류와 같은 분석 데이터를 수집하도록 허용합니다. 수집되는 데이터에 대한 자세한 내용은 정보 화면에서 확인할 수 있는 개인정보 처리방침을 참조하세요. 이 설정은 BAI를 다시 시작할 때까지 완전히 적용되지 않을 수 있습니다</string>
     <string name="settings_main_backup_settings">백업 설정</string>
     <string name="settings_main_backup_settings_summary">백업 설정을 열려면 탭하기</string>
     <string name="settings_main_enable_apk_action_view">BAI를 통해 .apk 파일 열기 활성화</string>
@@ -317,7 +299,6 @@
     <string name="installerx_notice_no_locale_for_feature">기능 \"%s\"용 언어 구성 split 부품 중 기기의 언어와 일치하는 항목이 없습니다</string>
     <string name="installerx_notice_huge_app">이 앱은 매우 큽니다(>150MB). 매우 큰 앱은 (앱 크기가 클수록 확률이 높아짐) 설치가 중단될 수 있으며, 그래도 앱이 저장 공간을 차지하여 root를 사용하거나 공장 초기화 없이는 복구할 수 없습니다</string>
     <string name="installerx_android_uri_host_file_too_big">파일이 복사하기에 너무 크고, 시스템이 복사 없이 SAF 파일을 읽는 것을 지원하지 않습니다</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">Android 11 이상에서 BAI는 scoped storage 구현이 전혀 말이 안 되기 때문에 시스템 파일 선택기를 통해 선택한 파일을 직접 읽기 위해 저장소 권한이 필요합니다. 저장소 권한을 거부할 수 있지만, 그러면 BAI가 선택한 파일을 파싱하기 위해 복사해야 하며, BAI는 큰 파일을 복사하고 파싱하지 않습니다.</string>
     <string name="theme_sai">BAI</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
@@ -340,7 +321,6 @@
     <string name="about_privacy">개인정보 보호정책</string>
     <string name="about_eula">최종 사용자 라이선스 계약</string>
 
-    <string name="apply">적용</string>
     <string name="settings_category_main_languages">언어</string>
     <string name="settings_main_app_language">앱 언어</string>
     <string name="eula_load_error">라이선스 계약을 로드하지 못했습니다.</string>

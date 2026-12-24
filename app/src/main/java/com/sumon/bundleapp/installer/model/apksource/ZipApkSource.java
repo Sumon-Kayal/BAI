@@ -15,6 +15,7 @@ import java.io.InputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipException;
 import java.util.zip.ZipInputStream;
+import java.util.Locale;
 
 public class ZipApkSource implements ZipBackedApkSource {
 
@@ -50,7 +51,7 @@ public class ZipApkSource implements ZipBackedApkSource {
                 }
                 throw e;
             }
-        } while (mCurrentZipEntry != null && (mCurrentZipEntry.isDirectory() || !mCurrentZipEntry.getName().toLowerCase().endsWith(".apk")));
+        } while (mCurrentZipEntry != null && (mCurrentZipEntry.isDirectory() || !mCurrentZipEntry.getName().toLowerCase(Locale.ROOT).endsWith(".apk")));
 
         if (mCurrentZipEntry == null) {
             mZipInputStream.close();

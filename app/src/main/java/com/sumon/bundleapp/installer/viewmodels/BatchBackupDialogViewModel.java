@@ -31,7 +31,7 @@ public class BatchBackupDialogViewModel extends ViewModel {
     private final ArrayList<String> mSelectedPackages;
 
     public BatchBackupDialogViewModel(@NonNull Context applicationContext, @Nullable ArrayList<String> selectedPackages) {
-        mContext = applicationContext;
+        mContext = applicationContext.getApplicationContext();
         mBackupManager = DefaultBackupManager.getInstance(mContext);
 
         mSelectedPackages = selectedPackages;

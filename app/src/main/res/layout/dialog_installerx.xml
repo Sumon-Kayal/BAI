@@ -84,6 +84,7 @@
 
         <ImageView
             android:id="@+id/iv_installerx_warning"
+            android:contentDescription="@null"
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:layout_gravity="center"
@@ -109,6 +110,7 @@
 
         <ImageView
             android:id="@+id/iv_installerx_error"
+            android:contentDescription="@null"
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:layout_gravity="center"

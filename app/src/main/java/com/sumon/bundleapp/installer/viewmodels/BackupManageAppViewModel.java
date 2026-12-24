@@ -13,7 +13,6 @@ import com.sumon.bundleapp.installer.backup2.impl.DefaultBackupManager;
 
 public class BackupManageAppViewModel extends ViewModel {
 
-    private final Context mContext;
     private final String mPackage;
 
     private final BackupManager mBackupManager;
@@ -21,10 +20,9 @@ public class BackupManageAppViewModel extends ViewModel {
     private final LiveData<BackupAppDetails> mDetailsLiveData;
 
     public BackupManageAppViewModel(Context appContext, String pkg) {
-        mContext = appContext;
         mPackage = pkg;
 
-        mBackupManager = DefaultBackupManager.getInstance(mContext);
+        mBackupManager = DefaultBackupManager.getInstance(appContext.getApplicationContext());
 
         mDetailsLiveData = mBackupManager.getAppDetails(pkg);
     }

@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 public class DefaultUriMessResolver implements UriMessResolver {
     private static final String TAG = "DefaultMessResolver";
@@ -48,7 +49,7 @@ public class DefaultUriMessResolver implements UriMessResolver {
                 continue;
             }
 
-            switch (extension.toLowerCase()) {
+            switch (extension.toLowerCase(Locale.ROOT)) {
                 case "zip":
                 case "apks":
                 case "xapk":

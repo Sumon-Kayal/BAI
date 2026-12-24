@@ -9,7 +9,6 @@
     <string name="copy2">Kopiuj</string>
     <string name="copied">Skopiowano</string>
     <string name="dont_show_again">Nie wyświetlaj ponownie</string>
-    <string name="warning">Ostrzeżenie</string>
     <string name="filepicker_internal">Wewn. menedżer plików</string>
     <string name="filepicker_saf">Systemowy menedżer plików</string>
     <string name="permissions_required_storage">BAI wymaga uprawnień dostępu do pamięci</string>
@@ -26,7 +25,6 @@
     <string name="installer_app_installed">Aplikacja została zainstalowana</string>
     <string name="installer_open">Otwórz</string>
     <string name="installer_app_installed_full">%s został zainstalowany</string>
-    <string name="installer_no_root">Nie można uzyskać dostępu do roota, kontynuowanie instalacji bez roota</string>
     <string name="installer_error_generic">Instalacja nieudana</string>
     <string name="installer_error_aborted">Instalacja została anulowana przez użytkownika</string>
     <string name="installer_error_blocked">Instalacja została zablokowana przez %s</string>
@@ -40,11 +38,9 @@
     <string name="installer_error_rootless">Błąd instalatora bez-root:\n\n %s</string>
     <string name="installer_error_root_no_root">Nie udało się uzyskać dostępu do roota</string>
     <string name="installer_error_shizuku_unavailable">Nie można uzyskać dostępu do serwera Shizuku. Upewnij się, że jest on uruchomiony, a BAI jest upoważnione do korzystania z niego</string>
-    <string name="installer_error_while_extracting">Błąd podczas rozpakowywania plików APK z ZIP: %s</string>
     <string name="installer_error_zip_contains_no_apks">Plik ZIP nie zawiera żadnych plików apk</string>
     <string name="installer_error_mixed_extensions">Musisz wybrać pojedynczy plik .zip/.apks lub wiele plików .apk</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Musisz wybrać jeden lub więcej plików .apk/.apks/.zip, żadne mieszane rozszerzenia nie są dozwolone</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Musisz wybrać pojedynczy plik .zip/.apks lub wiele plików .apk</string>
     <string name="installer_error_unknown_apk_size">Nie można pobrać rozmiaru APK z archiwum, włącz ustawienie \"Wyodrębnij APK z archiwum\" i spróbuj ponownie</string>
     <string name="installer_select_theme">Wybierz motyw</string>
     <string name="installer_device">Urządzenie</string>
@@ -118,7 +114,7 @@
     <string name="backup_backup">Kopia zapasowa</string>
     <string name="backup_batch_backup">Wsadowa kopia zapasowa</string>
     <string name="backup_backup_export_in_progress_2">Trwa tworzenie kopii zapasowej, pozostało %d zadań</string>
-    <string name="backup_backup_in_progress">Tworzenie kopii zapasowej %s...</string>
+    <string name="backup_backup_in_progress">Tworzenie kopii zapasowej %s…</string>
     <string name="backup_backup_success">Pomyślnie utworzono kopię zapasową %s</string>
     <string name="backup_backup_failed">Nie udało się utworzyć kopii zapasowej %s</string>
     <string name="backup_batch_backup_completed">Ukończono wsadową kopię zapasową</string>
@@ -126,21 +122,17 @@
     <string name="backup_batch_backup_result_failed">Nie udało się utworzyć kopii zapasowej %d aplikacji</string>
     <string name="backup_batch_backup_result_cancelled">Tworzenie kopii zapasowej %d aplikacji zostało anulowane</string>
     <string name="backup_search_hint">Wyszukaj aplikacje</string>
-    <string name="backup_search_splits_only">Tylko Split APK</string>
-    <string name="backup_search_show_system_apps">Pokaż aplikacje systemowe</string>
     <string name="backup_warning"><b>Zarządzane kopie zapasowe są obecnie w wersji beta. Zgłaszaj problemy w repozytorium BAI na GitHubie (odnośnik znajduje się na ekranie informacji o aplikacji)</b>\n\n<b>Format plików kopii zapasowych</b>\nBAI tworzy kopie zapasowe aplikacji w postaci plików .apks (archiwów ZIP zawierających pliki .apk), dodając do archiwum metadane, takie jak nazwa i ikona aplikacji. Pliki .apks z kopii zapasowych można instalować tak jak zwykłe pliki .apks, ponieważ są zwykłymi plikami tego typu, z wyjątkiem dodatkowych plików ignorowanych przez instalator.\n\n<b>Co jest zapisywane w kopii zapasowej</b>\nObecnie BAI tworzy kopie wyłącznie plików APK aplikacji (bez danych, plików obb itp.).\n\n<b>Zewnętrzne zmiany w katalogu kopii zapasowych</b>\nBAI nie śledzi automatycznie zmian plików w katalogu kopii zapasowych dokonanych poza aplikacją. Po wprowadzeniu zmian poza BAI użyj opcji ponownego indeksowania w menu z trzema kropkami w prawym górnym rogu ekranu kopii zapasowych, aby ponownie przeskanować katalog.\n\n<b>Tę pomoc można zawsze otworzyć z menu z trzema kropkami w prawym górnym rogu ekranu kopii zapasowych</b></string>
     <string name="backup_export_all_splits">Utwórz kopię zapasową wszystkich dzielonych APK</string>
     <string name="backup_export_all_splits_prompt">Czy chcesz utworzyć kopię zapasową wszystkich dzielonych APK?</string>
     <string name="backup_export_selected_apps_prompt">Czy chcesz utworzyć kopię zapasową %d wybranych aplikacji?</string>
-    <string name="backup_preparing">Przygotowywanie aplikacji...</string>
+    <string name="backup_preparing">Przygotowywanie aplikacji…</string>
     <string name="backup_enqueue">Kopia zapasowa</string>
     <string name="backup_dialog_title">Wybierz części dzielonego APK do kopii zapasowej</string>
     <string name="backup_load_splits_error">Nie można uzyskać podzielonych części APK</string>
-    <string name="backup_splits_loading">Ładowanie...</string>
     <string name="backup_filter">Filtruj</string>
     <string name="backup_filter_common_option_doesnt_matter">Nie ma znaczenia</string>
     <string name="backup_filter_common_option_yes">Tak</string>
-    <string name="backup_filter_common_option_no">Nie</string>
     <string name="backup_filter_split_apk">Dzielony APK</string>
     <string name="backup_filter_system_app">Aplikacja systemowa</string>
     <string name="backup_filter_sort">Sortuj</string>
@@ -157,10 +149,9 @@
     <string name="backup_app_feature_system_app">Aplikacja systemowa</string>
     <string name="backup_app_feature_install_date">Zainstalowano: %s</string>
     <string name="backup_app_feature_update_date">Zaktualizowano: %s</string>
-    <string name="backup_selection_cleared_notice">Wybór został wyczyszczony z powodu aktualizacji listy aplikacji</string>
     <string name="backup_reindex">Ponownie indeksuj kopie zapasowe</string>
-    <string name="backup_indexing">Indeksowanie kopii zapasowych (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Ładowanie...</string>
+    <string name="backup_indexing">Indeksowanie kopii zapasowych (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Ładowanie…</string>
     <string name="backup_app_details_error">Nie udało się załadować aplikacji lub została usunięta</string>
     <string name="backup_app_details_backup">Kopia zapasowa</string>
     <string name="backup_app_details_delete">Usuń</string>
@@ -177,7 +168,6 @@
     <string name="backup_lbs_provider_name">Pamięć lokalna</string>
     <string name="backup_lbs_warning_no_dir">Wybierz katalog do przechowywania kopii zapasowych. Pliki .apks wyeksportowane przez SAI 3.10+ lub BAI 4.6+ w wybranym katalogu zostaną zindeksowane jako kopie zapasowe. Domyślnym katalogiem kopii zapasowych SAI była Pamięć wewnętrzna &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Wybierz katalog</string>
-    <string name="backup_lbs_current_dir">Bieżący katalog kopii zapasowych: %s\n\nUwaga: BAI będzie pokazywać tylko kopie zapasowe z aktualnie wybranego katalogu.</string>
     <string name="backup_settings">Ustawienia kopii zapasowej</string>
     <string name="backup_open_app_in_system_settings">Otwórz w ustawieniach systemu</string>
     <string name="backup_open_app_in_system_settings_error">Nie można otworzyć aplikacji w ustawieniach systemu</string>
@@ -190,9 +180,6 @@
     <string name="settings_main_file_picker_sort_summary">Podczas wybierania APK\nObecnie: %s</string>
     <string name="settings_main_pick_dir">Wybierz katalog</string>
     <string name="settings_main_about">O aplikacji</string>
-    <string name="settings_main_use_root">Użyj Roota</string>
-    <string name="settings_main_use_root_summary">Spróbuj użyć instalatora root. Jeśli BAI nie jest w stanie uzyskać dostępu do roota, wróci do instalatora bez roota</string>
-    <string name="settings_main_use_root_error">Nie udało się uzyskać dostępu do roota</string>
     <string name="settings_main_sign_apks">Podpisuj APK</string>
     <string name="settings_main_sign_apks_summary">Podpisuj APK przed instalacją.</string>
     <string name="settings_main_signing_key">Klucz podpisywania</string>
@@ -220,11 +207,8 @@
     <string name="settings_main_use_zipfile_summary">Użyj API ZipFile do odczytu archiwów ZIP (w tym plików .apks), opcja rozwiązuje problemy z kompatybilnością z niektórymi archiwami. Nie zaleca się włączać, chyba że komunikat o błędzie instalatora o to zapyta. W innym wypadku może powodować tylko komplikacje.</string>
     <string name="settings_main_use_brute_parser">Wymuś przetwarzanie APK</string>
     <string name="settings_main_use_brute_parser_summary">W trybie Pro kiedy BAI nie jest w stanie znaleźć metadanych (takich jak ikona i tytuł) aplikacji w źródle (np. w plikach .apks lub archiwum ZIP), skopiuje bazowy APK do pliku tymczasowego i przetworzy go bezpośrednio, aby uzyskać metadane o aplikacji. BAI nie kopiuje i nie analizuje APK większych niż 100 MB.</string>
-    <string name="settings_main_reset_one_time_warnings">Resetuj jednorazowe ostrzeżenia</string>
     <string name="settings_main_installer">Instalator</string>
     <string name="settings_main_installer_summary">Instalator używany do instalacji APKs.\nObecnie: %s</string>
-    <string name="settings_main_installer_error_no_shizuku">Nie masz zainstalowanego Shizuku. Pobierz go z Google Play i skonfiguruj</string>
-    <string name="settings_main_installer_error_shizuku_pre_m">BAI nie wspiera Shizuku na Androidzie poniżej wersji 6.0</string>
     <string name="settings_main_backup_file_name_format">Nazwa pliku kopii zapasowej</string>
     <string name="settings_main_backup_file_name_format_summary">Format nazwy pliku kopii zapasowej.\nObecnie: %s</string>
     <string name="settings_main_backup_backup_dir">Katalog plików kopii zapasowej</string>
@@ -250,8 +234,6 @@
     <string name="settings_main_auto_theme_pre_q_warning">Pamiętaj, że następujący motyw może nie działać poprawnie w wersji Androida niższej niż Q</string>
     <string name="settings_main_use_installerx">Tryb Pro</string>
     <string name="settings_main_use_installerx_summary">Włącz tryb instalatora Pro, który pozwala na wybranie części plików do instalacji z pliku .apks (lub innych archiwów z wieloma plikami APK). Tryb Pro jest eksperymentalny i może działać niepoprawnie, raporty błędów są mile widziane.</string>
-    <string name="settings_main_enable_analytics">Analityka</string>
-    <string name="settings_main_enable_analytics_summary">Zezwalaj BAI na zbieranie danych analitycznych, takich jak dane użycia aplikacji i błędy. Więcej informacji o zbieranych danych znajdziesz w Polityce prywatności, którą znajdziesz na ekranie informacji. Zmiana tego ustawienia może nie w pełni zostać zastosowana do momentu ponownego uruchomienia BAI</string>
     <string name="settings_main_backup_settings">Ustawienia kopii zapasowej</string>
     <string name="settings_main_backup_settings_summary">Dotknij, aby otworzyć ustawienia kopii zapasowej</string>
     <string name="settings_main_enable_apk_action_view">Włącz otwieranie plików .apk przez BAI</string>
@@ -317,7 +299,6 @@
     <string name="installerx_notice_no_locale_for_feature">Żadna z konfiguracyjnych części dzielonych dla funkcji \"%s\" nie pasuje do Twoich języków</string>
     <string name="installerx_notice_huge_app">Ta aplikacja jest ogromna (>150 MB). W przypadku ogromnych aplikacji istnieje szansa (im większa aplikacja, tym większa), że instalacja się zawiesi, ale aplikacja nadal zajmie miejsce w pamięci, którego nie będzie można odzyskać bez użycia roota lub przywrócenia ustawień fabrycznych</string>
     <string name="installerx_android_uri_host_file_too_big">Plik jest zbyt duży do skopiowania, a Twój system nie obsługuje odczytu plików SAF bez kopiowania</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">Na Androidzie 11 i nowszych BAI wymaga uprawnień do pamięci, aby bezpośrednio odczytywać pliki wybrane przez systemowy wybór plików, ponieważ implementacja scoped storage nie ma sensu. Możesz odmówić uprawnień do pamięci, ale wtedy BAI będzie musiał skopiować wybrane pliki, aby je przeanalizować. BAI nie będzie kopiować i analizować dużych plików.</string>
     <string name="theme_sai">BAI</string>
     <string name="theme_ruby">Rubin</string>
     <string name="theme_rena">Rena</string>
@@ -340,7 +321,6 @@
     <string name="about_privacy">Polityka Prywatności</string>
     <string name="about_eula">Umowa licencyjna użytkownika końcowego</string>
 
-    <string name="apply">Zastosuj</string>
     <string name="settings_category_main_languages">Języki</string>
     <string name="settings_main_app_language">Język aplikacji</string>
     <string name="eula_load_error">Nie udało się załadować umowy licencyjnej.</string>

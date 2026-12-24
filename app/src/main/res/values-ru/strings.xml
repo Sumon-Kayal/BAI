@@ -9,7 +9,6 @@
     <string name="copy2">Скопировать</string>
     <string name="copied">Скопировано</string>
     <string name="dont_show_again">Больше не показывать</string>
-    <string name="warning">Предупреждение</string>
     <string name="filepicker_internal">Встроенный файлпикер</string>
     <string name="filepicker_saf">Системный файлпикер</string>
     <string name="permissions_required_storage">BAI необходимо разрешение на доступ к файлам</string>
@@ -26,7 +25,6 @@
     <string name="installer_app_installed">Приложение установлено</string>
     <string name="installer_open">Запуск</string>
     <string name="installer_app_installed_full">%s установлено</string>
-    <string name="installer_no_root">Root-доступ отсутствует, будет использован rootless установщик</string>
     <string name="installer_error_generic">Ошибка при установке</string>
     <string name="installer_error_aborted">Установка была отменена пользователем</string>
     <string name="installer_error_blocked">Установка была заблокирована %s</string>
@@ -40,11 +38,9 @@
     <string name="installer_error_rootless">Ошибка rootless-установщика:\n\n%s</string>
     <string name="installer_error_root_no_root">Не удаётся получить root-доступ</string>
     <string name="installer_error_shizuku_unavailable">Нет доступа к Shizuku Server, убедитесь, что он запущен и BAI разрешен к нему доступ</string>
-    <string name="installer_error_while_extracting">Ошибка при распаковке ZIP: %s</string>
     <string name="installer_error_zip_contains_no_apks">ZIP архив не содержит .apk файлов</string>
     <string name="installer_error_mixed_extensions">Выберите либо один .zip/.apks файл, либо несколько .apk файлов</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Выберите один или более .apk/.apks/.zip файлов, смешанные типы файлов запрещены</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Выберите либо один .zip/.apks файл, либо несколько .apk файлов</string>
     <string name="installer_error_unknown_apk_size">Не удается получить размер APK из архива, пожалуйста, включите опцию \"Разархивировать APK файлы\" в настройках и попробуйте снова</string>
     <string name="installer_select_theme">Выбрать тему</string>
     <string name="installer_device">Устройство</string>
@@ -118,7 +114,7 @@
     <string name="backup_backup">Резервное копирование</string>
     <string name="backup_batch_backup">Пакетное резервное копирование</string>
     <string name="backup_backup_export_in_progress_2">Идёт резервное копирование, осталось %d задач</string>
-    <string name="backup_backup_in_progress">Резервное копирование %s...</string>
+    <string name="backup_backup_in_progress">Резервное копирование %s…</string>
     <string name="backup_backup_success">Успешно создана резервная копия %s</string>
     <string name="backup_backup_failed">Ошибка резервного копирования %s</string>
     <string name="backup_batch_backup_completed">Пакетное резервное копирование завершено</string>
@@ -126,21 +122,17 @@
     <string name="backup_batch_backup_result_failed">Ошибка резервного копирования %d приложений</string>
     <string name="backup_batch_backup_result_cancelled">Резервное копирование %d приложений отменено</string>
     <string name="backup_search_hint">Поиск приложений</string>
-    <string name="backup_search_splits_only">Только split APK</string>
-    <string name="backup_search_show_system_apps">Показывать системные</string>
     <string name="backup_warning"><b>Управляемые бэкапы находятся в бете, пожалуйста, репортите ошибки в GitHub репозитории BAI (вы можете найти его на экране \"О приложении\")</b>\n\n<b>Формат файлов бэкапов</b>\nBAI создаёт бэкапы в виде .apks файлов (которые являются обычными ZIP-архивами с .apk файлами) с добавлением метаданных в архив (например имени и иконки приложения). Бэкапы в виде .apks файлов могут быть установлены как обычные .apks файлы (потому что они ими и являются, за исключением некоторых дополнительных файлов, которые игнорирует установщик)\n\n<b>Что входит в бэкап</b>\nСейчас BAI бэкапит только APK приложений (без данных/obb/и т. д.)\n\n<b>Внешнее изменение папки с бэкапами</b>\nBAI не следит автоматически за изменениями папки с бэкапами из вне. Так что если вы изменили её вне BAI, используйте функцию реиндексации в меню по 3 точкам справа вверху экрана бэкапов для повторного сканирования папки с бэкапами.\n\n<b>Вы всегда можете открыть эту помощь в меню по 3 точкам справа вверху экрана бэкапов</b></string>
     <string name="backup_export_all_splits">Забэкапить все split APK</string>
     <string name="backup_export_all_splits_prompt">Создать резервные копии всех split APK?</string>
     <string name="backup_export_selected_apps_prompt">Создать резервные копии %d выбранных приложений?</string>
-    <string name="backup_preparing">Подготовка приложений...</string>
+    <string name="backup_preparing">Подготовка приложений…</string>
     <string name="backup_enqueue">Забэкапить</string>
     <string name="backup_dialog_title">Выберите части split APK для добавления в бэкап</string>
     <string name="backup_load_splits_error">Не удалось получить части split APK</string>
-    <string name="backup_splits_loading">Загрузка...</string>
     <string name="backup_filter">Фильтры</string>
     <string name="backup_filter_common_option_doesnt_matter">Неважно</string>
     <string name="backup_filter_common_option_yes">Да</string>
-    <string name="backup_filter_common_option_no">Нет</string>
     <string name="backup_filter_split_apk">Разделённый APK</string>
     <string name="backup_filter_system_app">Системное приложение</string>
     <string name="backup_filter_sort">Сортировка</string>
@@ -157,10 +149,9 @@
     <string name="backup_app_feature_system_app">Системное</string>
     <string name="backup_app_feature_install_date">Установлено: %s</string>
     <string name="backup_app_feature_update_date">Обновлено: %s</string>
-    <string name="backup_selection_cleared_notice">Выделение было сброшено из-за обновления списка приложений</string>
     <string name="backup_reindex">Реиндексировать бэкапы</string>
-    <string name="backup_indexing">Индексация бэкапов (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Загрузка...</string>
+    <string name="backup_indexing">Индексация бэкапов (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Загрузка…</string>
     <string name="backup_app_details_error">Не удалось загрузить приложение, либо оно было удалено</string>
     <string name="backup_app_details_backup">Создать бэкап</string>
     <string name="backup_app_details_delete">Удалить</string>
@@ -177,7 +168,6 @@
     <string name="backup_lbs_provider_name">Локальное хранилище</string>
     <string name="backup_lbs_warning_no_dir">Выберите каталог для хранения резервных копий. Файлы .apks, экспортированные с помощью SAI 3.10+ или BAI 4.6+ в выбранном каталоге, будут проиндексированы как резервные копии. Каталогом резервных копий SAI по умолчанию был Внутренняя память &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Выбрать папку</string>
-    <string name="backup_lbs_current_dir">Текущая папка: %s\n\nBAI будет показывать бэкапы только в выбранной директории.</string>
     <string name="backup_settings">Настройки бэкапа</string>
     <string name="backup_open_app_in_system_settings">Открыть в системных настройках</string>
     <string name="backup_open_app_in_system_settings_error">Не удаётся открыть приложение в системных настройках</string>
@@ -190,9 +180,6 @@
     <string name="settings_main_file_picker_sort_summary">В выборе APK\nСейчас: %s</string>
     <string name="settings_main_pick_dir">Выберите папку</string>
     <string name="settings_main_about">О приложении</string>
-    <string name="settings_main_use_root">Использовать root</string>
-    <string name="settings_main_use_root_summary">Попытаться использовать root-установщик. При отсутствии root-доступа BAI всё равно использует rootless-установщик</string>
-    <string name="settings_main_use_root_error">Не удалось получить root-доступ</string>
     <string name="settings_main_sign_apks">Подписывать APK</string>
     <string name="settings_main_sign_apks_summary">Подписывать APK перед установкой</string>
     <string name="settings_main_signing_key">Ключ подписи</string>
@@ -220,11 +207,8 @@
     <string name="settings_main_use_zipfile_summary">Использовать ZipFile API для чтения ZIP архивов (включая .apks файлы), это исправляет проблемы совместимости с некоторыми архивами. Не рекомендуется включать, если вас об этом не попросили в ошибке при установке, потому что это использует лишние ресурсы</string>
     <string name="settings_main_use_brute_parser">Анализировать APK</string>
     <string name="settings_main_use_brute_parser_summary">В Pro режиме, когда BAI не может найти мета информацию (например, иконку и название) о приложении в источнике (например, .apks файле или ZIP-архиве), базовый APK файл будет скопирован во временный файл и проанализирован напрямую, чтобы получить информацию о приложении в нём. BAI не будет копировать и анализировать APK размером более 100 МБ.</string>
-    <string name="settings_main_reset_one_time_warnings">Сбросить одноразовые предупреждения</string>
     <string name="settings_main_installer">Установщик</string>
     <string name="settings_main_installer_summary">Тип установщика, используемого для установки APK.\nСейчас: %s</string>
-    <string name="settings_main_installer_error_no_shizuku">У вас не установлен Shizuku, пожалуйста установите его из Google Play и настройте</string>
-    <string name="settings_main_installer_error_shizuku_pre_m">BAI не поддерживает Shizuku на версиях Android ниже 6.0</string>
     <string name="settings_main_backup_file_name_format">Имя файла бэкапа</string>
     <string name="settings_main_backup_file_name_format_summary">Формат имени файла резервной копии.\nСейчас: %s</string>
     <string name="settings_main_backup_backup_dir">Папка для бэкапов</string>
@@ -250,8 +234,6 @@
     <string name="settings_main_auto_theme_pre_q_warning">Пожалуйста учтите, что следование системной теме может работать некорректно на Android ниже Q</string>
     <string name="settings_main_use_installerx">Режим Pro</string>
     <string name="settings_main_use_installerx_summary">Включить режим Pro в установщике, который позволяет выбрать части split APK перед установкой. Пожалуйста учтите, что режим Pro экспериментальный и может не работать как надо</string>
-    <string name="settings_main_enable_analytics">Аналитика</string>
-    <string name="settings_main_enable_analytics_summary">Разрешить BAI собирать аналитические данные, такие как данные об использовании приложения и ошибки. Подробнее о собранных данных вы можете узнать в Политике конфиденциальности, которую вы можете найти на экране \"О приложении\". Изменение этого параметра может быть неполностью применено до перезапуска BAI</string>
     <string name="settings_main_backup_settings">Настройки бэкапа</string>
     <string name="settings_main_backup_settings_summary">Нажмите для открытия настроек резервного копирования</string>
     <string name="settings_main_enable_apk_action_view">Разрешить открытие .apk файлов через BAI</string>
@@ -317,7 +299,6 @@
     <string name="installerx_notice_no_locale_for_feature">Ни одна из частей конфигурации языка для функции \"%s\" не соответствует вашим предпочитаемым языкам</string>
     <string name="installerx_notice_huge_app">Это приложение огромное (&gt;150MB). С огромными приложениями есть шанс (чем больше размер приложения, тем выше), что установка зависнет, но приложение всё займет место в памяти, которое вы не сможете освободить без использования root-доступа или сброса до заводских настроек</string>
     <string name="installerx_android_uri_host_file_too_big">Файл слишком большой для копирования, и ваша система не поддерживает чтение SAF файлов без копирования</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">На Android 11 и выше, BAI требуется разрешение на доступ к хранилищу для прямого чтения файлов, выбранных с помощью системного выбора файлов из-за реализации функции Scoped Storage в Android. Вы можете отклонить этот запрос разрешения, но тогда BAI придется копировать выбранные файлы для их анализа, BAI не будет копировать и анализировать большие файлы.</string>
     <string name="theme_sai">BAI</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
@@ -340,7 +321,6 @@
     <string name="about_privacy">Политика конфиденциальности</string>
     <string name="about_eula">Лицензионное соглашение</string>
 
-    <string name="apply">Применить</string>
     <string name="settings_category_main_languages">Языки</string>
     <string name="settings_main_app_language">Язык приложения</string>
     <string name="eula_load_error">Не удалось загрузить лицензионное соглашение.</string>

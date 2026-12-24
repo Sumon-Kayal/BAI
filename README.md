@@ -362,7 +362,7 @@ Release and Debug Release must be started manually in GitHub Actions. For a prod
 
 ## Translations
 
-BAI includes a per-app language selector and currently ships resources for 20 languages. All 350 translatable strings and 8 translatable arrays are present in the 19 non-English locales; linguistic and on-device reviews remain necessary.
+BAI includes a per-app language selector and currently ships resources for 20 languages. All 330 translatable strings and 7 translatable arrays are present in the 19 non-English locales; linguistic and on-device reviews remain necessary.
 
 <details>
 <summary>Show supported languages</summary>
