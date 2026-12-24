@@ -168,7 +168,7 @@ If you are looking for a dedicated Android backup solution rather than an instal
 - **Donation/billing code removed:** Donation UI and billing-status handling are not included.
 - **Offline EULA:** The EULA is bundled with the application and can be displayed without a network request.
 - **Per-app language and icon settings:** Select the app language and Original, Navy or Mint launcher icon in Settings.
-- **Modern Android build:** BAI currently uses Android Gradle Plugin 9.3.2, Gradle 9.7.1, JDK 21 for normal CI setup (Gradle daemon pinned to Java 25), compile SDK 37, Legacy min/target SDK 23/29 and Modern min/target SDK 30/36.
+- **Modern Android build:** BAI currently uses Android Gradle Plugin 9.5.3, Gradle 9.9.4, JDK 21 for normal CI setup (Gradle daemon pinned to Java 25), compile SDK 37, Legacy min/target SDK 23/29 and Modern min/target SDK 30/36.
 - **Faster Shizuku-based operations:** commands run through Shizuku reuse a single long-lived shell session instead of starting a new process for every command.
 - **Vendored dependencies:** `flexfilter` and `pseudoapksigner` are included in the source tree instead of being fetched from JitPack.
 - **CI security scanning:** CodeQL runs through `.github/workflows/codeql.yml`.
@@ -235,7 +235,7 @@ Debug builds are intended for testing and development rather than normal public 
 - Git
 - Internet access for the initial Gradle dependency download
 
-The project uses Android Gradle Plugin 9.3.2 and the Gradle 9.7.1 Wrapper, so you do not need to install Gradle separately. Check out the intended 4.7 development branch or tag after cloning; older source revisions may have different build instructions. Set `ANDROID_HOME` or `ANDROID_SDK_ROOT` for the APK validator.
+The project uses Android Gradle Plugin 9.5.3 and the Gradle 9.9.4 Wrapper, so you do not need to install Gradle separately. Check out the intended 4.7 development branch or tag after cloning; older source revisions may have different build instructions. Set `ANDROID_HOME` or `ANDROID_SDK_ROOT` for the APK validator.
 
 ### Linux
 

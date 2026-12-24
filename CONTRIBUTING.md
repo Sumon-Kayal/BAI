@@ -10,7 +10,7 @@ If you're adding something that behaves differently across Android versions, it 
 
 ## Build and verification
 
-Use JDK 21 or 25, Android SDK platform 37, Python 3 and the included Gradle 9.7.1 wrapper (AGP 9.3.2). The Gradle daemon toolchain requests Java 25; the app compiles with Java 17 compatibility and FlexFilter with Java 21. The shared
+Use JDK 21 or 25, Android SDK platform 37, Python 3 and the included Gradle 9.9.4 wrapper (AGP 9.5.3). The Gradle daemon toolchain requests Java 25; the app compiles with Java 17 compatibility and FlexFilter with Java 21. The shared
 APK source implementation is `model/apksource/`; use its builder for install
 and backup callers. The old installer API is still active for Legacy Installer
 and must not be deleted just because the newer installer exists.

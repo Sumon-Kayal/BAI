@@ -11,7 +11,7 @@ Both variants share the same application ID and cannot be installed side by side
 | Legacy | Android 6–10 | 23 | 29 | `armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64` |
 | Modern | Android 11–16 | 30 | 36 | `armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64` |
 
-The build uses version name `4.7` (`4.7-legacy` / `4.7-modern`), version code 61, compile SDK 37, AGP 9.3.2 and Gradle 9.7.1. JDK 21 or 25 can be used for local invocation; the daemon toolchain is pinned to Java 25. The application compiles with Java 17 compatibility and FlexFilter with Java 21.
+The build uses version name `4.7` (`4.7-legacy` / `4.7-modern`), version code 61, compile SDK 37, AGP 9.5.3 and Gradle 9.9.4. JDK 21 or 25 can be used for local invocation; the daemon toolchain is pinned to Java 25. The application compiles with Java 17 compatibility and FlexFilter with Java 21.
 `src/main` contains shared implementation; `src/legacy` and `src/modern` contain
 generation-specific file picking, storage permissions and manifest entries.
 
@@ -21,7 +21,7 @@ generation-specific file picking, storage permissions and manifest entries.
 - Legacy uses the existing FilePicker AAR. The vendored FilePicker source is
   retained for reference; Modern uses the system SAF picker only.
 - The old Legacy Installer implementation is still reachable. Do not remove it
-  as dead code. Shared signing preferences use the apksig 9.3.2 subsystem.
+  as dead code. Shared signing preferences use the apksig 9.5.3 subsystem.
 - The launcher icon menu offers Original, Navy and Mint. The OS persists the
   enabled launcher alias; the MainActivity remains available to VIEW intents and TV.
   Launchers may take time to refresh or require a shortcut to be re-added.

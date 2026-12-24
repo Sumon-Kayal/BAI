@@ -17,7 +17,7 @@ The 4.7 development build uses version code 61, with `4.7-legacy` and `4.7-moder
 - **Generation-appropriate file picking**: Legacy keeps the internal file browser (backed by the vendored FilePicker AAR, now scoped to `legacyImplementation`, with the Legacy platform implementation in `src/legacy/java` — Modern does not package the FilePicker dependency); Modern uses the system SAF picker exclusively, since Legacy's storage-permission model doesn't grant real access on API 30+.
 - **APK signing-key management UI**: `SigningKeyDialogFragment` and `SignatureSchemesDialogFragment`, wired into Preferences, backed by `signing/SigningKey`, `SigningKeyManager`, and `SigningSchemes` (V1/V2/V3 scheme selection, with V3 correctly greyed out below API 28). `PreferencesHelper.getSigningSchemes()`/`setSigningSchemes()` persist the selection.
 - **ZIP-read fallback**: `model/apksource/FallbackZipApkSource` retries with random-access `ZipFile` reading if the normal streaming read throws `ZipException`, for archives streaming can't handle. All APK-source call sites (backup storage, the Legacy/Modern/InstallerX installer view models) now go through this instead of the plain non-fallback reader.
-- **Output naming**: `BAI-<flavor>-<buildtype>-<abi>.apk`, applied through AGP 9.3.2’s `VariantOutput.outputFileName`, so APKs and output metadata agree.
+- **Output naming**: `BAI-<flavor>-<buildtype>-<abi>.apk`, applied through AGP 9.5.3’s `VariantOutput.outputFileName`, so APKs and output metadata agree.
 - **Targeted debug builds**: Debug Release has a default artifact-only test mode (generation and all or one ABI) and an explicit prerelease mode (all eight signed outputs). Both use the built APK version.
 - **App Builder CI**: Runs FlexFilter and both application flavor unit-test suites, builds and validates all eight debug APKs in the same job, uploads a 14-day artifact, and runs Android lint dead-code checks and optional R8 usage analysis in a separate job on pushes, pull requests and manual branch-selected runs.
 - **Launcher icon selection**: Original, Navy and Mint choices in Settings; retains the selected launcher alias and leaves APK-opening and Android TV entry points intact.
@@ -27,7 +27,8 @@ The 4.7 development build uses version code 61, with `4.7-legacy` and `4.7-moder
 - **Workflow consolidation**: Combined regression and dead-code checks into App Builder and Test Debug Release into Debug Release. Retained separate CodeQL, production Release and Stale workflows.
 - **CodeQL CI**: Uses JDK 21 and forces a fresh compilation for the existing Modern security scan.
 - **Action dependencies**: Pinned Checkout v7.0.1, Setup Java v6.3.0, Upload Artifact v7.0.2, CodeQL v4.39.7, GH Release v3.1.0 and Stale v11.0.0. Setup Java explicitly retains compiler annotations. CodeQL v4.39.7 includes the published security fix and defaults to the updated CodeQL bundle.
-- **Build configuration**: Gradle 9.7.1 / AGP 9.3.2; daemon toolchain Java 25, application Java 17 compatibility and FlexFilter Java 21.
+- Updated apksig to 9.5.3, AndroidX Annotation to 1.11.0, Lifecycle to 2.11.1, Room to 2.8.5, Glide to 5.0.10 and Gson to 2.15.0. The Gradle wrapper now verifies the distribution checksum.
+- **Build configuration**: Gradle 9.9.4 / AGP 9.5.3; daemon toolchain Java 25, application Java 17 compatibility and FlexFilter Java 21.
 - **Documentation**: Distinguished the 4.7 development build from the public 4.6 release, clarified signed release publishing, backup metadata and current CI.
 
 ### Fixed
