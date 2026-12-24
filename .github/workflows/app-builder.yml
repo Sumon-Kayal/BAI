@@ -148,7 +148,7 @@ jobs:
           set +e
 
           echo "Running Android lint..."
-          ./gradlew lint --continue --console=plain 2>&1 | tee "$RUNNER_TEMP/lint-dead-code.log"
+          ./gradlew :app:lintLegacyDebug :app:lintModernDebug :libs:flexfilter:lintDebug --continue --console=plain 2>&1 | tee "$RUNNER_TEMP/lint-dead-code.log"
           lint_exit=${PIPESTATUS[0]}
 
           # Lint can report many unrelated problems. For this workflow we
@@ -157,8 +157,15 @@ jobs:
           # in the project's AGP/lint version.
           # Gradle may print only the first lint error to the console. Search
           # the generated text reports as well as the console output.
-          mapfile -d '' -t lint_reports < <(find app/build libs/flexfilter/build \
+          mapfile -d '' -t lint_reports < <(find app/build/reports libs/flexfilter/build/reports \
             -type f -name 'lint-results*.txt' -print0 2>/dev/null)
+          # Preserve the full diagnostic list even when Gradle prints only
+          # its first failure. Group results by variant for triage.
+          for report in "${lint_reports[@]}"; do
+            echo "::group::$report"
+            grep -E ': (Error|Warning):' "$report" || true
+            echo "::endgroup::"
+          done
           dead_code=$(grep -E '\[(UnusedResources|UnusedIds|UnusedPrivateMethod|UnusedPrivateClass|UnusedVariable)\]' \
             "$RUNNER_TEMP/lint-dead-code.log" "${lint_reports[@]}" || true)
 
@@ -173,6 +180,18 @@ jobs:
           else
             echo "No supported dead-code findings detected."
           fi
+
+      - name: Upload lint reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BAI-lint-reports
+          path: |
+            app/build/reports/lint-results*
+            libs/flexfilter/build/reports/lint-results*
+            ${{ runner.temp }}/lint-dead-code.log
+          retention-days: 14
+          if-no-files-found: warn
 
       - name: Run R8 usage analysis when available
         shell: bash
