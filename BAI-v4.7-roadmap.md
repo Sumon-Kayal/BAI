@@ -47,13 +47,11 @@ outputs per flavor; targeted debug builds can select one ABI using `-PbaiAbi`.
 
 | Workflow | Behavior |
 | --- | --- |
-| [Debug Release](.github/workflows/debug-release.yml) | Manual; all eight debug APKs, verified before artifact upload and commit-specific prerelease |
-| [Test Debug Release](.github/workflows/test-debug-release.yml) | Manual; Legacy or Modern and all ABIs or one ABI; artifact only, 14-day retention and download link |
-| [App Builder](.github/workflows/app-builder.yml) | Push, PR and manual; all eight verified debug APKs, artifact only, 14-day retention |
-| [BAI regression](.github/workflows/regression.yml) | Push, PR and manual; both variant test suites, FlexFilter tests, all eight debug APKs validated |
+| [Debug Release](.github/workflows/debug-release.yml) | Manual; test mode selects generation and ABI(s), uploads a 14-day artifact; prerelease mode verifies and publishes all eight debug APKs |
+| [App Builder](.github/workflows/app-builder.yml) | Push, PR and manual; FlexFilter and both flavor unit tests, eight verified debug APKs, 14-day artifact and dead-code checks |
 | [CodeQL](.github/workflows/codeql.yml) | Push, PR, manual and weekly schedule; JDK 21 and security analysis of the Modern build |
-| [Dead Code Check](.github/workflows/Dead%20code%20check.yml) | Dead-code report |
 | [Release](.github/workflows/release.yml) | Existing manual production workflow retained unchanged |
+| [Stale](.github/workflows/stale.yml) | Existing stale issue and pull request maintenance retained unchanged |
 
 Verify Actions runs belong to the intended PR source commit and workflow.
 A passing Java setup signature check verifies the JDK distribution, not APKs;
@@ -73,7 +71,7 @@ release workflow is deliberately not altered in this development pass.
 | APK signing dependency and settings | Implemented; representative key parsing and scheme regression checks |
 | APK naming and metadata | Implemented using public AGP variant API |
 | Debug and targeted test workflows | Implemented; GitHub manual run validation still needed |
-| CI regression and security | Regression workflow configured; verify against candidate commit |
+| CI regression and security | Regression and dead-code checks consolidated into App Builder; verify against candidate commit |
 | Obsolete code | Old APK-source builder and unused donation resources removed; active Legacy Installer and FilePicker source retained |
 | Launcher icon choices | Implemented; verify on physical devices and launchers |
 | Localized text | All 350 translatable strings and 8 translatable arrays are present in each of the 19 non-English locales; linguistic and on-device review pending |

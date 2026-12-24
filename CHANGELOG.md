@@ -18,13 +18,13 @@ Splits BAI into two platform generations built from one codebase, and finishes w
 - **APK signing-key management UI**: `SigningKeyDialogFragment` and `SignatureSchemesDialogFragment`, wired into Preferences, backed by `signing/SigningKey`, `SigningKeyManager`, and `SigningSchemes` (V1/V2/V3 scheme selection, with V3 correctly greyed out below API 28). `PreferencesHelper.getSigningSchemes()`/`setSigningSchemes()` persist the selection.
 - **ZIP-read fallback**: `model/apksource/FallbackZipApkSource` retries with random-access `ZipFile` reading if the normal streaming read throws `ZipException`, for archives streaming can't handle. All APK-source call sites (backup storage, the Legacy/Modern/InstallerX installer view models) now go through this instead of the plain non-fallback reader.
 - **Output naming**: `BAI-<flavor>-<buildtype>-<abi>.apk`, applied through AGP 9.3.2’s `VariantOutput.outputFileName`, so APKs and output metadata agree.
-- **Targeted debug builds**: Test Debug Release selects a generation and either all ABIs or one ABI, with a downloadable artifact. Debug Release uses the built APK version and verifies all eight signed outputs.
-- **App Builder CI**: Builds and validates all eight debug APKs on pushes and pull requests, supports manual branch selection, and uploads a 14-day artifact without publishing a release.
-- **Regression CI**: Runs FlexFilter and both application flavor unit-test suites, builds both flavors, and validates debug APKs on pushes and pull requests.
+- **Targeted debug builds**: Debug Release has a default artifact-only test mode (generation and all or one ABI) and an explicit prerelease mode (all eight signed outputs). Both use the built APK version.
+- **App Builder CI**: Runs FlexFilter and both application flavor unit-test suites, builds and validates all eight debug APKs in the same job, uploads a 14-day artifact, and runs dead-code checks in a separate job on pushes, pull requests and manual branch-selected runs.
 - **Launcher icon selection**: Original, Navy and Mint choices in Settings; retains the selected launcher alias and leaves APK-opening and Android TV entry points intact.
 
 ### Changed
 
+- **Workflow consolidation**: Combined regression and dead-code checks into App Builder and Test Debug Release into Debug Release. Retained separate CodeQL, production Release and Stale workflows.
 - **CodeQL CI**: Uses JDK 21 and forces a fresh compilation for the existing Modern security scan.
 
 ### Fixed

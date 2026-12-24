@@ -16,7 +16,7 @@
 </p>
 
 <p>
-<a href="https://github.com/Sumon-Kayal/BAI/actions/workflows/Dead%20code%20check.yml"><img src="https://github.com/Sumon-Kayal/BAI/actions/workflows/Dead%20code%20check.yml/badge.svg" alt="Dead Code Check"></a>
+<a href="https://github.com/Sumon-Kayal/BAI/actions/workflows/app-builder.yml"><img src="https://github.com/Sumon-Kayal/BAI/actions/workflows/app-builder.yml/badge.svg" alt="App Builder"></a>
 <a href="https://github.com/Sumon-Kayal/BAI/actions/workflows/codeql.yml"><img src="https://github.com/Sumon-Kayal/BAI/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
 <a href="https://github.com/Sumon-Kayal/BAI/actions/workflows/debug-release.yml"><img src="https://github.com/Sumon-Kayal/BAI/actions/workflows/debug-release.yml/badge.svg" alt="Debug Release"></a>
 </p>
@@ -205,23 +205,23 @@ v4.6.0
 
 The release workflow builds all eight platform-generation × ABI combinations and publishes them to the corresponding GitHub Release, with a compatibility table in the release notes.
 
-If release signing is configured with the repository's signing secrets, the release APKs are signed with that keystore — the same keystore and signing config for all eight, there's no per-flavor signing difference. Otherwise, the workflow still completes and publishes the generated unsigned release APKs.
+Stable publishing requires all four repository signing secrets. The workflow signs all eight APKs with the same keystore, verifies their signing certificate and refuses to publish unsigned APKs.
 
 ### Debug builds
 
 Debug builds are created by manually running the `debug-release.yml` workflow
 in GitHub Actions against the selected branch or ref.
 
-Debug APKs are:
+Select `prerelease` in the `mode` input for a full internal debug release. These APKs are:
 
 - built for both platform generations across all four supported ABIs (eight APKs total);
 - signed with Android's debug keystore;
 - uploaded as workflow artifacts with 14-day retention; and
 - published as a commit-specific `debug-v<version>-<short-sha>` GitHub prerelease.
 
-Use **Test Debug Release** (`test-debug-release.yml`) for a downloadable artifact without publishing a prerelease. Select Legacy or Modern and either all four ABIs or one architecture. The run summary links to the artifact (14-day retention; GitHub access required).
+For a downloadable artifact without publishing a prerelease, select `test` (the default mode). Select Legacy or Modern and either all four ABIs or one architecture. The run summary links to the artifact (14-day retention; GitHub access required). Generation and architecture selections apply only to test mode.
 
-Both workflows validate the actual APK package, version, SDK bounds, output metadata, count and debug signature. Versions come from the built APKs, so v4.7 development builds are not labeled v4.6 by an older changelog entry.
+Both modes validate the actual APK package, version, SDK bounds, output metadata, count and debug signature. Versions come from the built APKs, so v4.7 development builds are not labeled v4.6 by an older changelog entry.
 
 Debug builds are intended for testing and development rather than normal public distribution.
 
@@ -349,15 +349,12 @@ The repository contains separate workflows for different build and maintenance t
 | Workflow | Purpose |
 | --- | --- |
 | [`release.yml`](.github/workflows/release.yml) | Builds ABI-specific release APKs and publishes versioned GitHub Releases |
-| [`debug-release.yml`](.github/workflows/debug-release.yml) | Verifies eight debug APKs, uploads an artifact, and publishes a commit-specific prerelease |
-| [`test-debug-release.yml`](.github/workflows/test-debug-release.yml) | Builds the selected generation and ABI(s), verifies APKs, and links a downloadable artifact |
-| [`app-builder.yml`](.github/workflows/app-builder.yml) | Builds and verifies all eight debug APKs on pushes, pull requests, and manual runs; uploads a 14-day artifact without publishing a release |
-| [`regression.yml`](.github/workflows/regression.yml) | Runs both flavor test suites, FlexFilter tests and validates all eight debug APKs |
+| [`debug-release.yml`](.github/workflows/debug-release.yml) | Manual test mode for selected generation/ABI artifacts; prerelease mode verifies and publishes all eight debug APKs |
+| [`app-builder.yml`](.github/workflows/app-builder.yml) | Push, PR and manual; unit tests, eight verified debug APKs, 14-day artifact and dead-code checks |
 | [`codeql.yml`](.github/workflows/codeql.yml) | Runs CodeQL security analysis on pushes, pull requests, manual runs, and the weekly schedule |
-| [`Dead code check.yml`](.github/workflows/Dead%20code%20check.yml) | Checks the project for unused/dead code |
 | [`stale.yml`](.github/workflows/stale.yml) | Handles stale GitHub issues/PRs |
 
-The release, Debug Release, and Test Debug Release workflows must be started manually in GitHub Actions. For a release build, provide the existing version tag to build in the `release_tag` input; the debug workflows build the selected branch or ref. App Builder and CodeQL also support the native branch selector for manual runs.
+Release and Debug Release must be started manually in GitHub Actions. For a production release, provide the existing version tag to build in the `release_tag` input. Debug Release builds the selected branch or ref. App Builder and CodeQL also support the native branch selector for manual runs.
 
 ## Translations
 
