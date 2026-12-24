@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
+import com.sumon.bundleapp.installer.platform.InstallerPlatform;
 import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
@@ -77,7 +78,7 @@ public abstract class ShellSaiPackageInstaller extends BaseSaiPackageInstaller {
 
                 String installedPackage = dataString.replace("package:", "");
                 try {
-                    String installerPackage = getInstallerPackage(getContext(), installedPackage);
+                    String installerPackage = InstallerPlatform.installerPackage(getContext().getPackageManager(), installedPackage);
                     if (!context.getPackageName().equals(installerPackage))
                         return;
                 } catch (Exception e) {
@@ -322,14 +323,6 @@ public abstract class ShellSaiPackageInstaller extends BaseSaiPackageInstaller {
     protected abstract String getShellUnavailableMessage();
 
     protected abstract String tag();
-
-    @SuppressWarnings("deprecation")
-    private static String getInstallerPackage(Context context, String packageName) throws Exception {
-        PackageManager pm = context.getPackageManager();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-            return pm.getInstallSourceInfo(packageName).getInstallingPackageName();
-        return pm.getInstallerPackageName(packageName);
-    }
 
     private File stageApkToCache(ApkSource apkSource) throws Exception {
         File staged = Utils.createTempFileInCache(getContext(), "ShellSaiPi", "apk");

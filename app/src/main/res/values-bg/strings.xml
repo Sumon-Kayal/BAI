@@ -350,4 +350,6 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="launcher_icon_navy">Тъмносиня</string>
     <string name="launcher_icon_mint">Ментовозелена</string>
     <string name="launcher_icon_change_failed">Иконата на приложението не можа да бъде променена.</string>
+    <string name="navigate_back">Назад</string>
+    <string name="more_options">Още опции</string>
 </resources>

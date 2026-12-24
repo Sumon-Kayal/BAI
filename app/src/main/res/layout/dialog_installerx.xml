@@ -74,56 +74,32 @@
             android:text="@string/installerx_dialog_loading" />
     </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/container_installerx_warning"
+    <TextView
+        android:id="@+id/tv_installerx_warning"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:paddingBottom="16dp"
-        android:visibility="gone">
+        android:layout_height="wrap_content"
+        android:drawablePadding="4dp"
+        android:gravity="center"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="20dp"
+        android:text="@string/installerx_dialog_warn_parsing_fail"
+        android:visibility="gone"
+        app:drawableTint="?colorAccent"
+        app:drawableTopCompat="@drawable/ic_dialog_warning" />
 
-        <ImageView
-            android:id="@+id/iv_installerx_warning"
-            android:contentDescription="@null"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:layout_gravity="center"
-            app:srcCompat="@drawable/ic_warning"
-            app:tint="?colorAccent" />
-
-        <TextView
-            android:id="@+id/tv_installerx_warning"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:padding="4dp"
-            android:text="@string/installerx_dialog_warn_parsing_fail" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/container_installerx_error"
+    <TextView
+        android:id="@+id/tv_installerx_error"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:paddingBottom="16dp"
-        android:visibility="gone">
-
-        <ImageView
-            android:id="@+id/iv_installerx_error"
-            android:contentDescription="@null"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:layout_gravity="center"
-            app:srcCompat="@drawable/ic_warning"
-            app:tint="?colorAccent" />
-
-        <TextView
-            android:id="@+id/tv_installerx_error"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:padding="4dp"
-            android:text="@string/installerx_dialog_error" />
-    </LinearLayout>
+        android:layout_height="wrap_content"
+        android:drawablePadding="4dp"
+        android:gravity="center"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="20dp"
+        android:text="@string/installerx_dialog_error"
+        android:visibility="gone"
+        app:drawableTint="?colorAccent"
+        app:drawableTopCompat="@drawable/ic_dialog_warning" />
 
 </com.sumon.bundleapp.installer.view.ViewSwitcherLayout>

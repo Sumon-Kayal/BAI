@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">Granatowa</string>
     <string name="launcher_icon_mint">Miętowa</string>
     <string name="launcher_icon_change_failed">Nie udało się zmienić ikony aplikacji.</string>
+    <string name="navigate_back">Wstecz</string>
+    <string name="more_options">Więcej opcji</string>
 </resources>

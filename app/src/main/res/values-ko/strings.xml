@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">네이비 블루</string>
     <string name="launcher_icon_mint">민트 그린</string>
     <string name="launcher_icon_change_failed">앱 아이콘을 변경할 수 없습니다.</string>
+    <string name="navigate_back">뒤로</string>
+    <string name="more_options">옵션 더보기</string>
 </resources>

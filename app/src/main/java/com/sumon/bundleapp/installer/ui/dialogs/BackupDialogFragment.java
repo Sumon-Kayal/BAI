@@ -98,7 +98,7 @@ public class BackupDialogFragment extends BaseBottomSheetDialogFragment {
                     enqueueButton.setVisibility(View.VISIBLE);
                     break;
                 case FAILED:
-                    viewSwitcher.setShownView(R.id.container_backup_dialog_error);
+                    viewSwitcher.setShownView(R.id.tv_backup_dialog_error);
                     enqueueButton.setVisibility(View.GONE);
                     break;
             }

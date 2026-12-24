@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">أزرق كحلي</string>
     <string name="launcher_icon_mint">أخضر نعناعي</string>
     <string name="launcher_icon_change_failed">تعذّر تغيير أيقونة التطبيق.</string>
+    <string name="navigate_back">رجوع</string>
+    <string name="more_options">مزيد من الخيارات</string>
 </resources>

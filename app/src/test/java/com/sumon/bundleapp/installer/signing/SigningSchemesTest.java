@@ -7,6 +7,13 @@ import static org.junit.Assert.assertTrue;
 
 public class SigningSchemesTest {
     @Test
+    public void v3IsOfferedStartingWithAndroidPie() {
+        assertTrue(SigningSchemes.isSupportedOnSdk(SigningSchemes.SCHEME_V2, 23));
+        assertFalse(SigningSchemes.isSupportedOnSdk(SigningSchemes.SCHEME_V3, 27));
+        assertTrue(SigningSchemes.isSupportedOnSdk(SigningSchemes.SCHEME_V3, 28));
+    }
+
+    @Test
     public void androidSixAlwaysHasV1() {
         for (int selection = 0; selection < 8; selection++)
             assertTrue(new SigningSchemes(selection).resolveForSdk(23).has(SigningSchemes.SCHEME_V1));

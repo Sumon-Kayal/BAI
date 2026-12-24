@@ -1,67 +1,31 @@
 package com.sumon.bundleapp.installer.utils;
 
-import androidx.annotation.RequiresApi;
-import android.os.Build;
-
-import java.util.HashMap;
 import java.util.concurrent.ConcurrentHashMap;
 
-public abstract class MapBackedLocker<T> implements Locker<T> {
+public final class MapBackedLocker<T> implements Locker<T> {
+    private final ConcurrentHashMap<T, Object> mLocks = new ConcurrentHashMap<>();
+
+    private MapBackedLocker() {
+    }
 
     public static <T> MapBackedLocker<T> create() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
-            return new ConcurrentHashMapLocker<>();
-
-        return new HashMapLocker<>();
+        return new MapBackedLocker<>();
     }
 
-    private static class HashMapLocker<T> extends MapBackedLocker<T> {
+    @Override
+    public Object getLockFor(T key) {
+        Object existing = mLocks.get(key);
+        if (existing != null)
+            return existing;
 
-        private final HashMap<T, Object> mLocks = new HashMap<>();
-
-        private HashMapLocker() {
-
-        }
-
-        @Override
-        public Object getLockFor(T t) {
-            synchronized (mLocks) {
-                Object lock = mLocks.get(t);
-                if (lock == null) {
-                    lock = new Object();
-                    mLocks.put(t, lock);
-                }
-
-                return lock;
-            }
-        }
-
-        @Override
-        public void clearLock(T t) {
-            synchronized (mLocks) {
-                mLocks.remove(t);
-            }
-        }
+        // putIfAbsent is atomic and available on Android 6, unlike computeIfAbsent.
+        Object created = new Object();
+        existing = mLocks.putIfAbsent(key, created);
+        return existing != null ? existing : created;
     }
 
-    @RequiresApi(Build.VERSION_CODES.N)
-    private static class ConcurrentHashMapLocker<T> extends MapBackedLocker<T> {
-
-        private final ConcurrentHashMap<T, Object> mLocks = new ConcurrentHashMap<>();
-
-        private ConcurrentHashMapLocker() {
-
-        }
-
-        @Override
-        public Object getLockFor(T t) {
-            return mLocks.computeIfAbsent(t, key -> new Object());
-        }
-
-        @Override
-        public void clearLock(T t) {
-            mLocks.remove(t);
-        }
+    @Override
+    public void clearLock(T key) {
+        mLocks.remove(key);
     }
-
 }

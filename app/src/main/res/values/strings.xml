@@ -352,4 +352,6 @@
     <string name="launcher_icon_navy">Navy</string>
     <string name="launcher_icon_mint">Mint</string>
     <string name="launcher_icon_change_failed">Could not change the app icon.</string>
+    <string name="navigate_back">Go back</string>
+    <string name="more_options">More options</string>
 </resources>

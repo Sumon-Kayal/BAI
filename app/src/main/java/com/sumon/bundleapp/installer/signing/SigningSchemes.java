@@ -49,7 +49,11 @@ public final class SigningSchemes {
      * A scheme this device could never verify is pointless to offer, so the UI greys it out.
      */
     public static boolean isSupportedByThisDevice(int scheme) {
-        return scheme != SCHEME_V3 || Build.VERSION.SDK_INT >= MIN_SDK_FOR_V3;
+        return isSupportedOnSdk(scheme, Build.VERSION.SDK_INT);
+    }
+
+    static boolean isSupportedOnSdk(int scheme, int sdk) {
+        return scheme != SCHEME_V3 || sdk >= MIN_SDK_FOR_V3;
     }
 
     /**
@@ -74,7 +78,7 @@ public final class SigningSchemes {
             flags |= SCHEME_V1;
 
         // Below Android 9 a v3 signature is ignored, so something else has to carry the APK.
-        if (sdk < MIN_SDK_FOR_V3 && (flags & (SCHEME_V1 | SCHEME_V2)) == 0)
+        if (!isSupportedOnSdk(SCHEME_V3, sdk) && (flags & (SCHEME_V1 | SCHEME_V2)) == 0)
             flags |= SCHEME_V2;
 
         // Android 11 and above refuse to install an APK targeting SDK 30+ that only carries v1.

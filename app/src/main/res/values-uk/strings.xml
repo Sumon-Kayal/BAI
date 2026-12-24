@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">Темно-синя</string>
     <string name="launcher_icon_mint">М’ятно-зелена</string>
     <string name="launcher_icon_change_failed">Не вдалося змінити піктограму застосунку.</string>
+    <string name="navigate_back">Назад</string>
+    <string name="more_options">Інші параметри</string>
 </resources>

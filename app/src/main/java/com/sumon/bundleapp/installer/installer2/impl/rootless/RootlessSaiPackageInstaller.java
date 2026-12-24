@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageInstaller;
-import android.content.pm.PackageManager;
+import com.sumon.bundleapp.installer.platform.InstallerPlatform;
 import android.os.Build;
 import android.os.Handler;
 
@@ -85,8 +85,7 @@ public class RootlessSaiPackageInstaller extends BaseSaiPackageInstaller impleme
 
             PackageInstaller.SessionParams sessionParams = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
             sessionParams.setInstallLocation(PreferencesHelper.getInstance(getContext()).getInstallLocation());
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                sessionParams.setInstallReason(PackageManager.INSTALL_REASON_USER);
+            InstallerPlatform.markUserInstall(sessionParams);
 
             int androidSessionId = mPackageInstaller.createSession(sessionParams);
             mAndroidPiSessionIdToSaiPiSessionId.put(androidSessionId, sessionId);

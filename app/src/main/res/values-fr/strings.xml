@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">Bleu marine</string>
     <string name="launcher_icon_mint">Vert menthe</string>
     <string name="launcher_icon_change_failed">Impossible de modifier l’icône de l’application.</string>
+    <string name="navigate_back">Retour</string>
+    <string name="more_options">Plus d’options</string>
 </resources>

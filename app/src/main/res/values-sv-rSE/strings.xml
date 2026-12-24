@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">Marinblå</string>
     <string name="launcher_icon_mint">Mintgrön</string>
     <string name="launcher_icon_change_failed">Det gick inte att ändra appikonen.</string>
+    <string name="navigate_back">Tillbaka</string>
+    <string name="more_options">Fler alternativ</string>
 </resources>

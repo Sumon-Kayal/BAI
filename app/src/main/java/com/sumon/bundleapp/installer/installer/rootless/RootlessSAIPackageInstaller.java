@@ -9,8 +9,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageInstaller;
-import android.content.pm.PackageManager;
-import android.os.Build;
+import com.sumon.bundleapp.installer.platform.InstallerPlatform;
+import java.util.Locale;
 import android.util.Log;
 
 import androidx.core.content.ContextCompat;
@@ -80,8 +80,7 @@ public class RootlessSAIPackageInstaller extends SAIPackageInstaller {
         try (ApkSource apkSource = aApkSource) {
             PackageInstaller.SessionParams sessionParams = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
             sessionParams.setInstallLocation(PreferencesHelper.getInstance(getContext()).getInstallLocation());
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                sessionParams.setInstallReason(PackageManager.INSTALL_REASON_USER);
+            InstallerPlatform.markUserInstall(sessionParams);
 
             int sessionID = mPackageInstaller.createSession(sessionParams);
             mSessionsMap.put(sessionID, getOngoingInstallation().getId());
@@ -89,7 +88,7 @@ public class RootlessSAIPackageInstaller extends SAIPackageInstaller {
             session = mPackageInstaller.openSession(sessionID);
             int currentApkFile = 0;
             while (apkSource.nextApk()) {
-                try (InputStream inputStream = apkSource.openApkInputStream(); OutputStream outputStream = session.openWrite(String.format("%d.apk", currentApkFile++), 0, apkSource.getApkLength())) {
+                try (InputStream inputStream = apkSource.openApkInputStream(); OutputStream outputStream = session.openWrite(String.format(Locale.ROOT, "%d.apk", currentApkFile++), 0, apkSource.getApkLength())) {
                     IOUtils.copyStream(inputStream, outputStream);
                     session.fsync(outputStream);
                 }

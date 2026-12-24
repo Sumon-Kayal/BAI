@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">Σκούρο μπλε</string>
     <string name="launcher_icon_mint">Πράσινο μέντας</string>
     <string name="launcher_icon_change_failed">Δεν ήταν δυνατή η αλλαγή του εικονιδίου της εφαρμογής.</string>
+    <string name="navigate_back">Πίσω</string>
+    <string name="more_options">Περισσότερες επιλογές</string>
 </resources>

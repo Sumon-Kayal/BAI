@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">Marineblau</string>
     <string name="launcher_icon_mint">Mintgrün</string>
     <string name="launcher_icon_change_failed">Das App-Symbol konnte nicht geändert werden.</string>
+    <string name="navigate_back">Zurück</string>
+    <string name="more_options">Weitere Optionen</string>
 </resources>

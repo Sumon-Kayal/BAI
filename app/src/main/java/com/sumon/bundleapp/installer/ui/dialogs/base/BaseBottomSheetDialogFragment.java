@@ -33,10 +33,10 @@ public class BaseBottomSheetDialogFragment extends BottomSheetDialogFragment {
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
         mDialog = new BottomSheetDialog(requireContext(), Theme.getInstance(requireContext()).getCurrentTheme().isDark() ? R.style.SAIBottomSheetDialog_Backup : R.style.SAIBottomSheetDialog_Backup_Light);
 
-        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_bottom_sheet_base, null);
+        mDialog.setContentView(R.layout.dialog_bottom_sheet_base);
+        View dialogView = mDialog.findViewById(R.id.bai_sheet_root);
         mPositiveButton = dialogView.findViewById(R.id.button_bottom_sheet_dialog_base_ok);
         mNegativeButton = dialogView.findViewById(R.id.button_bottom_sheet_dialog_base_cancel);
-        mDialog.setContentView(dialogView);
 
         FrameLayout container = dialogView.findViewById(R.id.container_bottom_sheet_dialog_base_content);
         View contentView = onCreateContentView(LayoutInflater.from(requireContext()), container, savedInstanceState);

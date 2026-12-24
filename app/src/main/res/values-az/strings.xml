@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">Tünd göy</string>
     <string name="launcher_icon_mint">Nanə yaşılı</string>
     <string name="launcher_icon_change_failed">Tətbiq nişanını dəyişmək mümkün olmadı.</string>
+    <string name="navigate_back">Geri qayıt</string>
+    <string name="more_options">Daha çox seçim</string>
 </resources>

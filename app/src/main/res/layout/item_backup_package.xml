@@ -36,7 +36,8 @@
                 android:layout_gravity="center_vertical"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:paddingStart="8dp">
+                android:paddingStart="8dp"
+                android:paddingEnd="0dp">
 
                 <TextView
                     android:id="@+id/tv_app_name"

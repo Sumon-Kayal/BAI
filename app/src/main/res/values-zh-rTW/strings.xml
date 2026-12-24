@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">海軍藍</string>
     <string name="launcher_icon_mint">薄荷綠</string>
     <string name="launcher_icon_change_failed">無法變更應用程式圖示。</string>
+    <string name="navigate_back">返回</string>
+    <string name="more_options">更多選項</string>
 </resources>

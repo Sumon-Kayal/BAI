@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">Azul marino</string>
     <string name="launcher_icon_mint">Verde menta</string>
     <string name="launcher_icon_change_failed">No se pudo cambiar el icono de la aplicación.</string>
+    <string name="navigate_back">Volver</string>
+    <string name="more_options">Más opciones</string>
 </resources>

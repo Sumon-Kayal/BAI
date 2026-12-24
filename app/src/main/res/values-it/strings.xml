@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">Blu navy</string>
     <string name="launcher_icon_mint">Verde menta</string>
     <string name="launcher_icon_change_failed">Impossibile cambiare l’icona dell’app.</string>
+    <string name="navigate_back">Indietro</string>
+    <string name="more_options">Altre opzioni</string>
 </resources>

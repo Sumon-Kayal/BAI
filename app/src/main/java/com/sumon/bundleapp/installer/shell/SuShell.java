@@ -1,6 +1,6 @@
 package com.sumon.bundleapp.installer.shell;
 
-import android.os.Build;
+import com.sumon.bundleapp.installer.platform.InstallerPlatform;
 import android.util.Log;
 
 import androidx.annotation.Nullable;
@@ -76,10 +76,7 @@ public class SuShell implements Shell {
                     stdOutD.interrupt();
                     stdErrD.interrupt();
 
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                        process.destroyForcibly();
-                    else
-                        process.destroy();
+                    InstallerPlatform.terminate(process);
 
                     throw new RuntimeException(e);
                 }

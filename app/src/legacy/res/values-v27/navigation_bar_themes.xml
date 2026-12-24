@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme.Light" parent="Base.AppTheme.Light">
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarColor">@color/colorPureWhite</item>
+    </style>
+    <style name="AppTheme.Dark" parent="Base.AppTheme.Dark">
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:navigationBarColor">@color/colorGreaterGrey</item>
+    </style>
+    <style name="AppTheme.Simple.Light" parent="Base.AppTheme.Simple.Light">
+        <item name="android:navigationBarColor">?attr/simpleThemePrimaryColor</item>
+    </style>
+    <style name="AppTheme.Simple.Dark" parent="Base.AppTheme.Simple.Dark">
+        <item name="android:navigationBarColor">?attr/simpleThemePrimaryColor</item>
+    </style>
+</resources>

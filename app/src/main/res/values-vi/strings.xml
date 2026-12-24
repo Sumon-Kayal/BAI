@@ -332,4 +332,6 @@
     <string name="launcher_icon_navy">Xanh hải quân</string>
     <string name="launcher_icon_mint">Xanh bạc hà</string>
     <string name="launcher_icon_change_failed">Không thể thay đổi biểu tượng ứng dụng.</string>
+    <string name="navigate_back">Quay lại</string>
+    <string name="more_options">Tùy chọn khác</string>
 </resources>

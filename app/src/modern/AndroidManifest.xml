@@ -14,7 +14,7 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
-    <application>
+    <application android:dataExtractionRules="@xml/data_extraction_rules">
         <!-- Merges onto the shared <service> declaration by matching
              android:name — adds the type attribute for Modern only. -->
         <service
