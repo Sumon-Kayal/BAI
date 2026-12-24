@@ -9,7 +9,6 @@
     <string name="copy2">Изкопирай</string>
     <string name="copied">Изкопирано</string>
     <string name="dont_show_again">Повече не показвай</string>
-    <string name="warning">Внимание</string>
     <string name="filepicker_internal">Встроен файлпикер</string>
     <string name="filepicker_saf">Системен файлпикер</string>
     <string name="permissions_required_storage">BAI се нуждае от разрешение на достъп до файлове</string>
@@ -36,7 +35,6 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="installer_app_installed">Приложението се инсталира</string>
     <string name="installer_open">Старт</string>
     <string name="installer_app_installed_full">%s е инсталирано</string>
-    <string name="installer_no_root">Root-достъп липсва, ще се използва rootless инсталация</string>
     <string name="installer_error_generic">Грешка при инсталиране</string>
     <string name="installer_error_aborted">Инсталацията бе отменена от потребителя</string>
     <string name="installer_error_blocked">Инсталацията бе блокирана %s</string>
@@ -54,11 +52,9 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
 %s</string>
     <string name="installer_error_root_no_root">Не успя да получи root-достъп</string>
     <string name="installer_error_shizuku_unavailable">Няма достъп до Shizuku Server, убедете се, че е стартиран и BAI има достъп до него</string>
-    <string name="installer_error_while_extracting">Грешка при разопаковане на ZIP: %s</string>
     <string name="installer_error_zip_contains_no_apks">ZIP архива не съдержа .apk файлове</string>
     <string name="installer_error_mixed_extensions">Изберете един .zip/.apks файл, или няколко .apk файла</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Изберете един или повече .apk/.apks/.zip файлове, смесен вид файлове не допуща</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Изберете един .zip/.apks файл, или няколко .apk файла</string>
     <string name="installer_error_unknown_apk_size">Не успя да получи размера на APK от архива, моля, включете опция \"Разархивирай APK файлове\" в настройки и опитайте пак</string>
     <string name="installer_select_theme">Избери тема</string>
     <string name="installer_device">Устройство</string>
@@ -132,7 +128,7 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="backup_backup">Архивиране</string>
     <string name="backup_batch_backup">Пакетно Архивиране</string>
     <string name="backup_backup_export_in_progress_2">Архивирането е в процес на изпълнение, %d оставащи задачи</string>
-    <string name="backup_backup_in_progress">Архивиране на %s...</string>
+    <string name="backup_backup_in_progress">Архивиране на %s…</string>
     <string name="backup_backup_success">Успешно архивирани %s</string>
     <string name="backup_backup_failed">Неуспешно архивиране %s</string>
     <string name="backup_batch_backup_completed">Пакетното архивиране завърши</string>
@@ -140,21 +136,17 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="backup_batch_backup_result_failed">Неуспешно архивиране %d приложения</string>
     <string name="backup_batch_backup_result_cancelled">Архивирането на %d приложения е отменено</string>
     <string name="backup_search_hint">Търсене на приложения</string>
-    <string name="backup_search_splits_only">Само split APK</string>
-    <string name="backup_search_show_system_apps">Покажи системни</string>
     <string name="backup_warning"><b>Управление архиви е в бета версия, моля докладвайте проблеми в GitHub repo на BAI (можете да намерите връзката за екрана)</b>\n\n<b>Бекъп файлове формат</b>\nBAI backups приложения като .apks файлове (които са само ZIP архиви с .apk файлове) с някоя мета информация, добавена към архива (като име на приложение и икона). Архивирани .apk файлове все още могат да бъдат инсталирани като нормални .apk файлове (защото те са нормални .apk файлове, с изключение на някои допълнителни файлове в архива, които се игнорират от инсталатора)\n\n<b>Какво е резервното копие</b>\nВ случай архивиране BAI архивира само APK файловете (няма данни/obb/etc)\n\n<b>Външните промени в директорията за архивиране</b>\nBAI не автоматично следи външните промени, направени в директорията за архивиране. Така че, ако сте ги променили извън BAI, използвайте опцията reindex в менюто с 3 точки в горния десен ъгъл на екрана за архивиране, за да сканирате повторно директорията за архивиране.\n\n<b> Винаги можете да отворите тази помощ от менюто с 3 точки в горния десен ъгъл на екрана за архивиране</b></string>
     <string name="backup_export_all_splits">Архивиране на всички разделени APK файлове</string>
     <string name="backup_export_all_splits_prompt">Искате ли да архивирате всички разделени APK файлове?</string>
     <string name="backup_export_selected_apps_prompt">Искате ли да експортирате %d избрани приложения?</string>
-    <string name="backup_preparing">Подготовка на приложенията...</string>
+    <string name="backup_preparing">Подготовка на приложенията…</string>
     <string name="backup_enqueue">Архивиране</string>
     <string name="backup_dialog_title">Изберете части split APK за експорт</string>
     <string name="backup_load_splits_error">Не успя да получи частите на split APK</string>
-    <string name="backup_splits_loading">Изтегляне...</string>
     <string name="backup_filter">Филтър</string>
     <string name="backup_filter_common_option_doesnt_matter">Без значение</string>
     <string name="backup_filter_common_option_yes">Да</string>
-    <string name="backup_filter_common_option_no">не</string>
     <string name="backup_filter_split_apk">Разделен APK</string>
     <string name="backup_filter_system_app">Системно приложение</string>
     <string name="backup_filter_sort">Сортирай</string>
@@ -171,10 +163,9 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="backup_app_feature_system_app">Система приложение</string>
     <string name="backup_app_feature_install_date">Инсталирана: %s</string>
     <string name="backup_app_feature_update_date">Обновено: %s</string>
-    <string name="backup_selection_cleared_notice">Изборът е изчистен поради актуализация на списъка с приложения</string>
     <string name="backup_reindex">Преиндексиране архиви</string>
-    <string name="backup_indexing">Индексиране на архиви (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Изтегляне...</string>
+    <string name="backup_indexing">Индексиране на архиви (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Изтегляне…</string>
     <string name="backup_app_details_error">Неуспешно зареждане или изтриване на приложението</string>
     <string name="backup_app_details_backup">Архивиране</string>
     <string name="backup_app_details_delete">Изтрий</string>
@@ -189,9 +180,8 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="backup_component_apk_files">Файлове на APK</string>
     <string name="backup_component_unknown">Неизвестен компонент от тип \"%s\"</string>
     <string name="backup_lbs_provider_name">Локално съхранение</string>
-    <string name="backup_lbs_warning_no_dir">Изберете директория, в която да се съхраняват архивите. .apks файлове, изнесени с BAI 3.10+ в избраната директория ще бъдат индексирани като резервни копия. Директория по подразбиране за резервни копия преди BAI 4.0 е била вътрешна памет &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Изберете директория за съхранение на резервните копия. Файловете .apks, експортирани със SAI 3.10+ или BAI 4.6+ в избраната директория, ще бъдат индексирани като резервни копия. Директорията по подразбиране за резервните копия на SAI беше Вътрешна памет &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Избор на директория</string>
-    <string name="backup_lbs_current_dir">Текуща директория за архивиране: %s\n\nБележка: BAI ще показва само архиви от текущо избраната директория.</string>
     <string name="backup_settings">Настройки за архивиране</string>
     <string name="backup_open_app_in_system_settings">Отваряне в системните настройки</string>
     <string name="backup_open_app_in_system_settings_error">Приложението не може да бъде отворено в системните настройки</string>
@@ -206,23 +196,36 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
 Сега: %s</string>
     <string name="settings_main_pick_dir">Изберете папка</string>
     <string name="settings_main_about">За приложението</string>
-    <string name="settings_main_use_root">Използвай root</string>
-    <string name="settings_main_use_root_summary">Пробвай да използва root-инсталатор. При отсъствие на root-достъп BAI, пак се използва rootless-инсталатор</string>
-    <string name="settings_main_use_root_error">Не успя да получи root-достъп</string>
     <string name="settings_main_sign_apks">Подписвай APK</string>
     <string name="settings_main_sign_apks_summary">Подписвай APK преди инсталиране</string>
+    <string name="settings_main_signing_key">Ключ за подписване</string>
+    <string name="signing_key_none">Няма настроен ключ за подписване</string>
+    <string name="signing_key_fingerprint">Текущ ключ (SHA-256)</string>
+    <string name="signing_key_formats">Частен ключ PKCS#8 + сертификат X.509 (DER или PEM), напр. key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Парола (ако е необходима)</string>
+    <string name="signing_key_import">Импортиране</string>
+    <string name="signing_key_regenerate">Генериране на нов ключ</string>
+    <string name="signing_key_regenerate_warning">Ако генерирате нов ключ, APK файловете, подписани с него, няма да могат да се инсталират като актуализации на приложения, подписани с предишния ключ.</string>
+    <string name="signing_key_updated">Ключът за подписване е обновен</string>
+    <string name="signing_key_error">Грешка: %1$s</string>
+    <string name="settings_main_signature_schemes">Схеми за подписване</string>
+    <string name="signing_schemes_note">Ако изборът ви не създаде APK, който може да се инсталира, BAI автоматично ще добави липсващото.</string>
+    <string name="signing_schemes_v1">V1 (подписване на JAR)</string>
+    <string name="signing_schemes_v1_summary">Необходима е само за инсталиране на Android 6 и по-стари версии; увеличава размера на APK</string>
+    <string name="signing_schemes_v2">V2 (подписване на целия APK)</string>
+    <string name="signing_schemes_v2_summary">Поддържа се на Android 7 и по-нови версии</string>
+    <string name="signing_schemes_v3">V3 (поддръжка на ротация на ключове)</string>
+    <string name="signing_schemes_v3_summary">Поддържа се на Android 9 и по-нови версии</string>
+    <string name="signing_schemes_v3_unsupported">Не се поддържа на това устройство</string>
     <string name="settings_main_extract_archives">Разархивирай APK файлове</string>
     <string name="settings_main_extract_archives_summary">Разархивирай APK от .zip/.apks архиви във временни файлове преди инсталиране. Ако е изключено, BAI ще инсталира APK направо от архива без създаване на временни файлове. Не се препоръчва включване</string>
     <string name="settings_main_use_zipfile">Използвай ZipFile API</string>
     <string name="settings_main_use_zipfile_summary">Използвайте ZipFile API, за да четете ZIP архиви (включително .apks файлове), решава проблеми със съвместимостта с някои архиви. Не се препоръчва да се разреши, освен ако няма съобщение за грешка на инсталатора, защото добавя ненужни процеси</string>
     <string name="settings_main_use_brute_parser">Връщане към анализиране APK</string>
     <string name="settings_main_use_brute_parser_summary">В режим Pro, когато BAI не може да намери мета информация (като икона и заглавие) за приложението в източника (като файл .apks или ZIP архив), ще копира базата APK в temp файл и анализира директно, за да получи мета информация. BAI няма да копира и анализира APK файлове, по-големи от 100 МБ</string>
-    <string name="settings_main_reset_one_time_warnings">Ресет единични предупреждения</string>
     <string name="settings_main_installer">Инсталатор</string>
     <string name="settings_main_installer_summary">Тип инсталатор, използван за APK.
 Сега: %s</string>
-    <string name="settings_main_installer_error_no_shizuku">Нямате инсталиран Shizuku, моля сложете го през Google Play и го настройте</string>
-    <string name="settings_main_installer_error_shizuku_pre_m">BAI не поддържа Shizuku на версии Android под 6.0</string>
     <string name="settings_main_backup_file_name_format">Име на архивния файл</string>
     <string name="settings_main_backup_file_name_format_summary">Формат на името на архивния файл.\nКато време: %s</string>
     <string name="settings_main_backup_backup_dir">Директория за архивиране на файлове</string>
@@ -249,8 +252,6 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="settings_main_auto_theme_pre_q_warning">Имайте предвид, че следвайки темата на системата може да не работи правилно на версии на Android по-ниски от Q</string>
     <string name="settings_main_use_installerx">Pro режим</string>
     <string name="settings_main_use_installerx_summary">Активирайте инсталационния Pro режим, който ви позволява да изберете части, които да инсталирате от .apks файл (или други архиви с множество APK файлове). Моля, обърнете внимание, че Pro режимът е експериментален и може да не работи правилно, обратната връзка е очаквана</string>
-    <string name="settings_main_enable_analytics">Анализ</string>
-    <string name="settings_main_enable_analytics_summary">Позволете на BAI да събира данни за анализ, като например данни за използването на приложения и грешки. Можете да научите повече за данните, които се събират в Политиката за поверителност, която можете да намерите на екрана. Промяната на тази настройка може да не я приложи напълно, докато не рестартирате BAI</string>
     <string name="settings_main_backup_settings">Настройки за архивиране</string>
     <string name="settings_main_backup_settings_summary">Натиснете, за да отворите настройките за архивиране</string>
     <string name="settings_main_enable_apk_action_view">Активирай отваряне на .apk файлове чрез BAI</string>
@@ -316,7 +317,6 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="installerx_notice_no_locale_for_feature">Никоя от регионалните конфигурации не е разделена на части за функция \"%s\" с вашите езици</string>
     <string name="installerx_notice_huge_app">Това приложение е огромно (>150MB). При огромни приложения има вероятност (колкото по-голямо е приложението, толкова по-голяма) инсталацията да засече, но приложението пак ще заема място за съхранение, което няма да можете да освободите без root или чрез възстановяване на фабричните настройки</string>
     <string name="installerx_android_uri_host_file_too_big">Файлът е твърде голям за копиране и вашата система не поддържа четене на SAF файлове без копиране</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">На Android 11 и по-нови, BAI изисква разрешение за съхранение за директно четени файлове, избрани чрез системния файлпикер. Може да откажете разрешение за съхранение, но тогава BAI ще трябва да анализира фйловете за копиране, BAI няма да копира и анализира големи файлове.</string>
     <string name="theme_sai">BAI</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
@@ -333,17 +333,23 @@ BAI (Bundle APKs Installer) е инсталатор на приложения, �
     <string name="auto_theme_light_theme">Светла тема</string>
     <string name="auto_theme_dark_theme">Тъмна тема</string>
     <string name="auto_theme_selection_hint">Докоснете за промяна</string>
-    <string name="about_author">от polychromaticfox</string>
+    <string name="about_author">Поддържа се от Sumon Kayal\nБазирано на SAI от polychromaticfox</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Лицензи</string>
     <string name="about_translate">Помогнете с превода на BAI</string>
     <string name="about_privacy">Политика за поверителност</string>
     <string name="about_eula">Лицензионно споразумение с краен потребител</string>
 
-    <string name="apply">Приложи</string>
     <string name="settings_category_main_languages">Езици</string>
     <string name="settings_main_app_language">Език на приложението</string>
     <string name="eula_load_error">Неуспешно зареждане на лицензионното споразумение.</string>
     <string name="settings_main_root_unavailable">Root достъпът не е наличен на това устройство.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku не е наличен или не е предоставено разрешение.</string>
 
+    <string name="settings_main_launcher_icon">Икона на приложението</string>
+    <string name="launcher_icon_default">Оригинална</string>
+    <string name="launcher_icon_navy">Тъмносиня</string>
+    <string name="launcher_icon_mint">Ментовозелена</string>
+    <string name="launcher_icon_change_failed">Иконата на приложението не можа да бъде променена.</string>
+    <string name="navigate_back">Назад</string>
+    <string name="more_options">Още опции</string>
 </resources>

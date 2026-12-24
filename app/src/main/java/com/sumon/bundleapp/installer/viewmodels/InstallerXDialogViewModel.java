@@ -61,7 +61,7 @@ public class InstallerXDialogViewModel extends ViewModel {
     private List<UriMessResolutionResult> mResolutionResults;
 
     public InstallerXDialogViewModel(@NonNull Context appContext, @Nullable UriHost uriHost) {
-        mContext = appContext;
+        mContext = appContext.getApplicationContext();
         mUriHost = uriHost;
         if (mUriHost == null)
             mUriHost = new AndroidUriHost(mContext);

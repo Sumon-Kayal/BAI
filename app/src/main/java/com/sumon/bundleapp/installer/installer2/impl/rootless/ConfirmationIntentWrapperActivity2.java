@@ -76,7 +76,7 @@ public class ConfirmationIntentWrapperActivity2 extends AppCompatActivity {
     }
 
     private void sendErrorBroadcast(int sessionID, int status) {
-        Intent statusIntent = new Intent(RootlessSaiPiBroadcastReceiver.ACTION_DELIVER_PI_EVENT);
+        Intent statusIntent = new Intent(RootlessSaiPiBroadcastReceiver.ACTION_DELIVER_PI_EVENT).setPackage(getPackageName());
         statusIntent.putExtra(PackageInstaller.EXTRA_STATUS, status);
         statusIntent.putExtra(PackageInstaller.EXTRA_SESSION_ID, sessionID);
 

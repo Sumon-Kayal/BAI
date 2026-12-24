@@ -1,88 +1,93 @@
+# Exported APK metadata format
+
 ## Overview
-Since version 3.10, SAI is adding some meta information to .apks files it exports. This artice describes the format of that meta information.
 
-Meta information consists of 3 files - `icon.png`, `meta.sai_v1.json` and `meta.sai_v2.json`, they're located in the root directory of a .apks file (which is simply a renamed ZIP archive)
+Since version 3.10, SAI has added metadata to the `.apks` files it exports. BAI uses this metadata format.
 
-## icon.png
-`icon.png` file is simply the icon of an app in PNG format, image size depends on device DPI and it doesn't has to be some exact size
+BAI writes UTF-8 JSON metadata to the root of its `.apks` ZIP archive, along with the selected APK files. The archive contains both metadata versions for compatibility with SAI and BAI:
 
-## meta.sai_v1.json
-`meta.sai_v1.json` is a text file with a JSON that contains some meta information about the app. It's named that way so it can easily be recognized and possibly updated later to v2 or something.
+- `meta.sai_v2.json` (written first)
+- `meta.sai_v1.json` (backward compatibility)
+- `icon.png` (optional; only written when the icon can be saved)
 
-The JSON schema of the file is as follows (this isn't [a literal JSON](https://json-schema.org) schema though, since those are huge and this format is super simple), all elements are contained in the root element of the JSON:
+The app backs up APK files only, not app data or OBB files. Exporting a single APK as a plain `.apk` does not add this archive metadata.
 
-```
-package string — package of the app
+## `icon.png`
 
-label string — name/label of the app
+The optional app icon in PNG format. The image size depends on device DPI; there is no required exact size. A missing icon does not invalidate the metadata.
 
-version_code long — version code of the app
+## `meta.sai_v1.json`
 
-version_name string — version name of the app
+This JSON file contains metadata about the app. The versioned filename allows the format to be identified and updated later.
 
-export_timestamp long — time in milliseconds since Unix epoch to the moment this export has occured
-```
+All fields are contained in the root JSON object. The following table describes the fields; it is not a formal [JSON Schema](https://json-schema.org/).
 
-Here's an example of meta JSON, it's probably even easier to understand than the schema above:
+| Field | Type | Description |
+| --- | --- | --- |
+| `package` | string | App package name. |
+| `label` | string | App name or label. |
+| `version_code` | long | App version code. |
+| `version_name` | string | App version name. |
+| `export_timestamp` | long | Export time in milliseconds since the Unix epoch. |
+
+### Example (v1)
+
 ```json
 {
-   "export_timestamp":1586784470720,
-   "label":"GitHub",
-   "package":"com.github.android",
-   "version_code":73,
-   "version_name":"1.1.0"
+  "export_timestamp": 1586784470720,
+  "label": "GitHub",
+  "package": "com.github.android",
+  "version_code": 73,
+  "version_name": "1.1.0"
 }
 ```
 
-## meta.sai_v2.json
-`meta.sai_v2.json` is a text file with a JSON that contains some meta information about the app. It's an updated version of the meta file that was introduced in SAI 4.0, it includes some additional information - if app is a split APK, min and target SDK version of the app and backup components array for managed backups.
+## `meta.sai_v2.json`
 
-The JSON schema of the file is as follows (this isn't [a literal JSON](https://json-schema.org) schema though, since those are huge and this format is super simple), all elements are contained in the root element of the JSON:
+Introduced in SAI 4.0, this updated JSON format adds information about split APKs, minimum and target SDK versions, and backup components for managed backups.
 
-```
-package string — package of the app
+All fields are contained in the root JSON object. The following table describes the fields; it is not a formal [JSON Schema](https://json-schema.org/).
 
-label string — name/label of the app
+| Field | Type | Description |
+| --- | --- | --- |
+| `package` | string | App package name. |
+| `label` | string | App name or label. |
+| `version_code` | long | App version code. |
+| `version_name` | string | App version name. |
+| `export_timestamp` | long | Export time in milliseconds since the Unix epoch. |
+| `split_apk` | boolean | True if the app is a split APK. |
+| `meta_version` | long | Metadata file version; currently `2`. |
+| `min_sdk` | optional long | Minimum Android SDK version of the backed-up app; absent on API 23 (Android 6). |
+| `target_sdk` | optional long | Target Android SDK version of the backed-up app; absent on API 23 (Android 6). |
+| `backup_components` | optional array | Backup component objects; BAI adds an APK-files component when writing an `.apks` backup. |
 
-version_code long — version code of the app
+### Backup components
 
-version_name string — version name of the app
+| Field | Type | Description |
+| --- | --- | --- |
+| `type` | string | Currently `apk_files` for a BAI-created backup. |
+| `size` | long | Sum of the selected APK file sizes in bytes (not the size of the entire ZIP archive). |
 
-export_timestamp long — time in milliseconds since Unix epoch to the moment this export has occured
+BAI does not write or consume a `data` field in these component objects. Readers should tolerate absent optional fields and older v1 archives.
 
-split_apk boolean - true if app is a split APK
+### Example (v2)
 
-meta_version long - version of this meta file
-
-min_sdk long - minimal Android SDK version supported by the app
-
-target_sdk long - target Android SDK version of the app
-
-backup_components - array of backup component objects with the following structure:
-    type string - type of this backup component
-
-    size long - size in bytes of this backup components
-
-    data optional string - optional data specific to this component
-```
-
-Here's an example of meta JSON, it's probably even easier to understand than the schema above:
 ```json
 {
-   "backup_components":[
-      {
-         "size":6223899,
-         "type":"apk_files"
-      }
-   ],
-   "export_timestamp":1591311108223,
-   "split_apk":true,
-   "label":"GitHub",
-   "meta_version":2,
-   "min_sdk":23,
-   "package":"com.github.android",
-   "target_sdk":29,
-   "version_code":109,
-   "version_name":"1.2.0"
+  "backup_components": [
+    {
+      "size": 6223899,
+      "type": "apk_files"
+    }
+  ],
+  "export_timestamp": 1591311108223,
+  "split_apk": true,
+  "label": "GitHub",
+  "meta_version": 2,
+  "min_sdk": 23,
+  "package": "com.github.android",
+  "target_sdk": 29,
+  "version_code": 109,
+  "version_name": "1.2.0"
 }
 ```

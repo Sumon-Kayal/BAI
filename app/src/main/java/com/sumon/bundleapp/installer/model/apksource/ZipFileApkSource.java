@@ -17,6 +17,7 @@ import java.io.OutputStream;
 import java.util.Enumeration;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
+import java.util.Locale;
 
 /**
  * An ApkSource implementation that copies given zip file FileDescriptor to a temp file and uses {@link ZipFile} API to read APKs from it.
@@ -49,7 +50,7 @@ public class ZipFileApkSource implements ZipBackedApkSource {
         mCurrentEntry = null;
         while (mCurrentEntry == null && mZipEntries.hasMoreElements()) {
             ZipEntry nextEntry = mZipEntries.nextElement();
-            if (!nextEntry.isDirectory() && nextEntry.getName().toLowerCase().endsWith(".apk")) {
+            if (!nextEntry.isDirectory() && nextEntry.getName().toLowerCase(Locale.ROOT).endsWith(".apk")) {
                 mCurrentEntry = nextEntry;
                 mSeenApkFile = true;
             }

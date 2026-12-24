@@ -30,7 +30,7 @@ public class MiEntryViewModel extends AndroidViewModel {
 
         if (!MiuiUtils.isFixedMiui()) {
             ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
-            mTimerScheduledFuture = scheduler.scheduleAtFixedRate(() -> {
+            mTimerScheduledFuture = scheduler.scheduleWithFixedDelay(() -> {
                 if (mPaused.get())
                     return;
 

@@ -21,11 +21,6 @@
         <item>TB</item>
         <item>PB</item>
     </string-array>
-    <string-array name="backup_file_name_formats">
-        <item>NAZWA_PAKIET_WERSJA.apks</item>
-        <item>NAZWA.apks</item>
-        <item>NAZWA_WERSJA.apks</item>
-    </string-array>
     <string-array name="install_locations">
         <item>Niech system zadecyduje</item>
         <item>Tylko pamięć wewnętrzna</item>
@@ -65,11 +60,6 @@
         <item>Tiếng Việt</item>
         <item>简体中文</item>
         <item>繁體中文</item>
-    </string-array>
-    <string-array name="backup_file_name_formats_values" translatable="false">
-        <item>NAME_PACKAGE_VERSION</item>
-        <item>NAME</item>
-        <item>NAME_VERSION</item>
     </string-array>
     <string-array name="install_locations_values" translatable="false">
         <item>0</item>

@@ -5,6 +5,7 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.util.Log;
 
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationManagerCompat;
@@ -13,6 +14,7 @@ import androidx.core.app.NotificationManagerCompat;
  * Manages delaying notification to avoid going over notifications per second limit
  */
 public class NotificationHelper {
+    private static final String TAG = "NotificationHelper";
     private static final long NOTIFICATION_CD = 1000 / 4;
 
     private static NotificationHelper sInstance;
@@ -57,14 +59,24 @@ public class NotificationHelper {
 
         if (timeSinceLastNotification < NOTIFICATION_CD) {
             if (!skipable) {
-                mHandler.postAtTime(() -> mNotificationManager.notify(tag, id, notification), mLastNotificationTime + NOTIFICATION_CD);
+                mHandler.postAtTime(() -> postNotification(tag, id, notification), mLastNotificationTime + NOTIFICATION_CD);
                 mLastNotificationTime = mLastNotificationTime + NOTIFICATION_CD;
             }
             return;
         }
 
         mLastNotificationTime = SystemClock.uptimeMillis();
-        mNotificationManager.notify(tag, id, notification);
+        postNotification(tag, id, notification);
+    }
+
+    private void postNotification(@Nullable String tag, int id, Notification notification) {
+        // Permission can be denied or revoked after a backup starts or a
+        // notification is queued. Failing to post must not interrupt the backup.
+        try {
+            mNotificationManager.notify(tag, id, notification);
+        } catch (SecurityException e) {
+            Log.w(TAG, "Notification permission unavailable", e);
+        }
     }
 
     public void cancel(@Nullable String tag, int id) {

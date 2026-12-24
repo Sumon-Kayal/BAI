@@ -21,6 +21,7 @@ import android.util.Log;
 import androidx.annotation.MainThread;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.app.NotificationManagerCompat;
 
 import com.sumon.bundleapp.installer.backup2.BackupManager;
@@ -73,11 +74,7 @@ public class BackupService2 extends Service implements BackupStorage.BackupProgr
         intent.setAction(ACTION_ENQUEUE_BACKUP);
         intent.putExtra(EXTRA_STORAGE_ID, storageId);
         intent.putExtra(EXTRA_TASK_TOKEN, taskToken);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            c.startForegroundService(intent);
-        } else {
-            c.startService(intent);
-        }
+        ContextCompat.startForegroundService(c, intent);
     }
 
     @Override

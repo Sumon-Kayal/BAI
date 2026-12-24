@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageInstaller;
-import android.content.pm.PackageManager;
+import com.sumon.bundleapp.installer.platform.InstallerPlatform;
 import android.os.Build;
 import android.os.Handler;
 
@@ -29,6 +29,7 @@ import java.io.OutputStream;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.Locale;
 
 public class RootlessSaiPackageInstaller extends BaseSaiPackageInstaller implements RootlessSaiPiBroadcastReceiver.EventObserver {
     private static final String TAG = "RootlessSaiPi";
@@ -84,8 +85,7 @@ public class RootlessSaiPackageInstaller extends BaseSaiPackageInstaller impleme
 
             PackageInstaller.SessionParams sessionParams = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
             sessionParams.setInstallLocation(PreferencesHelper.getInstance(getContext()).getInstallLocation());
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                sessionParams.setInstallReason(PackageManager.INSTALL_REASON_USER);
+            InstallerPlatform.markUserInstall(sessionParams);
 
             int androidSessionId = mPackageInstaller.createSession(sessionParams);
             mAndroidPiSessionIdToSaiPiSessionId.put(androidSessionId, sessionId);
@@ -93,7 +93,7 @@ public class RootlessSaiPackageInstaller extends BaseSaiPackageInstaller impleme
             session = mPackageInstaller.openSession(androidSessionId);
             int currentApkFile = 0;
             while (apkSource.nextApk()) {
-                try (InputStream inputStream = apkSource.openApkInputStream(); OutputStream outputStream = session.openWrite(String.format("%d.apk", currentApkFile++), 0, apkSource.getApkLength())) {
+                try (InputStream inputStream = apkSource.openApkInputStream(); OutputStream outputStream = session.openWrite(String.format(Locale.ROOT, "%d.apk", currentApkFile++), 0, apkSource.getApkLength())) {
                     IOUtils.copyStream(inputStream, outputStream);
                     session.fsync(outputStream);
                 }

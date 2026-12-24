@@ -14,7 +14,7 @@ import java.security.MessageDigest;
 import java.security.Signature;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.spec.PKCS8EncodedKeySpec;
-import java.util.Base64;
+import android.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.zip.CRC32;
@@ -22,6 +22,7 @@ import java.util.zip.Deflater;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
+import java.util.Locale;
 
 /**
  * Vendored, clean-room reimplementation of Aefyr/PseudoApkSigner
@@ -81,7 +82,7 @@ public class PseudoApkSigner {
             if (entry.isDirectory())
                 continue;
 
-            String lowerName = entry.getName().toLowerCase();
+            String lowerName = entry.getName().toLowerCase(Locale.ROOT);
             if (lowerName.startsWith("meta-inf/")) {
                 for (String skip : META_INF_SKIP_SUFFIXES) {
                     if (lowerName.endsWith(skip))
@@ -155,7 +156,7 @@ public class PseudoApkSigner {
     }
 
     private static String base64(byte[] bytes) {
-        return Base64.getEncoder().encodeToString(bytes);
+        return Base64.encodeToString(bytes, Base64.NO_WRAP);
     }
 
     private static RSAPrivateKey readPrivateKey(File file) throws GeneralSecurityException, IOException {

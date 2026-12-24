@@ -2,7 +2,6 @@ package com.sumon.bundleapp.installer.viewmodels;
 
 
 import android.app.Application;
-import android.content.Context;
 import android.net.Uri;
 
 import androidx.annotation.NonNull;
@@ -26,7 +25,7 @@ public class LegacyInstallerViewModel extends AndroidViewModel implements SAIPac
     public static final String EVENT_INSTALLATION_FAILED = "installation_failed";
 
     private SAIPackageInstaller mInstaller;
-    private final Context mContext;
+    private final Application mContext;
     private final PreferencesHelper mPrefsHelper;
     private long mOngoingSessionId;
 
@@ -116,7 +115,6 @@ public class LegacyInstallerViewModel extends AndroidViewModel implements SAIPac
 
     @Override
     protected void onCleared() {
-        super.onCleared();
         mInstaller.removeStatusListener(this);
     }
 

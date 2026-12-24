@@ -160,12 +160,12 @@ public class InstallerXDialogFragment extends BaseBottomSheetDialogFragment impl
                     getPositiveButton().setVisibility(View.VISIBLE);
                     break;
                 case WARNING:
-                    viewSwitcher.setShownView(R.id.container_installerx_warning);
+                    viewSwitcher.setShownView(R.id.tv_installerx_warning);
                     warningTv.setText(mViewModel.getWarning().message());
                     getPositiveButton().setVisibility(mViewModel.getWarning().canInstallAnyway() ? View.VISIBLE : View.GONE);
                     break;
                 case ERROR:
-                    viewSwitcher.setShownView(R.id.container_installerx_error);
+                    viewSwitcher.setShownView(R.id.tv_installerx_error);
                     getPositiveButton().setVisibility(View.VISIBLE);
                     break;
             }

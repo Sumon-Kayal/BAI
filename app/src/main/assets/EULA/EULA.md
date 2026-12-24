@@ -2,11 +2,9 @@
 
 Forked from SAI (Split APKs Installer)
 
-Original work:
-Copyright (C) 2020 Aefyr
+Original work: Copyright (C) 2020 Aefyr
 
-Modifications:
-Copyright (C) 2026 Sumon Kayal
+Modifications: Copyright (C) 2026 Sumon Kayal
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
@@ -36,20 +34,14 @@ If you modify this Program, or any covered work, by linking or combining it with
 
 ## Project Information
 
-Source code:
-https://github.com/Sumon-Kayal/BAI
+Source code: https://github.com/Sumon-Kayal/BAI
 
-Forked from:
-https://github.com/Aefyr/SAI
+Forked from: https://github.com/Aefyr/SAI
 
-Original project author:
-Aefyr
+Original project author: Aefyr
 
-Original contact:
-polychromaticfox+sai@gmail.com
+Original contact: polychromaticfox+sai@gmail.com
 
-Fork maintainer:
-Sumon Kayal
+Fork maintainer: Sumon Kayal
 
-Contact:
-sumankayalsuman4@proton.me
+Contact: sumankayalsuman4@proton.me

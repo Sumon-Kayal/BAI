@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.view.MenuItem;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
@@ -40,6 +41,24 @@ public class MainActivity extends ThemedActivity implements BottomNavigationView
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                // Preserve the task-root AOSP leak workaround (issue 139738913) while allowing
+                // FragmentManager and AndroidX to handle other back actions.
+                if (isTaskRoot() && getSupportFragmentManager().getBackStackEntryCount() == 0) {
+                    finishAfterTransition();
+                    return;
+                }
+                setEnabled(false);
+                try {
+                    getOnBackPressedDispatcher().onBackPressed();
+                } finally {
+                    setEnabled(true);
+                }
+            }
+        });
 
         PermissionsUtils.checkAndRequestNotificationPermission(this);
 
@@ -143,19 +162,5 @@ public class MainActivity extends ThemedActivity implements BottomNavigationView
         return mInstallerFragment;
     }
 
-    /**
-     * Works around a known AOSP framework leak (Activity$1#this$0, via
-     * android.app.IRequestFinishCallback$Stub, introduced in Android Q) -
-     * see https://issuetracker.google.com/issues/139738913 for the report
-     * and this exact fix. Only applies when this is the task root with no
-     * fragment back stack, i.e. back would otherwise just finish the task.
-     */
-    @Override
-    public void onBackPressed() {
-        if (isTaskRoot() && getSupportFragmentManager().getBackStackEntryCount() == 0) {
-            finishAfterTransition();
-        } else {
-            super.onBackPressed();
-        }
-    }
 }
+

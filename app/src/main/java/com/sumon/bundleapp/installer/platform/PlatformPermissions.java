@@ -22,7 +22,8 @@ import androidx.fragment.app.Fragment;
  */
 public interface PlatformPermissions {
 
-    /** Whether the app currently has whatever access it needs to read/write user-selected files. */
+    /** Whether the picker can proceed without another runtime storage permission.
+     * Individual document grants are checked separately when opening a URI. */
     boolean hasStorageAccess(Context context);
 
     /**

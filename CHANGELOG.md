@@ -2,29 +2,40 @@
 
 All notable changes to BAI (Bundle APKs Installer) are documented in this file.
 
-This changelog documents BAI's divergence from the upstream SAI `master` branch, verified by a direct file-by-file comparison of the two source trees (506 files in SAI vs. 479 in BAI).
+This changelog records BAI's differences from upstream SAI and subsequent independent development. The 4.6 entry records the original source-tree comparison; the Unreleased section describes the current 4.7 development codebase.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-Splits BAI into two platform generations built from one codebase, and finishes wiring in APK signing-key management. See [BAI v4.7 Roadmap](BAI-v4.7-roadmap.md) for architecture and remaining validation.
+The 4.7 development build uses version code 61, with `4.7-legacy` and `4.7-modern` version names. It splits BAI into two platform generations built from one codebase, and finishes wiring in APK signing-key management. See [BAI v4.7 Roadmap](BAI-v4.7-roadmap.md) for architecture and remaining validation.
 
 ### Added
 
 - **Platform split**: `flavorDimensions = ["platform"]` with `legacy` (Android 6–10, API 23–29) and `modern` (Android 11–16, API 30–36) product flavors, each still producing all four ABI-specific APKs — eight APKs total from one build. Same `applicationId` for both; use the flavor recommended for the device OS (Legacy can also install on newer Android, but is not supported there).
 - **`platform/` package**: shared interfaces (`PlatformPermissions`, `PlatformFilePicker`) with one implementation per generation in `src/legacy/java` and `src/modern/java`, resolved at compile time via Gradle's flavor source sets rather than runtime `SDK_INT` branching.
-- **Generation-appropriate file picking**: Legacy keeps the internal file browser (backed by the vendored `com.github.angads25.filepicker`, now scoped to `legacyImplementation` and moved to `src/legacy/java` — Modern never compiles or ships it); Modern uses the system SAF picker exclusively, since Legacy's storage-permission model doesn't grant real access on API 30+.
+- **Generation-appropriate file picking**: Legacy keeps the internal file browser (backed by the vendored FilePicker AAR, now scoped to `legacyImplementation`, with the Legacy platform implementation in `src/legacy/java` — Modern does not package the FilePicker dependency); Modern uses the system SAF picker exclusively, since Legacy's storage-permission model doesn't grant real access on API 30+.
 - **APK signing-key management UI**: `SigningKeyDialogFragment` and `SignatureSchemesDialogFragment`, wired into Preferences, backed by `signing/SigningKey`, `SigningKeyManager`, and `SigningSchemes` (V1/V2/V3 scheme selection, with V3 correctly greyed out below API 28). `PreferencesHelper.getSigningSchemes()`/`setSigningSchemes()` persist the selection.
 - **ZIP-read fallback**: `model/apksource/FallbackZipApkSource` retries with random-access `ZipFile` reading if the normal streaming read throws `ZipException`, for archives streaming can't handle. All APK-source call sites (backup storage, the Legacy/Modern/InstallerX installer view models) now go through this instead of the plain non-fallback reader.
-- **Output naming**: `BAI-<flavor>-<buildtype>-<abi>.apk`, applied through AGP 9.3.2’s `VariantOutput.outputFileName`, so APKs and output metadata agree.
-
-- **Targeted debug builds**: Test Debug Release selects a generation and either all ABIs or one ABI, with a downloadable artifact. Debug Release uses the built APK version and verifies all eight signed outputs.
-- **Regression CI**: Runs FlexFilter and both application flavor unit-test suites, builds both flavors, and validates debug APKs on pushes and pull requests.
+- **Output naming**: `BAI-<flavor>-<buildtype>-<abi>.apk`, applied through AGP 9.5.3’s `VariantOutput.outputFileName`, so APKs and output metadata agree.
+- **Targeted debug builds**: Debug Release has a default artifact-only test mode (generation and all or one ABI) and an explicit prerelease mode (all eight signed outputs). Both use the built APK version.
+- **App Builder CI**: Runs FlexFilter and both application flavor unit-test suites, builds and validates all eight debug APKs in the same job, uploads a 14-day artifact, and runs Android lint dead-code checks and optional R8 usage analysis in a separate job on pushes, pull requests and manual branch-selected runs.
 - **Launcher icon selection**: Original, Navy and Mint choices in Settings; retains the selected launcher alias and leaves APK-opening and Android TV entry points intact.
+
+### Changed
+
+- **Workflow consolidation**: Combined regression and dead-code checks into App Builder and Test Debug Release into Debug Release. Retained separate CodeQL, production Release and Stale workflows.
+- **CodeQL CI**: Uses JDK 21 and forces a fresh compilation for the existing Modern security scan.
+- **Action dependencies**: Pinned Checkout v7.0.1, Setup Java v6.3.0, Upload Artifact v7.0.2, CodeQL v4.39.7, GH Release v3.1.0 and Stale v11.0.0. Setup Java explicitly retains compiler annotations. CodeQL v4.39.7 includes the published security fix and defaults to the updated CodeQL bundle.
+- Updated apksig to 9.5.3, AndroidX Annotation to 1.11.0, Lifecycle to 2.11.1, Room to 2.8.5, Glide to 5.0.10 and Gson to 2.15.0. The Gradle wrapper now verifies the distribution checksum.
+- **Build configuration**: Gradle 9.9.4 / AGP 9.5.3; daemon toolchain Java 25, application Java 17 compatibility and FlexFilter Java 21.
+- **Documentation**: Distinguished the 4.7 development build from the public 4.6 release, clarified signed release publishing, backup metadata and current CI.
 
 ### Fixed
 
+- **Dead-code CI**: Marked the Gradle wrapper executable and explicitly prepared it in the dead-code job, preventing Android lint and the optional R8 check from silently skipping on a fresh checkout.
+- **Lint and compatibility fixes**: Run both app flavor debug lint tasks and FlexFilter lint, publish diagnostic reports, handle denied or revoked notification permission safely, use API-23-compatible Base64 signing, dispatch back navigation through AndroidX, and scope installation-status broadcasts to BAI. Remove 39 confirmed unused resources and retain the two Material Components theme resources needed at runtime. All 19 non-English locales retain complete coverage of the remaining 330 translatable strings and 7 arrays.
+- **Localization**: Added 456 missing launcher-icon and signing translations across all 19 non-English locales and corrected 125 existing strings, including untranslated help, backup version references, and maintainer attribution. All locales now contain every translatable application string and array.
 - The current rootless installer uses one package-scoped mutable status callback per session, allowing PackageInstaller to supply session/status extras and Android 15+ to accept the callback.
 - Preserve package identity on multi-result installations and address FlexFilter review findings, including selection persistence, rendering, filter failure recovery and suppression of superseded results.
 - Enable v1 APK re-signing on Android 6, which cannot verify APKs signed with only v2/v3.
@@ -35,7 +46,6 @@ Splits BAI into two platform generations built from one codebase, and finishes w
 - Several null-pointer risks in the backup service and batch-backup executor, where a task already removed from tracking, or a listener's own `@Nullable` parameter, wasn't guarded before use.
 - A stale-first-layout-pass bug in the coolbar view, where children were measured against last frame's height instead of the height just computed.
 - A locale-default `toLowerCase()` in backup search that could mismatch on non-Latin default locales (e.g. Turkish).
-
 
 ## [4.6.0] - 2026-08-30
 
@@ -105,8 +115,8 @@ BAI 4.6.0 is based on SAI `master` (versionCode 60, versionName "4.5") and estab
 
 ### Compatibility
 
-| | SAI (`master`) | BAI 4.6.0 |
-|---|---|---|
+| Property | SAI (`master`) | BAI 4.6.0 |
+| --- | --- | --- |
 | Gradle | 6.5 | 9.7.1 |
 | Android Gradle Plugin | 4.1.2 | 9.3.2 |
 | Java compatibility | 8 | 17 |

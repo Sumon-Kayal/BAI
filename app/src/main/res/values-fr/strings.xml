@@ -9,7 +9,6 @@
     <string name="copy2">Copie</string>
     <string name="copied">Copié</string>
     <string name="dont_show_again">Ne plus afficher</string>
-    <string name="warning">Avertissement</string>
     <string name="filepicker_internal">Sélecteur de fichier interne</string>
     <string name="filepicker_saf">Sélecteur de fichiers système</string>
     <string name="permissions_required_storage">BAI nécessite une autorisation d\'accès au stockage</string>
@@ -26,7 +25,6 @@
     <string name="installer_app_installed">Application installée</string>
     <string name="installer_open">Ouvrir</string>
     <string name="installer_app_installed_full">%s a été installé</string>
-    <string name="installer_no_root">Impossible d\'acquérir les droits root, poursuivre avec l\'installateur sans root</string>
     <string name="installer_error_generic">Échec de l\'installation</string>
     <string name="installer_error_aborted">L’installation a été annulée par l’utilisateur</string>
     <string name="installer_error_blocked">L\'installation a été bloquée par %s</string>
@@ -40,11 +38,9 @@
     <string name="installer_error_rootless">Erreur de l\'installateur sans Root :\n\n %s</string>
     <string name="installer_error_root_no_root">Impossible d\'obtenir l\'accès root</string>
     <string name="installer_error_shizuku_unavailable">Impossible d\'accéder au serveur Shizuku, veuillez vous assurer qu\'il fonctionne et que BAI est autorisé à l\'utiliser</string>
-    <string name="installer_error_while_extracting">Erreur lors de l\'extraction des fichiers APK à partir du ZIP : %s</string>
     <string name="installer_error_zip_contains_no_apks">Le ZIP ne contient aucun fichier apk</string>
     <string name="installer_error_mixed_extensions">Vous devez sélectionner un seul fichier .zip/.apks ou plusieurs fichiers .apk</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Vous devez sélectionner un ou plusieurs fichiers .apk/.apks/.zip sans extensions mixtes autorisées</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Vous devez sélectionner soit un seul fichier .zip/.apks ou plusieurs fichiers .apk</string>
     <string name="installer_error_unknown_apk_size">Impossible d\'obtenir la taille de l\'APK depuis l\'archive, veuillez activer le paramètre \"Extraire les APKs des archives\" et réessayer</string>
     <string name="installer_select_theme">Sélectionner un thème</string>
     <string name="installer_device">Appareil</string>
@@ -118,7 +114,7 @@
     <string name="backup_backup">Sauvegarde</string>
     <string name="backup_batch_backup">Sauvegarde par lots</string>
     <string name="backup_backup_export_in_progress_2">Sauvegarde en cours, %d tâches restantes</string>
-    <string name="backup_backup_in_progress">Sauvegarde de %s...</string>
+    <string name="backup_backup_in_progress">Sauvegarde de %s…</string>
     <string name="backup_backup_success">Sauvegarde réussie de %s</string>
     <string name="backup_backup_failed">Échec de la sauvegarde de %s</string>
     <string name="backup_batch_backup_completed">Sauvegarde par lots terminée</string>
@@ -126,21 +122,17 @@
     <string name="backup_batch_backup_result_failed">Impossible de sauvegarder %d applications</string>
     <string name="backup_batch_backup_result_cancelled">La sauvegarde de %d applications a été annulée</string>
     <string name="backup_search_hint">Rechercher des applications</string>
-    <string name="backup_search_splits_only">Diviser uniquement les APKs</string>
-    <string name="backup_search_show_system_apps">Afficher les applications système</string>
     <string name="backup_warning"><b>Les sauvegardes gérées sont actuellement en béta, veuillez rapporter des problèmes dans le dépôt GitHub de BAI (vous pouvez trouver le lien sur l\'écran)</b>\n\n<b>Format de fichiers de sauvegarde</b>\napplications de sauvegarde BAI comme . les fichiers pks (qui ne sont que des archives ZIP avec des fichiers .apk) avec quelques métadonnées ajoutées à l\'archive (telles que le nom de l\'application et l\'icone). Les fichiers .apks sauvegardés peuvent toujours être installés comme des fichiers .apks normaux (parce qu\'ils sont normaux . fichiers pks à l\'exception de certains fichiers supplémentaires dans l\'archive qui sont ignorés par l\'installateur)\n\n<b>Ce qui est sauvegardé</b>\nActuellement les sauvegardes BAI seulement les fichiers APK des applications (pas de données/obb/etc)\n\n<b>Changements externes pour sauvegarder le répertoire</b>\nBAI ne garde pas automatiquement la trace des modifications externes effectuées sur les fichiers dans le répertoire de sauvegarde. Donc, si vous les avez modifiés en dehors de BAI, utilisez l\'option de réindexation dans le menu de 3 points en haut à droite de l\'écran de sauvegarde pour réanalyser le répertoire des sauvegardes.\n\n<b>Vous pouvez toujours ouvrir cette aide à partir du menu 3 points en haut à droite de l\'écran de sauvegarde</b></string>
     <string name="backup_export_all_splits">Sauvegarder tous les APK divisés</string>
     <string name="backup_export_all_splits_prompt">Voulez-vous sauvegarder tous les APK divisés ?</string>
     <string name="backup_export_selected_apps_prompt">Voulez-vous sauvegarder les %d applications sélectionnées ?</string>
-    <string name="backup_preparing">Préparation des applications...</string>
+    <string name="backup_preparing">Préparation des applications…</string>
     <string name="backup_enqueue">Sauvegarde</string>
     <string name="backup_dialog_title">Sélectionnez les pièces APK séparées à sauvegarder</string>
     <string name="backup_load_splits_error">Impossible d\'obtenir les pièces d\'APK divisées</string>
-    <string name="backup_splits_loading">Chargement...</string>
     <string name="backup_filter">Filtrer</string>
     <string name="backup_filter_common_option_doesnt_matter">N\'a pas d\'importance</string>
     <string name="backup_filter_common_option_yes">Oui</string>
-    <string name="backup_filter_common_option_no">Non</string>
     <string name="backup_filter_split_apk">Diviser APK</string>
     <string name="backup_filter_system_app">Application système</string>
     <string name="backup_filter_sort">Trier</string>
@@ -157,10 +149,9 @@
     <string name="backup_app_feature_system_app">Application système</string>
     <string name="backup_app_feature_install_date">Installé: %s</string>
     <string name="backup_app_feature_update_date">Mis à jour: %s</string>
-    <string name="backup_selection_cleared_notice">La sélection a été effacée en raison de la mise à jour de la liste des applications</string>
     <string name="backup_reindex">Réindexer les sauvegardes</string>
-    <string name="backup_indexing">Indexation des sauvegardes (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Chargement...</string>
+    <string name="backup_indexing">Indexation des sauvegardes (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Chargement…</string>
     <string name="backup_app_details_error">L\'application n\'a pas pu être chargée ou a été supprimée</string>
     <string name="backup_app_details_backup">Sauvegarde</string>
     <string name="backup_app_details_delete">Supprimer</string>
@@ -175,9 +166,8 @@
     <string name="backup_component_apk_files">Fichiers APK</string>
     <string name="backup_component_unknown">Composant inconnu de type \"%s\"</string>
     <string name="backup_lbs_provider_name">Stockage local</string>
-    <string name="backup_lbs_warning_no_dir">Veuillez sélectionner un répertoire pour stocker les sauvegardes. Les fichiers .apks exportés avec BAI 3.10+ dans le répertoire sélectionné seront indexés en tant que sauvegardes. Répertoire par défaut pour les sauvegardes antérieures à BAI 4.0 utilisé pour le stockage interne &gt; BAI</string>
+    <string name="backup_lbs_warning_no_dir">Veuillez sélectionner un dossier pour stocker les sauvegardes. Les fichiers .apks exportés avec SAI 3.10+ ou BAI 4.6+ dans le dossier sélectionné seront indexés comme sauvegardes. Le dossier de sauvegarde par défaut de SAI était Stockage interne &gt; SAI.</string>
     <string name="backup_lbs_select_dir">Sélectionner un répertoire</string>
-    <string name="backup_lbs_current_dir">Répertoire actuel des sauvegardes : %s\n\nNote : BAI n\'affichera que les sauvegardes du répertoire actuellement sélectionné.</string>
     <string name="backup_settings">Sauvegarder les paramètres</string>
     <string name="backup_open_app_in_system_settings">Ouvrir dans les paramètres système</string>
     <string name="backup_open_app_in_system_settings_error">Impossible d’ouvrir l’application dans les paramètres système</string>
@@ -190,22 +180,35 @@
     <string name="settings_main_file_picker_sort_summary">Lors de la sélection des APKs\nActuellement : %s</string>
     <string name="settings_main_pick_dir">Choisir un répertoire</string>
     <string name="settings_main_about">À propos de</string>
-    <string name="settings_main_use_root">Utiliser le root</string>
-    <string name="settings_main_use_root_summary">Essayez d\'utiliser l\'installateur rooté. Si BAI n\'est pas en mesure d\'obtenir les droits root, cela passera automatiquement à l\'installateur sans root</string>
-    <string name="settings_main_use_root_error">Impossible d\'obtenir l\'accès root</string>
     <string name="settings_main_sign_apks">Signer les APKs</string>
     <string name="settings_main_sign_apks_summary">Signer les APKs avant l\'installation</string>
+    <string name="settings_main_signing_key">Clé de signature</string>
+    <string name="signing_key_none">Aucune clé de signature configurée</string>
+    <string name="signing_key_fingerprint">Clé actuelle (SHA-256)</string>
+    <string name="signing_key_formats">Clé privée PKCS#8 + certificat X.509 (DER ou PEM), p. ex. key.pk8 + cert.x509.pem</string>
+    <string name="signing_key_password">Mot de passe (si nécessaire)</string>
+    <string name="signing_key_import">Importer</string>
+    <string name="signing_key_regenerate">Générer une nouvelle clé</string>
+    <string name="signing_key_regenerate_warning">Si vous générez une nouvelle clé, les APK signés avec celle-ci ne pourront pas être installés comme mises à jour d’applications signées avec l’ancienne clé.</string>
+    <string name="signing_key_updated">Clé de signature mise à jour</string>
+    <string name="signing_key_error">Erreur : %1$s</string>
+    <string name="settings_main_signature_schemes">Schémas de signature</string>
+    <string name="signing_schemes_note">Si votre sélection ne permet pas de produire un APK installable, BAI ajoute automatiquement les éléments manquants.</string>
+    <string name="signing_schemes_v1">V1 (signature JAR)</string>
+    <string name="signing_schemes_v1_summary">Nécessaire uniquement pour les installations sur Android 6 et les versions antérieures ; augmente la taille de l’APK</string>
+    <string name="signing_schemes_v2">V2 (signature de l’intégralité de l’APK)</string>
+    <string name="signing_schemes_v2_summary">Pris en charge à partir d’Android 7</string>
+    <string name="signing_schemes_v3">V3 (prise en charge de la rotation des clés)</string>
+    <string name="signing_schemes_v3_summary">Pris en charge à partir d’Android 9</string>
+    <string name="signing_schemes_v3_unsupported">Non pris en charge sur cet appareil</string>
     <string name="settings_main_extract_archives">Extraire les APKs des archives</string>
     <string name="settings_main_extract_archives_summary">Extraire les fichiers APK des archives .zip/.apks dans des fichiers temporaires avant de les installer. Si désactivé, BAI installera les APK directement à partir d\'archives sans fichiers temporaires. Non recommandé pour l\'activation</string>
     <string name="settings_main_use_zipfile">Utiliser l\'API ZipFile</string>
     <string name="settings_main_use_zipfile_summary">Utiliser l\'API ZipFile pour lire les archives ZIP (y compris les fichiers .apk), résoudre les problèmes de compatibilité avec certaines archives. Non recommandé à activer sauf si un message d\'erreur de l\'installateur vous le demande parce que cela ajoute des frais supplémentaires inutiles</string>
     <string name="settings_main_use_brute_parser">Revenir à l\'analyse de l\'APK</string>
     <string name="settings_main_use_brute_parser_summary">En mode Pro, lorsque BAI est incapable de trouver des méta-informations (telles que l\'icône et le titre) sur une application dans la source (comme un fichier .apks ou une archive ZIP), il copiera L\' APK de base dans un fichier temporaire et l\'analysera directement pour obtenir des méta-informations sur l\'application. BAI ne copiera pas et n\'analysera pas les APK supérieurs à 100MBs</string>
-    <string name="settings_main_reset_one_time_warnings">Réinitialiser les avertissements ponctuels</string>
     <string name="settings_main_installer">Installateur</string>
     <string name="settings_main_installer_summary">Installeur pour l\'installation d\'APKs.\nActuellement : %s</string>
-    <string name="settings_main_installer_error_no_shizuku">Vous n\'avez pas installé Shizuku, veuillez l\'obtenir depuis Google Play et l\'installer</string>
-    <string name="settings_main_installer_error_shizuku_pre_m">BAI ne prend pas en charge Shizuku sur les versions Android inférieures à 6.0</string>
     <string name="settings_main_backup_file_name_format">Nom du fichier de sauvegarde</string>
     <string name="settings_main_backup_file_name_format_summary">Format du nom du fichier de sauvegarde.\nActuellement : %s</string>
     <string name="settings_main_backup_backup_dir">Répertoire des fichiers de sauvegarde</string>
@@ -221,7 +224,7 @@
     <string name="settings_category_main_parser">Analyseur</string>
     <string name="settings_category_main_export">Sauvegarde</string>
     <string name="settings_category_main_other">Autre</string>
-    <string name="settings_category_main_ui">UI</string>
+    <string name="settings_category_main_ui">Interface utilisateur</string>
     <string name="settings_main_ui_show_app_features">Afficher les fonctionnalités de l\'application</string>
     <string name="settings_main_ui_show_app_features_summary">Afficher les badges de fonctionnalité contextuelle sur l\'écran de sauvegarde</string>
     <string name="settings_main_ui_theme">Thème</string>    <string name="settings_main_auto_theme">Thème automatique</string>
@@ -231,8 +234,6 @@
     <string name="settings_main_auto_theme_pre_q_warning">Veuillez noter que suivre le thème du système peut ne pas fonctionner correctement sur les versions d\'Android inférieures à Q</string>
     <string name="settings_main_use_installerx">Mode Pro</string>
     <string name="settings_main_use_installerx_summary">Activer le mode installateur Pro qui vous permet de sélectionner des parties à installer à partir d\'un fichier .apks (ou d\'autres archives avec plusieurs fichiers APK). Veuillez noter que le mode Pro est expérimental et peut ne pas fonctionner correctement, les commentaires sont les bienvenus</string>
-    <string name="settings_main_enable_analytics">Analyses</string>
-    <string name="settings_main_enable_analytics_summary">Autorisez BAI à collecter des données d\'analyse telles que les données d\'utilisation de l\'application et les erreurs. Vous pouvez en savoir plus sur les données collectées dans la politique de confidentialité, que vous trouverez sur l\'écran À propos. La modification de ce paramètre peut ne pas s\'appliquer entièrement tant que vous ne redémarrez pas BAI</string>
     <string name="settings_main_backup_settings">Sauvegarder les paramètres</string>
     <string name="settings_main_backup_settings_summary">Touchez pour ouvrir les paramètres de sauvegarde</string>
     <string name="settings_main_enable_apk_action_view">Activer l\'ouverture des fichiers .apk via BAI</string>
@@ -298,7 +299,6 @@
     <string name="installerx_notice_no_locale_for_feature">Aucune des parties séparées de la configuration locale pour la fonctionnalité \"%s\" ne correspond à vos langues</string>
     <string name="installerx_notice_huge_app">Cette application est très volumineuse (>150 Mo). Avec les applications volumineuses, il y a un risque (plus l\'application est grande, plus le risque est élevé) que l\'installation se bloque mais l\'application occupera toujours de l\'espace de stockage que vous ne pourrez pas récupérer sans utiliser root ou en effectuant une réinitialisation d\'usine</string>
     <string name="installerx_android_uri_host_file_too_big">Le fichier est trop volumineux pour être copié et votre système ne prend pas en charge la lecture des fichiers SAF sans les copier</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">Sur Android 11 et versions ultérieures, BAI requiert l\'autorisation de stockage pour lire directement les fichiers sélectionnés via le sélecteur de fichiers système car l\'implémentation du stockage partitionné n\'a aucun sens. Vous pouvez refuser l\'autorisation de stockage, mais BAI devra alors copier les fichiers sélectionnés pour les analyser, BAI ne copiera ni n\'analysera les fichiers volumineux.</string>
     <string name="theme_sai">BAI</string>
     <string name="theme_ruby">Rubis</string>
     <string name="theme_rena">Rena</string>
@@ -315,17 +315,23 @@
     <string name="auto_theme_light_theme">Thème clair</string>
     <string name="auto_theme_dark_theme">Thème sombre</string>
     <string name="auto_theme_selection_hint">Appuyer pour changer</string>
-    <string name="about_author">par polychromaticfox</string>
+    <string name="about_author">Maintenu par Sumon Kayal\nDérivé de SAI de polychromaticfox</string>
     <string name="about_source">GitHub</string>    <string name="about_licenses">Licences</string>
     <string name="about_translate">Aidez-nous à traduire BAI</string>
     <string name="about_privacy">Politique de confidentialité</string>
     <string name="about_eula">Contrat de licence utilisateur final</string>
 
-    <string name="apply">Appliquer</string>
     <string name="settings_category_main_languages">Langues</string>
     <string name="settings_main_app_language">Langue de l\'application</string>
     <string name="eula_load_error">Échec du chargement de l\'accord de licence.</string>
     <string name="settings_main_root_unavailable">L\'accès root n\'est pas disponible sur cet appareil.</string>
     <string name="settings_main_shizuku_unavailable">Shizuku n\'est pas disponible ou l\'autorisation n\'a pas été accordée.</string>
 
+    <string name="settings_main_launcher_icon">Icône de l’application</string>
+    <string name="launcher_icon_default">Originale</string>
+    <string name="launcher_icon_navy">Bleu marine</string>
+    <string name="launcher_icon_mint">Vert menthe</string>
+    <string name="launcher_icon_change_failed">Impossible de modifier l’icône de l’application.</string>
+    <string name="navigate_back">Retour</string>
+    <string name="more_options">Plus d’options</string>
 </resources>
